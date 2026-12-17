@@ -49,7 +49,7 @@ Composer 2; Node 20 (npm); a MySQL 8 instance.
 ```bash
 cd backend
 composer install
-cp .env.example .env            # or create backend/.env from the variables below
+cp ../deploy/.env.example .env  # then fill DB_* and APP_URL for your local MySQL
 php artisan key:generate
 php artisan jwt:secret
 # point DB_HOST/DB_PORT/DB_DATABASE/DB_USERNAME/DB_PASSWORD at your MySQL
