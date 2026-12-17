@@ -62,7 +62,9 @@ return new class extends Migration
             });
 
         DB::table('employee_facilities')
-            ->whereIn('id', (clone $query)->select('id'))
+            ->whereIn('id', function ($sub) use ($query) {
+                $sub->fromSub((clone $query)->select('id'), 'ef')->select('id');
+            })
             ->update(['isSalesPerson' => true]);
     }
 
