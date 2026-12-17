@@ -88,7 +88,8 @@ RUN composer install \
         --no-interaction \
         --no-progress \
         --prefer-dist \
-        --optimize-autoloader
+        --optimize-autoloader \
+        --ignore-platform-req=php
 
 # Full backend source (respects the repository .dockerignore).
 COPY backend/ ./
