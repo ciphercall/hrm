@@ -1,0 +1,106 @@
+/* Shared attendance day marks (sector summary grid + attendance-history
+   check-ins grid). Lifted from SectorAttSummary.css so both pages render
+   identical P/A/L/H chips and legends.
+   Light mode uses strong text colors on tinted fills; `.dark` switches to
+   the pale tints. (These used to be scoped to `.sector-summary-page`, which
+   left the check-ins grid on near-white text — keep them unscoped.) */
+
+.attendance-date {
+  display: grid;
+  gap: 4px;
+}
+.attendance-date small {
+  font-size: 10px;
+  text-transform: none;
+  white-space: nowrap;
+  opacity: 0.8;
+}
+.attendance-mark {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 28px;
+  min-height: 28px;
+  border-radius: 8px;
+  background: rgba(148, 163, 184, 0.14);
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 700;
+}
+.attendance-P {
+  color: #0f766e;
+  background: rgba(20, 184, 166, 0.28);
+  box-shadow: inset 0 0 0 1px rgba(13, 148, 136, 0.55);
+}
+.attendance-A {
+  color: #be123c;
+  background: rgba(244, 63, 94, 0.26);
+  box-shadow: inset 0 0 0 1px rgba(225, 29, 72, 0.55);
+}
+.attendance-L {
+  color: #a16207;
+  background: rgba(245, 158, 11, 0.26);
+  box-shadow: inset 0 0 0 1px rgba(217, 154, 22, 0.6);
+}
+.attendance-H {
+  color: #6d28d9;
+  background: rgba(139, 92, 246, 0.28);
+  box-shadow: inset 0 0 0 1px rgba(124, 58, 237, 0.55);
+}
+.attendance-total {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+.attendance-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 12px 4px;
+  color: #475569;
+  font-size: 13px;
+}
+.attendance-legend > span {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+}
+@media (max-width: 640px) {
+  .attendance-legend {
+    gap: 10px;
+    font-size: 12px;
+  }
+}
+.dark .attendance-legend {
+  color: #e2e8f0;
+}
+.dark .attendance-mark {
+  color: #cbd5e1;
+}
+.dark .attendance-P {
+  color: #99f6e4;
+  background: rgba(20, 184, 166, 0.26);
+  box-shadow: inset 0 0 0 1px rgba(20, 184, 166, 0.4);
+}
+.dark .attendance-A {
+  color: #fecdd3;
+  background: rgba(244, 63, 94, 0.24);
+  box-shadow: inset 0 0 0 1px rgba(244, 63, 94, 0.4);
+}
+.dark .attendance-L {
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.24);
+  box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.4);
+}
+.dark .attendance-H {
+  color: #ddd6fe;
+  background: rgba(139, 92, 246, 0.26);
+  box-shadow: inset 0 0 0 1px rgba(139, 92, 246, 0.4);
+}
+.dark .attendance-date {
+  color: #f1f5f9;
+}
+.dark .attendance-date small {
+  color: #cbd5e1;
+  opacity: 1;
+}

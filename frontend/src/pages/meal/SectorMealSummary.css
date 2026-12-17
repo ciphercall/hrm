@@ -1,0 +1,120 @@
+.sector-meal-overview-page .global-filters-field label,
+.meal-cost-summary-page .global-filters-field label {
+  font-size: 13px;
+}
+.sector-meal-overview-page .global-filter-select .global-filter-select__control,
+.meal-cost-summary-page .global-filter-select .global-filter-select__control {
+  min-height: 44px;
+  font-size: 14px;
+}
+.sector-meal-overview-page
+  .global-filter-select
+  .global-filter-select__value-container,
+.meal-cost-summary-page
+  .global-filter-select
+  .global-filter-select__value-container {
+  padding: 7px 10px;
+}
+.sector-meal-overview-page .global-filters-actions button,
+.sector-meal-overview-page .global-filters-actions .global-filters-link,
+.meal-cost-summary-page .global-filters-actions button,
+.meal-cost-summary-page .global-filters-actions .global-filters-link {
+  min-height: 40px;
+  font-size: 14px;
+}
+
+.sector-meal-summary .global-table-record td {
+  padding: 12px 16px;
+  text-align: center;
+}
+.sector-meal-summary .global-table-record td:nth-child(2) {
+  text-align: left;
+}
+.sector-meal-summary .global-table-scroll > table {
+  width: max-content;
+  min-width: 100%;
+  table-layout: auto;
+}
+.sector-meal-summary .global-table th small {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+}
+.meal-summary-outsider {
+  color: #be123c;
+}
+.dark .meal-summary-outsider {
+  color: #e5b0bf;
+}
+.meal-summary-value {
+  display: inline-flex;
+  min-width: 30px;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  border-radius: 8px;
+  color: #0f766e;
+  background: rgba(20, 184, 166, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(20, 184, 166, 0.25);
+  font-size: 13px;
+  font-weight: 700;
+}
+.meal-summary-value.is-total {
+  color: #047857;
+  background: rgba(16, 185, 129, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.35);
+}
+.meal-summary-value.is-other {
+  color: #6d28d9;
+  background: rgba(139, 92, 246, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(139, 92, 246, 0.3);
+}
+.meal-summary-value.is-amount {
+  color: #1d4ed8;
+  background: rgba(59, 130, 246, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.28);
+}
+.meal-summary-value.is-empty,
+.meal-summary-value.is-zero {
+  color: #64748b;
+  background: rgba(148, 163, 184, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.16);
+}
+.dark .meal-summary-value {
+  color: #ccfbf1;
+  background: rgba(20, 184, 166, 0.26);
+  box-shadow: inset 0 0 0 1px rgba(20, 184, 166, 0.4);
+}
+.dark .meal-summary-value.is-total {
+  color: #a7f3d0;
+  background: rgba(16, 185, 129, 0.24);
+}
+.dark .meal-summary-value.is-other {
+  color: #ddd6fe;
+  background: rgba(139, 92, 246, 0.26);
+}
+.dark .meal-summary-value.is-amount {
+  color: #bfdbfe;
+  background: rgba(59, 130, 246, 0.24);
+}
+.dark .meal-summary-value.is-empty,
+.dark .meal-summary-value.is-zero {
+  color: #94a3b8;
+  background: rgba(148, 163, 184, 0.1);
+}
+.meal-daily-totals {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #64748b55;
+  border-radius: 10px;
+}
+.meal-daily-totals > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+.meal-daily-totals span {
+  font-size: 12px;
+}

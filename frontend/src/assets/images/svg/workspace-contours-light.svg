@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="760" viewBox="0 0 1600 760" fill="none">
+  <defs>
+    <linearGradient id="contour" x1="80" y1="60" x2="1520" y2="660" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0f766e" stop-opacity=".28"/>
+      <stop offset=".5" stop-color="#5275b8" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#7c57b0" stop-opacity=".28"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#contour)" stroke-width="1.25">
+    <path d="M-180 100C160-120 310 340 690 180S1190-100 1780 240"/>
+    <path d="M-180 130C160-90 310 370 690 210S1190-70 1780 270"/>
+    <path d="M-180 160C160-60 310 400 690 240S1190-40 1780 300"/>
+    <path d="M-180 190C160-30 310 430 690 270S1190-10 1780 330"/>
+    <path d="M-180 220C160 0 310 460 690 300S1190 20 1780 360"/>
+    <path d="M-180 250C160 30 310 490 690 330S1190 50 1780 390"/>
+    <path d="M-180 280C160 60 310 520 690 360S1190 80 1780 420"/>
+    <path d="M-180 310C160 90 310 550 690 390S1190 110 1780 450"/>
+    <path d="M-180 340C160 120 310 580 690 420S1190 140 1780 480"/>
+    <path d="M-180 370C160 150 310 610 690 450S1190 170 1780 510"/>
+    <path d="M-180 400C160 180 310 640 690 480S1190 200 1780 540"/>
+    <path d="M-180 430C160 210 310 670 690 510S1190 230 1780 570"/>
+  </g>
+</svg>

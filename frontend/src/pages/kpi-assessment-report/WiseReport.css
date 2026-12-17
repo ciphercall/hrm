@@ -1,0 +1,65 @@
+.wise-report .employee-detail-section dl {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.wise-group {
+  margin-top: 20px;
+}
+.wise-group > .global-table {
+  margin: 16px 0;
+}
+.wise-group > .employee-button {
+  margin-bottom: 12px;
+}
+.wise-report .global-table-record td {
+  padding: 8px 10px;
+}
+.wise-report .global-table-scroll table {
+  min-width: 100%;
+  width: max-content;
+}
+.wise-print-select {
+  margin: 16px 0;
+  max-width: 600px;
+}
+.wise-print-select label {
+  display: block;
+  margin-bottom: 6px;
+}
+.wise-empty {
+  padding: 24px;
+  text-align: center;
+  border: 1px solid #64748b55;
+  border-radius: 12px;
+  margin-top: 16px;
+}
+@media (max-width: 640px) {
+  .wise-report .employee-detail-section dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.wise-report .global-table-scroll table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+}
+.wise-report .global-table th {
+  padding: 8px 4px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.wise-report .global-table th button {
+  gap: 3px;
+}
+.wise-report .global-table-record td {
+  padding: 6px 4px;
+  overflow-wrap: anywhere;
+}
+.wise-report .global-table-record td p {
+  margin-top: 2px;
+}
+@media (max-width: 1100px) {
+  .wise-report .global-table-scroll table {
+    min-width: 1000px;
+  }
+}

@@ -1,0 +1,186 @@
+.team-summary-table > .global-table .global-table-scroll > table {
+  table-layout: fixed;
+}
+.team-summary-table > .global-table > .global-table-scroll > table > thead th {
+  white-space: normal;
+  padding: 10px;
+}
+.team-summary-table
+  > .global-table
+  > .global-table-scroll
+  > table
+  > tbody
+  > .global-table-record
+  > td {
+  padding: 10px;
+  overflow-wrap: anywhere;
+}
+.team-summary-table
+  > .global-table
+  > .global-table-scroll
+  > table
+  > thead
+  th:first-child {
+  width: 40px;
+}
+.team-summary-table .global-table-record > td:last-child > div {
+  display: flex;
+  justify-content: center;
+}
+.team-attendance-counts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 10px;
+  font-size: 13px;
+}
+.team-attendance-counts [data-type="present"],
+.team-attendance-type[data-type="present"] {
+  color: #047857;
+}
+.team-attendance-counts [data-type="absent"],
+.team-attendance-type[data-type="absent"] {
+  color: #be123c;
+}
+.team-attendance-counts [data-type="leave"],
+.team-attendance-type[data-type="leave"] {
+  color: #0369a1;
+}
+.team-attendance-counts [data-type="holiday"],
+.team-attendance-type[data-type="holiday"] {
+  color: #7c3aed;
+}
+.team-late-number,
+.team-attendance-type.is-late {
+  color: #b45309;
+  font-weight: 600;
+}
+.dark .team-attendance-counts [data-type="present"],
+.dark .team-attendance-type[data-type="present"] {
+  color: #86d9bb;
+}
+.dark .team-attendance-counts [data-type="absent"],
+.dark .team-attendance-type[data-type="absent"] {
+  color: #f0a6b3;
+}
+.dark .team-attendance-counts [data-type="leave"],
+.dark .team-attendance-type[data-type="leave"] {
+  color: #9bcfeb;
+}
+.dark .team-attendance-counts [data-type="holiday"],
+.dark .team-attendance-type[data-type="holiday"] {
+  color: #c4b5fd;
+}
+.dark .team-late-number,
+.dark .team-attendance-type.is-late {
+  color: #e8c67d;
+}
+.team-checkin-breakdown {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(88px, 100%), 1fr));
+  gap: 4px 10px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.team-checkin-breakdown > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.team-checkin-breakdown > span strong {
+  font-weight: 600;
+}
+.team-checkin-breakdown [data-type="zkteco"] {
+  color: #047857;
+}
+.team-checkin-breakdown [data-type="mobile"] {
+  color: #0369a1;
+}
+.team-checkin-breakdown [data-type="out-sector"] {
+  color: #b45309;
+}
+.team-checkin-breakdown [data-type="incomplete"] {
+  color: #be123c;
+}
+.team-checkin-breakdown [data-type="other"] {
+  color: #7c3aed;
+}
+.dark .team-checkin-breakdown [data-type="zkteco"] {
+  color: #86d9bb;
+}
+.dark .team-checkin-breakdown [data-type="mobile"] {
+  color: #9bcfeb;
+}
+.dark .team-checkin-breakdown [data-type="out-sector"] {
+  color: #e8c67d;
+}
+.dark .team-checkin-breakdown [data-type="incomplete"] {
+  color: #f0a6b3;
+}
+.dark .team-checkin-breakdown [data-type="other"] {
+  color: #c4b5fd;
+}
+.team-attendance-daily {
+  padding: 12px;
+  min-width: 0;
+}
+.team-attendance-daily .global-table-scroll table {
+  table-layout: fixed;
+}
+.team-attendance-daily .global-table th {
+  white-space: normal;
+  padding: 8px;
+  font-size: 12px;
+}
+.team-attendance-daily .global-table td {
+  padding: 8px;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.team-attendance-daily .global-table-summary {
+  font-size: 12px;
+}
+.team-print-daily {
+  display: none;
+}
+.team-print-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 12px 0;
+}
+.team-print-options label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.team-print-options select {
+  padding: 8px 10px;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  background: #ffffff80;
+  color: #1e293b;
+}
+.dark .team-print-options select {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-color: #475569;
+}
+@media (max-width: 640px) {
+  .team-summary-table > .global-table > .global-table-scroll > table {
+    table-layout: auto;
+    min-width: 800px;
+  }
+  .team-attendance-daily {
+    padding: 8px;
+  }
+  .team-attendance-daily .global-table-scroll table {
+    min-width: 580px;
+  }
+  .team-print-options {
+    gap: 10px;
+  }
+  .team-print-options label {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

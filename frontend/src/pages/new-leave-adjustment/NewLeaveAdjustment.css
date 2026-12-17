@@ -1,0 +1,175 @@
+.leave-adjustment-page .global-table table {
+  min-width: 1150px;
+}
+.leave-adjustment-page .global-table td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.leave-adjustment-page .global-table-summary {
+  gap: 18px;
+}
+.leave-adjustment-page .global-filters-fields {
+  gap: 14px;
+}
+.leave-adjustment-page .global-filters-field label {
+  margin-bottom: 7px;
+  font-size: 13px;
+}
+.leave-adjustment-page .global-filters-control input,
+.leave-adjustment-page .global-filter-select .global-filter-select__control {
+  min-height: 44px;
+  height: 44px;
+  font-size: 14px;
+}
+.leave-adjustment-page .global-filter-select .global-filter-select__control {
+  align-items: center;
+}
+.leave-adjustment-page
+  .global-filter-select
+  .global-filter-select__value-container {
+  display: flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 12px;
+}
+.leave-adjustment-page
+  .global-filter-select
+  .global-filter-select__single-value,
+.leave-adjustment-page
+  .global-filter-select
+  .global-filter-select__placeholder {
+  line-height: 20px;
+}
+.leave-adjustment-page .global-filter-select .global-filter-select__indicators {
+  height: 42px;
+  align-items: center;
+}
+.leave-adjustment-page .global-filters-actions button,
+.leave-adjustment-page .global-filters-actions .global-filters-link {
+  min-height: 40px;
+  font-size: 14px;
+}
+.leave-adjustment-print-options {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+}
+.leave-adjustment-print-options select {
+  border: 1px solid #64748b;
+  border-radius: 8px;
+  padding: 8px;
+  background: transparent;
+  color: inherit;
+}
+.dark .leave-adjustment-print-options select {
+  background: #0f172a;
+}
+.adjustment-days {
+  color: #0f766e;
+}
+.dark .adjustment-days {
+  color: #5eead4;
+}
+.adjustment-negative {
+  color: #be123c;
+}
+.dark .adjustment-negative {
+  color: #fda4af;
+}
+
+.adjustment-form .employee-form-field .react-select input {
+  min-height: 0;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+  box-shadow: none;
+}
+.adjustment-form .employee-form-field .react-select input:focus {
+  outline: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.adjustment-form .adjustment-scope-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.adjustment-form .adjustment-form-content {
+  min-width: 0;
+  margin-top: 12px;
+  padding: 24px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    rgba(20, 184, 166, 0.07),
+    rgba(148, 163, 184, 0.06) 58%,
+    rgba(129, 140, 248, 0.07)
+  );
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+}
+.dark .adjustment-form .adjustment-form-content {
+  border-color: rgba(100, 116, 139, 0.38);
+  background: linear-gradient(
+    135deg,
+    rgba(20, 184, 166, 0.1),
+    rgba(30, 41, 59, 0.38) 58%,
+    rgba(129, 140, 248, 0.09)
+  );
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+.adjustment-form .adjustment-form-content > header {
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #64748b35;
+}
+.adjustment-form .adjustment-form-content > header h2 {
+  margin: 0;
+  font-size: 19px;
+}
+.adjustment-form .adjustment-reason-field {
+  grid-column: span 2;
+}
+.adjustment-form .adjustment-reason-field textarea {
+  min-height: 110px;
+}
+.adjustment-form .employee-form-footer {
+  justify-content: flex-end;
+  margin-top: 22px;
+  padding-top: 16px;
+}
+.dark .leave-adjustment-page .global-status-trigger[data-status="approved"] {
+  background: #10b98118;
+  color: #6ee7b7;
+  border-color: #10b98155;
+}
+.dark .leave-adjustment-page .global-status-trigger[data-status="declined"] {
+  background: #f43f5e18;
+  color: #fda4af;
+  border-color: #f43f5e55;
+}
+.dark .leave-adjustment-page .global-status-trigger[data-status="pending"] {
+  background: #f59e0b18;
+  color: #fcd34d;
+  border-color: #f59e0b55;
+}
+@media (max-width: 900px) {
+  .adjustment-form .adjustment-scope-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .adjustment-form .adjustment-form-content {
+    padding: 16px;
+    border-radius: 13px;
+  }
+  .adjustment-form .adjustment-scope-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .adjustment-form .adjustment-reason-field {
+    grid-column: auto;
+  }
+}

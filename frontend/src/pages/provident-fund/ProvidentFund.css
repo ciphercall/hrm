@@ -1,0 +1,104 @@
+.providentFund-expanded {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding: 18px 24px;
+}
+.providentFund-expanded strong,
+.providentFund-review dt {
+  color: #64748b;
+  font-size: 12px;
+}
+.dark .providentFund-expanded strong,
+.dark .providentFund-review dt {
+  color: #cbd5e1;
+}
+.providentFund-expanded p {
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.providentFund-review {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.providentFund-review > div {
+  padding: 14px;
+  border: 1px solid #64748b40;
+  border-radius: 10px;
+}
+.providentFund-review dd {
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+@media (max-width: 640px) {
+  .providentFund-expanded,
+  .providentFund-review {
+    grid-template-columns: 1fr;
+  }
+}
+
+.providentFund-withdraw-total {
+  padding: 14px 0;
+  margin-top: 12px;
+  font-size: 14px;
+  color: #0f766e;
+}
+.dark .providentFund-withdraw-total {
+  color: #5eead4;
+}
+.providentFund-withdraw-total strong {
+  font-size: 18px;
+  margin: 0 8px;
+}
+.fund-withdraw-single-page .employee-form-layout,
+.fund-close-single-page {
+  grid-template-columns: minmax(0, 1fr);
+}
+.fund-withdraw-single-page .employee-form-content,
+.fund-close-single-page .employee-form-content {
+  padding: 20px;
+}
+.fund-withdraw-single-page .employee-form-fields,
+.fund-close-single-page .employee-form-fields {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+.fund-withdraw-single-page .employee-form-field > input,
+.fund-close-single-page .employee-form-field > input,
+.fund-withdraw-single-page
+  .searchable-native-select
+  .searchable-native__control,
+.fund-close-single-page .searchable-native-select .searchable-native__control {
+  height: 46px;
+  min-height: 46px;
+  box-sizing: border-box;
+  border-radius: 10px;
+}
+.dark .fund-withdraw-single-page input[type="date"],
+.dark .fund-close-single-page input[type="month"] {
+  color-scheme: dark;
+}
+.fund-withdraw-single-page .employee-form-footer,
+.fund-close-single-page .employee-form-footer {
+  justify-content: flex-end;
+  margin-top: 16px;
+  padding-top: 12px;
+}
+@media (max-width: 1199px) {
+  .fund-withdraw-single-page .employee-form-fields,
+  .fund-close-single-page .employee-form-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 639px) {
+  .fund-withdraw-single-page .employee-form-fields,
+  .fund-close-single-page .employee-form-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fund-withdraw-single-page .employee-form-content,
+  .fund-close-single-page .employee-form-content {
+    padding: 14px;
+  }
+}

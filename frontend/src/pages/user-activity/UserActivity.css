@@ -1,0 +1,198 @@
+.user-activity-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.user-activity-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+.user-activity-summary span {
+  white-space: nowrap;
+}
+.user-activity-summary strong {
+  margin-right: 5px;
+}
+.user-activity-clear {
+  border-color: rgba(244, 63, 94, 0.35);
+  background: rgba(190, 24, 93, 0.13);
+  color: #fda4af;
+}
+.user-activity-clear:hover {
+  border-color: rgba(244, 63, 94, 0.65);
+  background: rgba(190, 24, 93, 0.22);
+}
+.user-activity-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.user-activity-user > span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(45, 212, 191, 0.3);
+  border-radius: 10px;
+  background: rgba(15, 118, 110, 0.2);
+  color: #5eead4;
+  font-weight: 700;
+}
+.user-activity-user > div {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.user-activity-user strong {
+  color: #e2e8f0;
+  font-weight: 650;
+}
+.user-activity-user small {
+  color: #94a3b8;
+  font-size: 11px;
+}
+.user-activity-module {
+  display: inline-flex;
+  max-width: 100%;
+  padding: 4px 8px;
+  border: 1px solid rgba(45, 212, 191, 0.24);
+  border-radius: 999px;
+  background: rgba(15, 118, 110, 0.12);
+  color: #99f6e4;
+  font-size: 12px;
+}
+.user-activity-message {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #cbd5e1;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.user-activity-view-details {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border: 1px solid rgba(45, 212, 191, 0.27);
+  border-radius: 8px;
+  background: rgba(15, 118, 110, 0.13);
+  color: #99f6e4;
+  font-size: 12px;
+  font-weight: 600;
+}
+.user-activity-view-details:hover {
+  border-color: #14b8a6;
+  background: rgba(15, 118, 110, 0.24);
+}
+.user-activity-view-details svg {
+  width: 15px;
+  height: 15px;
+}
+.user-activity-no-details {
+  color: #64748b;
+}
+.user-activity-modal-summary {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 16px;
+  padding: 13px 15px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 11px;
+  background: rgba(15, 118, 110, 0.08);
+}
+.user-activity-modal-summary > span {
+  color: #5eead4;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.user-activity-modal-summary strong {
+  color: #e2e8f0;
+  font-size: 16px;
+}
+.user-activity-modal-summary small {
+  color: #94a3b8;
+  font-size: 12px;
+}
+.user-activity-diff {
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 10px;
+}
+.user-activity-diff-heading,
+.user-activity-diff-row {
+  display: grid;
+  grid-template-columns: minmax(110px, 0.8fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 12px;
+}
+.user-activity-diff-heading {
+  background: rgba(15, 118, 110, 0.2);
+  color: #99f6e4;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.user-activity-diff-row {
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  color: #cbd5e1;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.user-activity-diff-row strong {
+  color: #94a3b8;
+  font-weight: 600;
+}
+.user-activity-diff-row.is-changed {
+  background: rgba(245, 158, 11, 0.08);
+}
+.user-activity-diff-row.is-changed span:last-child {
+  color: #5eead4;
+  font-weight: 600;
+}
+.user-activity-created-data {
+  display: grid;
+  gap: 7px;
+  padding: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 10px;
+}
+.user-activity-created-data > div {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.7fr) minmax(0, 1.3fr);
+  gap: 12px;
+  padding: 7px 2px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  overflow-wrap: anywhere;
+}
+.user-activity-created-data > div:last-child {
+  border-bottom: 0;
+}
+.user-activity-created-data strong {
+  color: #94a3b8;
+  font-size: 12px;
+}
+.user-activity-created-data span,
+.user-activity-detail-empty {
+  color: #cbd5e1;
+  font-size: 13px;
+}
+@media (max-width: 640px) {
+  .user-activity-page {
+    gap: 12px;
+  }
+  .user-activity-summary {
+    gap: 10px 16px;
+  }
+  .user-activity-diff-heading,
+  .user-activity-diff-row {
+    grid-template-columns: minmax(70px, 0.7fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 7px;
+    padding: 8px;
+    font-size: 11px;
+  }
+}

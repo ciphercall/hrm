@@ -1,0 +1,178 @@
+/* src/assets/scss/global.css */
+@font-face {
+  font-family: "SolaimanLipi";
+  font-display: swap;
+  src: url("./fonts/SolaimanLipi.ttf") format("truetype");
+}
+
+/* Keep native date/time picker controls readable in both app themes. */
+body.dark input:is(
+  [type="date"],
+  [type="datetime-local"],
+  [type="month"],
+  [type="time"],
+  [type="week"]
+) {
+  color-scheme: dark !important;
+}
+
+body:not(.dark) input:is(
+  [type="date"],
+  [type="datetime-local"],
+  [type="month"],
+  [type="time"],
+  [type="week"]
+) {
+  color-scheme: light !important;
+}
+
+.solaiman-text {
+  font-family: "SolaimanLipi", sans-serif;
+}
+
+/* A quiet teal / violet atmosphere behind the main data workspace. */
+.main-workspace {
+  --workspace-base: #f4f7fb;
+  --workspace-teal-rgb: 90, 201, 190;
+  --workspace-violet-rgb: 163, 126, 225;
+  --workspace-teal: rgba(var(--workspace-teal-rgb), 0.12);
+  --workspace-violet: rgba(var(--workspace-violet-rgb), 0.18);
+  --workspace-breadcrumb: #475569;
+  --workspace-link: #0f766e;
+  --workspace-dot-base: #476382;
+  --workspace-dot-opacity: 0.4;
+  --workspace-dot-radius: 1px;
+  --workspace-dot-edge: 1.3px;
+  position: relative;
+  isolation: isolate;
+  min-height: calc(var(--vh, 1vh) * 100 - 132px);
+  background-color: var(--workspace-base);
+  background-image:
+    radial-gradient(
+      ellipse 65% 820px at 28% 0%,
+      var(--workspace-teal),
+      transparent 85%
+    ),
+    radial-gradient(
+      ellipse 60% 780px at 78% 0%,
+      var(--workspace-violet),
+      transparent 85%
+    ),
+    radial-gradient(
+      ellipse 60% 650px at 20% 100%,
+      var(--workspace-violet),
+      transparent 85%
+    ),
+    radial-gradient(
+      ellipse 65% 650px at 85% 100%,
+      var(--workspace-teal),
+      transparent 85%
+    );
+}
+
+.dark .main-workspace {
+  --workspace-base: #090f19;
+  --workspace-teal-rgb: 65, 185, 172;
+  --workspace-violet-rgb: 151, 104, 220;
+  --workspace-teal: rgba(var(--workspace-teal-rgb), 0.13);
+  --workspace-violet: rgba(var(--workspace-violet-rgb), 0.21);
+  --workspace-breadcrumb: #f1f5f9;
+  --workspace-link: #b3eee7;
+  --workspace-dot-base: #a4b6d1;
+  --workspace-dot-opacity: 0.22;
+  --workspace-dot-radius: 0.8px;
+  --workspace-dot-edge: 1px;
+  color: #f1f5f9;
+}
+
+.main-workspace::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--workspace-dot-opacity);
+  background-color: var(--workspace-dot-base);
+  background-image:
+    radial-gradient(
+      ellipse 65% 820px at 28% 0%,
+      rgb(var(--workspace-teal-rgb)),
+      transparent 85%
+    ),
+    radial-gradient(
+      ellipse 60% 780px at 78% 0%,
+      rgb(var(--workspace-violet-rgb)),
+      transparent 85%
+    ),
+    radial-gradient(
+      ellipse 60% 650px at 20% 100%,
+      rgb(var(--workspace-violet-rgb)),
+      transparent 85%
+    ),
+    radial-gradient(
+      ellipse 65% 650px at 85% 100%,
+      rgb(var(--workspace-teal-rgb)),
+      transparent 85%
+    );
+  -webkit-mask-image: radial-gradient(
+    circle,
+    #000 var(--workspace-dot-radius),
+    transparent var(--workspace-dot-edge)
+  );
+  mask-image: radial-gradient(
+    circle,
+    #000 var(--workspace-dot-radius),
+    transparent var(--workspace-dot-edge)
+  );
+  -webkit-mask-size: 28px 28px;
+  mask-size: 28px 28px;
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+  background-position: center top;
+  background-repeat: repeat;
+}
+
+/* Brighten neutral text in the workspace while preserving status colors. */
+.dark .main-workspace :is(h1, h2, h3, h4, h5, h6, .card-title),
+.dark .main-workspace .dark\:text-slate-300 {
+  color: #f8fafc;
+}
+
+.dark .main-workspace :is(.dark\:text-slate-400, .card-subtitle, .form-label) {
+  color: #e2e8f0;
+}
+
+.dark .main-workspace :is(.global-table-footer, .global-table-empty) {
+  color: #cbd5e1;
+}
+
+.dark .main-workspace .global-table-record td {
+  color: #f1f5f9;
+}
+
+.main-workspace .breadcrumbs {
+  color: var(--workspace-breadcrumb);
+}
+
+.main-workspace .breadcrumbs > li {
+  color: var(--workspace-breadcrumb);
+}
+
+.main-workspace .breadcrumbs > li:not(:last-child) {
+  color: var(--workspace-link);
+}
+
+@media print {
+  .main-workspace {
+    background: #fff;
+  }
+
+  .main-workspace::before {
+    display: none;
+  }
+
+  .main-workspace .breadcrumbs > li,
+  .main-workspace .breadcrumbs > li:not(:last-child) {
+    color: #334155;
+  }
+}

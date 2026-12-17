@@ -1,0 +1,47 @@
+.probation-proposal-input {
+  width: 100%;
+  max-width: 240px;
+  min-width: 120px;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.65);
+  color: #0f172a;
+  font-size: 13px;
+}
+.dark .probation-proposal-input {
+  background: rgba(15, 23, 42, 0.65);
+  color: #f1f5f9;
+  border-color: #64748b;
+}
+.probation-proposal-input:focus {
+  outline: 2px solid #14b8a6;
+  outline-offset: 2px;
+}
+.probation-new-salary {
+  color: #0f766e;
+}
+.dark .probation-new-salary {
+  color: #5eead4;
+}
+.probation-filter-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 14px 18px;
+  margin: 14px 0;
+  border: 1px solid #64748b40;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #14b8a60d, #8b5cf60a);
+  font-size: 13px;
+}
+.probation-filter-summary strong {
+  margin-left: 6px;
+}
+.probation-filter-summary > span:last-child {
+  flex-basis: 100%;
+  color: #64748b;
+}
+.dark .probation-filter-summary > span:last-child {
+  color: #cbd5e1;
+}

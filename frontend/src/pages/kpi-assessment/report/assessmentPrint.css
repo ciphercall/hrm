@@ -1,0 +1,522 @@
+/* Existing assessment print styles, kept separate from report rendering logic. */
+body {
+  margin: 0;
+}
+
+.assessment-print-screen {
+  background: #d9e0e8;
+  min-height: 100vh;
+  padding: 14px 0 30px 0;
+  overflow-x: auto;
+}
+
+.assessment-print-toolbar {
+  width: 1122px;
+  max-width: calc(100vw - 30px);
+  margin: 0 auto 10px auto;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.assessment-print-paper {
+  width: 297mm;
+  min-height: 210mm;
+
+  margin: 0 auto;
+
+  background: #ffffff !important;
+  color: #000000 !important;
+
+  box-sizing: border-box;
+
+  padding: 5mm 5mm 6mm 5mm;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  font-size: 10px;
+  line-height: 1.2;
+
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+
+  opacity: 1 !important;
+}
+
+.assessment-print-paper,
+.assessment-print-paper div,
+.assessment-print-paper span,
+.assessment-print-paper table,
+.assessment-print-paper td,
+.assessment-print-paper th,
+.assessment-print-paper p,
+.assessment-print-paper h1,
+.assessment-print-paper h2,
+.assessment-print-paper h3,
+.assessment-print-paper h4,
+.assessment-print-paper h5,
+.assessment-print-paper h6 {
+  color: #000000 !important;
+  opacity: 1 !important;
+}
+
+.assessment-print-paper table {
+  border-spacing: 0;
+}
+
+.assessment-letterhead,
+.assessment-letterhead * {
+  color: #000 !important;
+  opacity: 1 !important;
+}
+
+.assessment-print-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+
+  margin-top: 2px;
+  margin-bottom: 5px;
+}
+
+.assessment-print-title {
+  margin: 0;
+  padding: 0;
+
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.assessment-print-subtitle {
+  font-size: 9px;
+  margin-top: 2px;
+}
+
+.assessment-print-date {
+  text-align: right;
+
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.print-table {
+  width: 100%;
+
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.print-table th {
+  border: 1px solid #222 !important;
+
+  background: #eeeeee !important;
+  color: #000 !important;
+
+  padding: 4px 3px;
+
+  font-size: 9px;
+  font-weight: 700;
+
+  line-height: 1.15;
+  vertical-align: middle;
+}
+
+.print-table td {
+  border: 1px solid #222 !important;
+  color: #000 !important;
+
+  padding: 4px 3px;
+
+  font-size: 9px;
+  line-height: 1.15;
+
+  vertical-align: middle;
+}
+
+.overall-summary {
+  margin-bottom: 5px;
+}
+
+.overall-summary td {
+  border: 1px solid #333 !important;
+
+  padding: 4px 6px;
+
+  text-align: center;
+  font-size: 9px;
+}
+
+.summary-label {
+  font-weight: 600;
+}
+
+.summary-value {
+  margin-left: 3px;
+
+  font-weight: 700;
+}
+
+.assessment-report-section {
+  margin-bottom: 14px;
+}
+
+.assessment-group-info {
+  border: 1px solid #222;
+
+  margin-bottom: 5px;
+}
+
+.assessment-group-title {
+  text-align: center;
+
+  padding: 4px;
+
+  border-bottom: 1px solid #222;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.assessment-group-month {
+  margin-top: 1px;
+
+  font-size: 8.5px;
+  font-weight: 500;
+}
+
+.assessment-info-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.assessment-info-table td {
+  width: 25%;
+
+  border-right: 1px solid #222;
+  border-bottom: 1px solid #222;
+
+  padding: 4px 6px;
+
+  font-size: 9px;
+  line-height: 1.2;
+}
+
+.assessment-info-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.assessment-info-table td:last-child {
+  border-right: 0;
+}
+
+.info-label {
+  font-weight: 700;
+}
+
+.employee-result-table {
+  width: 100%;
+
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.employee-result-table thead {
+  display: table-header-group;
+}
+
+.employee-result-table th {
+  border: 1px solid #111 !important;
+
+  background: #ededed !important;
+
+  padding: 4px 2px;
+
+  font-size: 8.5px;
+  font-weight: 700;
+
+  text-align: center;
+
+  line-height: 1.1;
+
+  white-space: nowrap;
+}
+
+.employee-result-table td {
+  border: 1px solid #222 !important;
+
+  padding: 4px 3px;
+
+  font-size: 8.8px;
+  line-height: 1.15;
+
+  vertical-align: middle;
+}
+
+.employee-result-table tbody tr {
+  min-height: 26px;
+}
+
+.employee-sl {
+  width: 26px;
+  text-align: center;
+}
+
+.employee-name-col {
+  min-width: 125px;
+  width: 145px;
+}
+
+.employee-position-col {
+  min-width: 105px;
+  width: 120px;
+}
+
+.employee-money-col {
+  min-width: 50px;
+
+  text-align: right;
+  white-space: nowrap;
+}
+
+.employee-question-col {
+  min-width: 27px;
+  width: 28px;
+
+  text-align: center;
+}
+
+.employee-result-col {
+  min-width: 38px;
+
+  text-align: center;
+  white-space: nowrap;
+}
+
+.employee-name {
+  font-size: 9.2px;
+  font-weight: 700;
+
+  line-height: 1.15;
+}
+
+.employee-code {
+  margin-top: 2px;
+
+  font-size: 8px;
+}
+
+.employee-designation {
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.employee-department {
+  margin-top: 2px;
+
+  font-size: 8px;
+}
+
+.service-bill-qualified {
+  font-weight: 700;
+}
+
+.service-bill-not-qualified {
+  font-weight: 700;
+}
+
+.employee-total-row td {
+  background: #eeeeee !important;
+
+  border-top: 2px solid #111 !important;
+
+  font-weight: 700;
+}
+
+.employee-total-label {
+  text-align: right !important;
+
+  font-size: 9px !important;
+  font-weight: 700 !important;
+
+  padding-right: 8px !important;
+}
+
+.group-summary {
+  margin-top: 4px;
+}
+
+.group-summary td {
+  border: 1px solid #333 !important;
+
+  padding: 4px;
+
+  font-size: 8.5px;
+
+  text-align: center;
+}
+
+.service-bill-summary {
+  margin-top: 4px;
+}
+
+.service-bill-summary td {
+  border: 1px solid #333 !important;
+
+  padding: 4px 6px;
+
+  font-size: 8.5px;
+
+  text-align: center;
+}
+
+.question-reference {
+  margin-top: 7px;
+}
+
+.question-reference-title {
+  margin-bottom: 3px;
+
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.question-reference-table {
+  width: 100%;
+
+  border-collapse: collapse;
+}
+
+.question-reference-table th {
+  border: 1px solid #222 !important;
+
+  background: #eeeeee !important;
+
+  padding: 4px;
+
+  font-size: 8.5px;
+  font-weight: 700;
+}
+
+.question-reference-table td {
+  border: 1px solid #222 !important;
+
+  padding: 4px;
+
+  font-size: 8.5px;
+  line-height: 1.15;
+}
+
+.report-group-footer {
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: 3px;
+
+  font-size: 7.5px;
+}
+
+.final-report-footer {
+  margin-top: 12px;
+  padding-top: 3px;
+
+  border-top: 1px solid #333;
+
+  display: flex;
+  justify-content: space-between;
+
+  font-size: 7.5px;
+}
+
+@page {
+  size: A4 landscape;
+  margin: 6mm;
+}
+
+@media print {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+
+    background: #ffffff !important;
+    color: #000000 !important;
+
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .assessment-print-toolbar {
+    display: none !important;
+  }
+
+  .assessment-print-screen {
+    background: #ffffff !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    min-height: auto !important;
+  }
+
+  .assessment-print-paper {
+    width: 100% !important;
+    min-height: auto !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    box-shadow: none !important;
+  }
+
+  .assessment-report-section {
+    page-break-inside: auto;
+    break-inside: auto;
+  }
+
+  .employee-result-table {
+    page-break-inside: auto;
+  }
+
+  .employee-result-table thead {
+    display: table-header-group;
+  }
+
+  .employee-result-table tfoot {
+    display: table-footer-group;
+  }
+
+  .employee-result-table tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .employee-total-row {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .question-reference {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .group-summary {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .service-bill-summary {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .assessment-report-section + .assessment-report-section {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  .assessment-letterhead {
+    page-break-inside: avoid;
+  }
+}

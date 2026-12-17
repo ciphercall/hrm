@@ -1,0 +1,37 @@
+.meal-cost-page .global-table-scroll table {
+  table-layout: fixed;
+  width: 100%;
+  min-width: 0;
+}
+.meal-cost-page .global-table-record td {
+  padding: 8px 9px;
+  vertical-align: middle;
+}
+.meal-cost-page .global-table-record {
+  font-size: 15px;
+}
+.meal-cost-page .global-table th {
+  padding: 10px;
+  font-size: 15px;
+}
+.meal-cost-page .global-table th {
+  white-space: normal;
+}
+.meal-cost-page .global-table-record p {
+  margin: 3px 0;
+  line-height: 1.45;
+}
+.meal-cost-page .global-table-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.meal-cost-page .global-table-summary > span {
+  display: inline-flex;
+  gap: 5px;
+}
+@media (max-width: 760px) {
+  .meal-cost-page .global-table-scroll table {
+    min-width: 750px;
+  }
+}

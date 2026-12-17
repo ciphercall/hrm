@@ -1,0 +1,38 @@
+.guest-meal-view .global-filters-field label {
+  font-size: 13px;
+}
+.guest-meal-view .global-filters-control input,
+.guest-meal-view .global-filter-select .global-filter-select__control {
+  min-height: 44px;
+  height: 44px;
+  font-size: 14px;
+}
+.guest-meal-view .global-filter-select .global-filter-select__value-container {
+  align-items: center;
+  height: 100%;
+  padding: 0 10px;
+}
+.guest-meal-view .global-filters-actions button,
+.guest-meal-view .global-filters-actions .global-filters-link {
+  min-height: 40px;
+  font-size: 14px;
+}
+
+.guest-meal-view .global-table-scroll table {
+  table-layout: fixed;
+  width: 100%;
+  min-width: 0;
+}
+.guest-meal-view .global-table-record td {
+  padding: 10px 12px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  .guest-meal-view .global-table-record td {
+    padding: 8px 5px;
+  }
+  .guest-meal-view .global-table th {
+    padding: 8px 5px;
+    font-size: 10px;
+  }
+}

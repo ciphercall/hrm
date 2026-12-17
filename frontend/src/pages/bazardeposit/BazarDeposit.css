@@ -1,0 +1,139 @@
+.deposit-page .global-table-scroll table {
+  table-layout: fixed;
+  min-width: 1180px;
+}
+.deposit-page .global-table-record td {
+  padding: 8px 9px;
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+  line-height: 1.35;
+}
+.deposit-page .global-table th {
+  white-space: normal;
+  padding: 9px;
+}
+.deposit-page .global-filters-heading h5 {
+  font-size: 16px;
+}
+.deposit-page .global-filters-caption {
+  font-size: 13px;
+}
+.deposit-page .global-filters-field label {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.deposit-page .global-filters-control input,
+.deposit-page .global-filters-control select {
+  height: 44px;
+  font-size: 15px;
+}
+.deposit-page .global-filters-actions button,
+.deposit-page .global-filters-link {
+  font-size: 14px;
+  line-height: 20px;
+}
+.deposit-page .global-table th:last-child,
+.deposit-page .global-table-record td:last-child {
+  width: 100px;
+  min-width: 100px;
+  text-align: center;
+  white-space: nowrap;
+}
+.deposit-page .global-table-record td:last-child > div {
+  display: flex;
+  justify-content: center;
+}
+.deposit-credit {
+  color: #0f766e;
+}
+.deposit-withdraw {
+  color: #be123c;
+}
+.dark .deposit-credit {
+  color: #a1ddd2;
+}
+.dark .deposit-withdraw {
+  color: #e5b0bf;
+}
+.deposit-form .employee-form-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.deposit-field-note {
+  grid-column: 1 / -1;
+}
+.deposit-note-cell {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.deposit-form .employee-form-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+.deposit-form .employee-form-content {
+  padding: 20px;
+}
+.deposit-form .react-select input,
+.deposit-form .react-select input:focus {
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+.deposit-form .react-select .select__control {
+  min-height: 46px;
+}
+.deposit-form .employee-form-footer {
+  justify-content: flex-end;
+  margin-top: 16px;
+  padding-top: 12px;
+}
+.deposit-balance {
+  margin-top: 12px;
+}
+.deposit-modal-form .employee-form-content {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.bazar-deposit-modal-panel {
+  border: 1px solid rgba(148, 163, 184, 0.28) !important;
+  border-radius: 18px !important;
+  background: linear-gradient(135deg, #f0fdfa, #f8fafc 60%, #eef2ff) !important;
+}
+.dark .bazar-deposit-modal-panel {
+  border-color: rgba(100, 116, 139, 0.35) !important;
+  background: linear-gradient(135deg, #183034, #1e293b 60%, #28233c) !important;
+}
+.bazar-deposit-modal-header {
+  background: linear-gradient(110deg, #115e59, #0f766e 55%, #164e63) !important;
+  border-radius: 17px 17px 0 0;
+}
+.deposit-modal-form .employee-form-fields {
+  gap: 14px;
+}
+@media (max-width: 1000px) {
+  .deposit-form .employee-form-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .deposit-form .employee-form-fields {
+    grid-template-columns: 1fr;
+  }
+  .deposit-field-note {
+    grid-column: auto;
+  }
+  .deposit-form .employee-form-content {
+    padding: 14px;
+  }
+  .deposit-modal-form .employee-form-content {
+    padding: 0;
+  }
+}

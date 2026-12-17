@@ -1,0 +1,77 @@
+.stock-page .global-table table {
+  min-width: 1100px;
+}
+.stock-page .global-table td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.stock-page .global-table-summary {
+  gap: 18px;
+}
+.stock-page .global-filters-fields {
+  gap: 14px;
+}
+.stock-page .global-filters-field label {
+  margin-bottom: 7px;
+  font-size: 13px;
+}
+.stock-page .global-filters-control input,
+.stock-page .global-filter-select .global-filter-select__control {
+  min-height: 44px;
+  height: 44px;
+  font-size: 14px;
+}
+.stock-page .global-filter-select .global-filter-select__control {
+  align-items: center;
+}
+.stock-page .global-filter-select .global-filter-select__value-container {
+  display: flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 12px;
+}
+.stock-page .global-filter-select .global-filter-select__single-value,
+.stock-page .global-filter-select .global-filter-select__placeholder {
+  line-height: 20px;
+}
+.stock-page .global-filter-select .global-filter-select__indicators {
+  height: 42px;
+  align-items: center;
+}
+.stock-page .global-filters-actions button,
+.stock-page .global-filters-actions .global-filters-link {
+  min-height: 40px;
+  font-size: 14px;
+}
+.stock-quantity {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.stock-quantity[data-kind="balance"] {
+  color: #0f766e;
+}
+.dark .stock-quantity[data-kind="balance"] {
+  color: #5eead4;
+}
+.stock-quantity.is-negative {
+  color: #be123c;
+}
+.dark .stock-quantity.is-negative {
+  color: #fda4af;
+}
+.stock-print-options {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+}
+.stock-print-options select {
+  border: 1px solid #64748b;
+  border-radius: 8px;
+  padding: 8px;
+  background: transparent;
+  color: inherit;
+}
+.dark .stock-print-options select {
+  background: #0f172a;
+}

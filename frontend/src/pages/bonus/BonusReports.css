@@ -1,0 +1,94 @@
+.bonus-report-page .global-table table {
+  min-width: 900px;
+}
+.bonus-report-page .bonus-employee-table .global-table-scroll table {
+  min-width: 1440px;
+  table-layout: fixed;
+}
+.bonus-report-page .bonus-summary-table .global-table-scroll {
+  max-height: 780px;
+}
+.bonus-report-page .global-table td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.bonus-report-page .global-table-summary {
+  gap: 18px;
+}
+.bonus-report-page .global-filters-field label {
+  font-size: 13px;
+}
+.bonus-report-page .global-filters-control input,
+.bonus-report-page .global-filters-control select {
+  height: 44px;
+  font-size: 14px;
+}
+.bonus-report-page .global-filter-select .global-filter-select__control {
+  min-height: 44px;
+  font-size: 14px;
+}
+.bonus-report-page .global-filters-actions button,
+.bonus-report-page .global-filters-link {
+  min-height: 40px;
+  font-size: 14px;
+}
+.bonus-report-page .global-filters-heading h5 {
+  font-size: 15px;
+}
+.bonus-report-amount {
+  color: #0f766e;
+}
+.dark .bonus-report-amount {
+  color: #5eead4;
+}
+.bonus-report-status {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid #64748b55;
+  border-radius: 99px;
+  font-size: 13px;
+  background: #64748b12;
+  color: #475569;
+}
+.bonus-report-status[data-status="approved"] {
+  background: #10b98112;
+  color: #047857;
+  border-color: #10b98155;
+}
+.bonus-report-status[data-status="declined"] {
+  background: #f43f5e12;
+  color: #be123c;
+  border-color: #f43f5e55;
+}
+.bonus-report-status[data-status="pending"] {
+  background: #f59e0b12;
+  color: #b45309;
+  border-color: #f59e0b55;
+}
+.dark .bonus-report-status {
+  color: #cbd5e1;
+}
+.dark .bonus-report-status[data-status="approved"] {
+  color: #6ee7b7;
+}
+.dark .bonus-report-status[data-status="declined"] {
+  color: #fda4af;
+}
+.dark .bonus-report-status[data-status="pending"] {
+  color: #fcd34d;
+}
+.dark .bonus-report-page .global-status-trigger[data-status="approved"] {
+  background: #10b98118;
+  color: #6ee7b7;
+  border-color: #10b98155;
+}
+.dark .bonus-report-page .global-status-trigger[data-status="declined"] {
+  background: #f43f5e18;
+  color: #fda4af;
+  border-color: #f43f5e55;
+}
+.dark .bonus-report-page .global-status-trigger[data-status="pending"] {
+  background: #f59e0b18;
+  color: #fcd34d;
+  border-color: #f59e0b55;
+}

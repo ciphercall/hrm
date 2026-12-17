@@ -1,0 +1,65 @@
+.employee-count-expanded {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding: 18px 24px;
+}
+.employee-count-expanded strong {
+  font-size: 12px;
+  color: #64748b;
+}
+.dark .employee-count-expanded strong {
+  color: #cbd5e1;
+}
+.employee-count-expanded p {
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.employee-count-record-totals {
+  white-space: nowrap;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.employee-count-record-totals strong {
+  color: #475569;
+  font-weight: 600;
+}
+.dark .employee-count-record-totals strong {
+  color: #cbd5e1;
+}
+.attendance-counts [data-type="invalid"] {
+  background: rgba(100, 116, 139, 0.09);
+  color: #475569;
+}
+.dark .attendance-counts [data-type="invalid"] {
+  color: #e2e8f0;
+}
+.employee-count-total[data-type="present"] strong {
+  color: #0f766e;
+}
+.employee-count-total[data-type="absent"] strong {
+  color: #be123c;
+}
+.employee-count-total[data-type="leave"] strong {
+  color: #a16207;
+}
+.employee-count-total[data-type="holiday"] strong {
+  color: #7c3aed;
+}
+.dark .employee-count-total[data-type="present"] strong {
+  color: #99f6e4;
+}
+.dark .employee-count-total[data-type="absent"] strong {
+  color: #fda4af;
+}
+.dark .employee-count-total[data-type="leave"] strong {
+  color: #fde68a;
+}
+.dark .employee-count-total[data-type="holiday"] strong {
+  color: #ddd6fe;
+}
+@media (max-width: 600px) {
+  .employee-count-expanded {
+    grid-template-columns: 1fr;
+  }
+}

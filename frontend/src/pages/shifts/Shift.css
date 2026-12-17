@@ -1,0 +1,133 @@
+@import "../employees/css/Employees.css";
+.shift-page .global-table-record td {
+  padding: 8px 12px;
+  overflow-wrap: anywhere;
+}
+.shift-name-cell p {
+  margin-top: 3px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+.shift-expanded {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  padding: 14px;
+}
+.shift-expanded strong {
+  font-size: 12px;
+  color: #94a3b8;
+}
+.shift-expanded p {
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.shift-option-notice {
+  margin: 8px 0;
+  color: #b45309;
+  font-size: 13px;
+}
+.shift-form .employee-form-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.shift-form .employee-form-fields input,
+.shift-form .employee-form-fields select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  margin: 8px 0 16px;
+  background: white;
+  color: #1e293b;
+}
+.dark .shift-form .employee-form-fields input,
+.dark .shift-form .employee-form-fields select {
+  background: rgba(15, 23, 42, 0.65);
+  color: #f1f5f9;
+  border-color: #64748b;
+  color-scheme: dark;
+}
+.shift-form .shift-select {
+  margin: 8px 0 16px;
+}
+.shift-select__control {
+  min-height: 42px !important;
+  border-color: #94a3b8 !important;
+  background: #fff !important;
+}
+.dark .shift-select__control,
+.dark .shift-select__menu {
+  background: #111827 !important;
+  border-color: #64748b !important;
+}
+.dark .shift-select__single-value,
+.dark .shift-select__input-container,
+.dark .shift-select__placeholder {
+  color: #e2e8f0 !important;
+}
+.shift-review {
+  margin-top: 8px;
+  padding: 14px;
+  border: 1px solid #64748b55;
+  border-radius: 10px;
+}
+.shift-review > div {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) 2fr;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #64748b33;
+}
+.shift-review > div:last-child {
+  border: 0;
+}
+.shift-review strong {
+  color: #64748b;
+}
+.shift-profile {
+  align-items: center;
+}
+.shift-profile-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 80px;
+  height: 80px;
+  border: 1px solid #99f6e455;
+  border-radius: 16px;
+  background: #0d948812;
+  color: #0f766e;
+  font-size: 36px;
+}
+.dark .shift-profile-mark {
+  color: #5eead4;
+  background: #0d948822;
+}
+.shift-profile h2 {
+  overflow-wrap: anywhere;
+}
+.shift-info-section dl {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.shift-info-section dd {
+  overflow-wrap: anywhere;
+}
+.shift-detail-grid .employee-detail-section {
+  margin-top: 14px;
+}
+@media (max-width: 760px) {
+  .shift-expanded {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .shift-page .global-table-scroll table {
+    min-width: 900px;
+  }
+  .shift-form .employee-form-fields,
+  .shift-info-section dl {
+    grid-template-columns: 1fr;
+  }
+  .shift-review > div {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+}

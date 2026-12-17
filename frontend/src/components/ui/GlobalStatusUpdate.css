@@ -1,0 +1,224 @@
+.global-status-alert {
+  z-index: 100000;
+  backdrop-filter: blur(4px);
+}
+.global-status-alert.swal2-backdrop-show {
+  background: rgba(15, 23, 42, 0.5);
+}
+.global-status-popup {
+  border-radius: 16px;
+  font-family: inherit;
+  border: 1px solid #94a3b84d;
+  box-shadow: 0 20px 60px #0f172a26;
+  backdrop-filter: blur(16px);
+}
+.global-status-popup .swal2-title {
+  font-size: 23px;
+  color: #115e59;
+}
+.dark .global-status-popup {
+  border-color: #64748b4d;
+  box-shadow: 0 20px 60px #0005;
+}
+.dark .global-status-popup .swal2-title {
+  color: #99f6e4;
+}
+.global-status-popup .swal2-html-container {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.global-status-popup .swal2-select {
+  font-size: 14px;
+  border: 1px solid #94a3b860;
+  border-radius: 8px;
+  background: #ffffff80;
+  color: inherit;
+  padding: 10px 12px;
+}
+.global-status-popup .swal2-select:focus {
+  border-color: #0d9488;
+  box-shadow: 0 0 0 3px #14b8a626;
+}
+.dark .global-status-popup .swal2-select {
+  background: #0f172a80;
+  border-color: #475569;
+}
+.global-status-popup .swal2-question {
+  color: #0d9488;
+  border-color: #0d948880;
+}
+.dark .global-status-popup .swal2-question {
+  color: #5eead4;
+  border-color: #5eead480;
+}
+.dark .global-status-popup .swal2-select option {
+  background: #1e293b;
+  color: #f1f5f9;
+}
+.global-status-popup .swal2-actions button {
+  font-size: 13px;
+  border-radius: 8px;
+}
+.global-status-popup .swal2-validation-message {
+  background: #fff1f2;
+  color: #be123c;
+  font-size: 13px;
+  border-radius: 8px;
+  margin: 12px 24px 0;
+}
+.dark .global-status-popup .swal2-validation-message {
+  background: #4c05194d;
+  color: #fda4af;
+}
+.global-status-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 13px;
+  text-transform: capitalize;
+}
+.global-status-trigger::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.global-status-trigger[data-status="approved"],
+.global-status-trigger[data-status="published"] {
+  color: #047857;
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+}
+.global-status-trigger[data-status="pending"] {
+  color: #b45309;
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+.global-status-trigger[data-status="declined"],
+.global-status-trigger[data-status="terminated"],
+.global-status-trigger[data-status="closed"] {
+  color: #be123c;
+  background: #fff1f2;
+  border-color: #fecdd3;
+}
+.dark .global-status-trigger {
+  color: #cbd5e1;
+  background: #334155;
+  border-color: #475569;
+}
+.dark .global-status-trigger[data-status="approved"],
+.dark .global-status-trigger[data-status="published"] {
+  color: #6ee7b7;
+  background: #064e3b;
+  border-color: #047857;
+}
+.dark .global-status-trigger[data-status="pending"] {
+  color: #fcd34d;
+  background: #451a03;
+  border-color: #92400e;
+}
+.dark .global-status-trigger[data-status="declined"],
+.dark .global-status-trigger[data-status="terminated"],
+.dark .global-status-trigger[data-status="closed"] {
+  color: #fda4af;
+  background: #4c0519;
+  border-color: #9f1239;
+}
+.global-status-trigger:focus-visible {
+  outline: 2px solid #0d9488;
+  outline-offset: 3px;
+}
+
+.global-status-trigger[data-status="hired"] {
+  color: #0369a1;
+  background: #f0f9ff;
+  border-color: #bae6fd;
+}
+.global-status-trigger[data-status="waiting"] {
+  color: #6d28d9;
+  background: #f5f3ff;
+  border-color: #ddd6fe;
+}
+.dark .global-status-trigger[data-status="hired"] {
+  color: #7dd3fc;
+  background: #0c4a6e;
+  border-color: #0369a1;
+}
+.dark .global-status-trigger[data-status="waiting"] {
+  color: #c4b5fd;
+  background: #2e1065;
+  border-color: #6d28d9;
+}
+
+.global-status-trigger[data-status="authorized"] {
+  color: #0369a1;
+  background: #f0f9ff;
+  border-color: #bae6fd;
+}
+.global-status-trigger[data-status="inactive"] {
+  color: #475569;
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+.dark .global-status-trigger[data-status="authorized"] {
+  color: #7dd3fc;
+  background: #0c4a6e;
+  border-color: #0369a1;
+}
+.dark .global-status-trigger[data-status="inactive"] {
+  color: #cbd5e1;
+  background: #334155;
+  border-color: #64748b;
+}
+
+.global-status-trigger[data-status="selected"] {
+  color: #047857;
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+}
+.dark .global-status-trigger[data-status="selected"] {
+  color: #6ee7b7;
+  background: #064e3b;
+  border-color: #059669;
+}
+.global-status-trigger[data-status="rejected"] {
+  color: #be123c;
+  background: #fff1f2;
+  border-color: #fecdd3;
+}
+.dark .global-status-trigger[data-status="rejected"] {
+  color: #fda4af;
+  background: #4c0519;
+  border-color: #9f1239;
+}
+
+.global-status-popup .swal2-textarea {
+  font-family: inherit;
+  font-size: 14px;
+  border: 1px solid #94a3b860;
+  border-radius: 8px;
+  background: #ffffff80;
+  color: inherit;
+}
+.dark .global-status-popup .swal2-textarea {
+  background: #0f172a80;
+  border-color: #475569;
+}
+
+.global-status-popup .swal2-validation-message {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  line-height: 1.5;
+  max-width: calc(100% - 48px);
+  text-align: left;
+}

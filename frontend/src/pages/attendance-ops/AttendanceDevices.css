@@ -1,0 +1,225 @@
+.device-expanded {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding: 18px 24px;
+}
+.device-expanded strong {
+  font-size: 12px;
+  color: #64748b;
+}
+.dark .device-expanded strong {
+  color: #cbd5e1;
+}
+.device-expanded p {
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.attendance-device-workspace .global-table-scroll table {
+  table-layout: fixed;
+}
+.attendance-device-workspace .global-table th {
+  white-space: normal;
+  padding: 10px;
+}
+.attendance-device-workspace .global-table td {
+  padding: 10px;
+  overflow-wrap: anywhere;
+}
+.attendance-device-workspace .global-table th:first-child {
+  width: 40px;
+}
+.attendance-device-workspace .global-table th:last-child,
+.attendance-device-workspace .global-table-record td:last-child {
+  text-align: center;
+}
+.attendance-device-workspace .global-table-record td:last-child > div {
+  display: flex;
+  justify-content: center;
+}
+.device-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  padding: 5px 11px;
+  border: 1px solid #94a3b838;
+  border-radius: 999px;
+  background: #64748b12;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.device-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  background: currentColor;
+  border-radius: 50%;
+}
+.device-status[data-status="approved"] {
+  color: #047857;
+  background: #10b98112;
+  border-color: #10b98130;
+}
+.device-status[data-status="pending"] {
+  color: #a16207;
+  background: #f59e0b12;
+  border-color: #f59e0b30;
+}
+.device-status[data-status="supervisor_approved"] {
+  color: #0369a1;
+  background: #0ea5e912;
+  border-color: #0ea5e930;
+}
+.device-status[data-status="rejected"] {
+  color: #be123c;
+  background: #f43f5e0d;
+  border-color: #f43f5e26;
+}
+.dark .device-status {
+  color: #cbd5e1;
+}
+.dark .device-status[data-status="approved"] {
+  color: #86d9bb;
+  background: #10b98114;
+  border-color: #34d39938;
+}
+.dark .device-status[data-status="pending"] {
+  color: #e8c67d;
+  background: #f59e0b14;
+  border-color: #fbbf2438;
+}
+.dark .device-status[data-status="supervisor_approved"] {
+  color: #9bcfeb;
+  background: #0ea5e914;
+  border-color: #38bdf838;
+}
+.dark .device-status[data-status="rejected"] {
+  color: #f0a6b3;
+  background: #f43f5e12;
+  border-color: #fb718538;
+}
+.attendance-device-workspace .device-requirement {
+  color: #a16207;
+}
+.dark .attendance-device-workspace .device-requirement {
+  color: #e8c67d;
+}
+@media (max-width: 640px) {
+  .attendance-device-workspace .global-table-scroll table {
+    table-layout: auto;
+    min-width: 750px;
+  }
+  .device-expanded {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+}
+
+.device-status {
+  text-transform: capitalize;
+}
+button.device-status {
+  cursor: pointer;
+}
+button.device-status:focus-visible {
+  outline: 2px solid #0d9488;
+  outline-offset: 3px;
+}
+button.device-status:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+.device-approval-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+}
+.device-approval-backdrop {
+  position: fixed;
+  inset: 0;
+  background: #0f172a80;
+  backdrop-filter: blur(4px);
+}
+.device-approval-container {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 20px;
+}
+.device-approval-panel {
+  width: 100%;
+  max-width: 520px;
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  position: relative;
+  border: 1px solid #94a3b84d;
+  border-radius: 16px;
+  padding: 24px;
+  background: linear-gradient(135deg, #f8fafcf7, #f1f5f9f7 65%, #f0fdfaf7);
+  color: #1e293b;
+  box-shadow: 0 20px 60px #0f172a26;
+}
+.dark .device-approval-panel {
+  background: linear-gradient(135deg, #0f2428f7, #182333f7 55%, #211b31f7);
+  color: #f1f5f9;
+  border-color: #64748b4d;
+}
+.device-approval-panel h2 {
+  font-size: 21px;
+  color: #115e59;
+}
+.dark .device-approval-panel h2 {
+  color: #99f6e4;
+}
+.device-approval-panel > p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: 8px;
+}
+.device-approval-identity {
+  padding: 12px;
+  border: 1px solid #64748b30;
+  border-radius: 10px;
+  margin: 18px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.device-approval-identity span {
+  font-size: 12px;
+  color: #64748b;
+}
+.dark .device-approval-identity span {
+  color: #cbd5e1;
+}
+.device-approval-panel label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.device-approval-panel footer {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+.device-approval-panel .global-filter-select__menu {
+  position: relative;
+  box-shadow: none;
+}
+.device-approval-panel .global-filter-select__menu-list {
+  max-height: 160px;
+}
+@media (max-width: 640px) {
+  .device-approval-panel {
+    padding: 18px;
+  }
+}

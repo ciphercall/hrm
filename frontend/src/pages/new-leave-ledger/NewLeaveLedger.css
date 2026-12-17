@@ -1,0 +1,75 @@
+.leave-ledger-page .global-table table {
+  min-width: 1150px;
+}
+.leave-ledger-page .global-table td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.leave-ledger-page .global-table-summary {
+  gap: 18px;
+}
+.leave-ledger-page .global-filters-fields {
+  gap: 14px;
+}
+.leave-ledger-page .global-filters-field label {
+  margin-bottom: 7px;
+  font-size: 13px;
+}
+.leave-ledger-page .global-filters-control input,
+.leave-ledger-page .global-filter-select .global-filter-select__control {
+  min-height: 44px;
+  height: 44px;
+  font-size: 14px;
+}
+.leave-ledger-page .global-filter-select .global-filter-select__control {
+  align-items: center;
+}
+.leave-ledger-page
+  .global-filter-select
+  .global-filter-select__value-container {
+  display: flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 12px;
+}
+.leave-ledger-page .global-filter-select .global-filter-select__single-value,
+.leave-ledger-page .global-filter-select .global-filter-select__placeholder {
+  line-height: 20px;
+}
+.leave-ledger-page .global-filter-select .global-filter-select__indicators {
+  height: 42px;
+  align-items: center;
+}
+.leave-ledger-page .global-filters-actions button,
+.leave-ledger-page .global-filters-actions .global-filters-link {
+  min-height: 40px;
+  font-size: 14px;
+}
+.leave-ledger-print-options {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+}
+.leave-ledger-print-options select {
+  border: 1px solid #64748b;
+  border-radius: 8px;
+  padding: 8px;
+  background: transparent;
+  color: inherit;
+}
+.dark .leave-ledger-print-options select {
+  background: #0f172a;
+}
+.ledger-days {
+  color: #0f766e;
+}
+.dark .ledger-days {
+  color: #5eead4;
+}
+.ledger-negative {
+  color: #be123c;
+}
+.dark .ledger-negative {
+  color: #fda4af;
+}

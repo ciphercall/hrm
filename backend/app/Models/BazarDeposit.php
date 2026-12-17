@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class BazarDeposit extends Model
+{
+    use HasFactory,SoftDeletes;
+    protected $guarded = ['id'];
+
+    public function department(){
+        return $this->hasOne(Department::class,'id', 'departmentId');
+    }
+    public function sector(){
+        return $this->hasOne(Sector::class,'id','sectorId');
+    }
+
+    public function createdBy() {
+        return $this->hasOne(User::class, 'id', 'crBy');
+    }
+    public function approvedBy() {
+        return $this->hasOne(User::class, 'id', 'appBy');
+    }
+
+}

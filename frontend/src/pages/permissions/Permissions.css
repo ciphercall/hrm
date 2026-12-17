@@ -1,0 +1,96 @@
+.permission-page .global-table td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.permission-page .global-table table {
+  min-width: 640px;
+}
+.permission-modal {
+  border: 1px solid #334155;
+  border-radius: 18px !important;
+  background: #0f172a !important;
+  color: #e2e8f0;
+}
+.permission-modal-heading {
+  background: linear-gradient(110deg, #0f766e, #1e293b 68%, #312e81) !important;
+  padding: 18px 22px !important;
+  align-items: center;
+}
+.permission-modal-heading h2 {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+}
+.permission-modal-heading button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #ffffff30;
+  border-radius: 10px;
+  background: #ffffff12;
+}
+.permission-modal > div:nth-child(2) {
+  padding: 22px !important;
+}
+.permission-detail-card {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid #47556980;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #122d35, #1e293b 62%, #262344);
+}
+.permission-detail-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid #5eead455;
+  border-radius: 15px;
+  background: #0f766e40;
+  color: #5eead4;
+  font-size: 25px;
+}
+.permission-detail-main {
+  min-width: 0;
+}
+.permission-detail-eyebrow {
+  color: #5eead4;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.permission-detail-main h3 {
+  margin: 5px 0;
+  color: #f8fafc;
+  font-size: 19px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.permission-detail-id {
+  display: inline-flex;
+  padding: 4px 9px;
+  border: 1px solid #64748b80;
+  border-radius: 999px;
+  color: #cbd5e1;
+  font-size: 11px;
+}
+.permission-detail-description {
+  grid-column: 1/-1;
+  padding-top: 14px;
+  border-top: 1px solid #64748b55;
+}
+.permission-detail-description > span {
+  color: #99f6e4;
+  font-size: 12px;
+  font-weight: 600;
+}
+.permission-detail-description p {
+  margin-top: 6px;
+  color: #e2e8f0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}

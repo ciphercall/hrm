@@ -1,0 +1,90 @@
+.question-page .global-table-scroll table {
+  table-layout: fixed;
+  width: 100%;
+}
+.question-page .global-table-record td {
+  padding: 10px 12px;
+  overflow-wrap: anywhere;
+}
+.question-page th:last-child,
+.question-page td:last-child {
+  width: 100px;
+  min-width: 100px;
+}
+.question-form .employee-form-fields {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.question-flat-content {
+  width: 100%;
+}
+.question-form-section + .question-form-section {
+  margin-top: 24px;
+}
+.question-form-section h3 {
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.28);
+  font-size: 16px;
+  font-weight: 600;
+}
+.question-form-section > p {
+  margin-bottom: 10px;
+  color: #64748b;
+  font-size: 14px;
+}
+.dark .question-form-section > p {
+  color: #94a3b8;
+}
+.question-flat-content .employee-form-field textarea {
+  min-height: 92px;
+}
+.question-flat-content .react-select .select__control {
+  box-sizing: border-box;
+  height: 46px;
+  min-height: 46px;
+}
+.question-flat-content .react-select .select__value-container,
+.question-flat-content .react-select .select__indicators {
+  height: 44px;
+}
+.question-flat-content .react-select .select__value-container {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.question-audiences {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 18px 0;
+}
+.question-audiences label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+@media (max-width: 640px) {
+  .question-form .employee-form-fields {
+    grid-template-columns: 1fr;
+  }
+  .question-page .global-table-scroll table {
+    min-width: 800px;
+  }
+}
+.question-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  margin: 8px 0 16px;
+  background: white;
+  color: #1e293b;
+}
+.dark .question-form textarea {
+  background: #111c2c;
+  color: #e2e8f0;
+  border-color: #64748b;
+}
+.question-form textarea:focus {
+  outline: 2px solid #5eead4;
+}

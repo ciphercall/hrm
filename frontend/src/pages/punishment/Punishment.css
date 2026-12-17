@@ -1,0 +1,207 @@
+.punishment-expanded {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 20px;
+  padding: 18px 24px;
+}
+.punishment-expanded strong {
+  color: #64748b;
+  font-size: 12px;
+}
+.dark .punishment-expanded strong {
+  color: #cbd5e1;
+}
+.punishment-expanded p {
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.punishment-review {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.punishment-review > div {
+  padding: 14px;
+  border: 1px solid #64748b40;
+  border-radius: 10px;
+}
+.punishment-review dt {
+  font-size: 12px;
+  color: #64748b;
+}
+.dark .punishment-review dt {
+  color: #cbd5e1;
+}
+.punishment-review dd {
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.employee-form-layout.punishment-single-page {
+  grid-template-columns: minmax(0, 1fr);
+}
+.punishment-single-page .employee-form-content {
+  background: linear-gradient(
+    135deg,
+    rgba(236, 253, 245, 0.7),
+    rgba(240, 249, 255, 0.62) 58%,
+    rgba(245, 243, 255, 0.52)
+  );
+  border-color: rgba(13, 148, 136, 0.22);
+}
+.dark .punishment-single-page .employee-form-content {
+  background: linear-gradient(
+    135deg,
+    rgba(13, 68, 61, 0.5),
+    rgba(24, 48, 52, 0.54) 58%,
+    rgba(40, 35, 60, 0.42)
+  );
+  border-color: rgba(45, 212, 191, 0.2);
+}
+.punishment-form-section + .punishment-form-section {
+  margin-top: 22px;
+}
+.punishment-form-section h3 {
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+  font-size: 16px;
+  font-weight: 600;
+}
+.punishment-single-page .employee-form-fields {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+.punishment-single-page .employee-form-field input,
+.punishment-single-page .employee-form-field select {
+  box-sizing: border-box;
+  height: 44px;
+  min-height: 44px;
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+.employee-form-page
+  .punishment-single-page
+  .searchable-native-select
+  .searchable-native__control {
+  box-sizing: border-box;
+  height: 44px;
+  min-height: 44px;
+}
+.employee-form-page
+  .punishment-single-page
+  .searchable-native__value-container {
+  height: 42px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.employee-form-page .punishment-single-page .searchable-native__indicators {
+  height: 42px;
+}
+.punishment-single-page .employee-form-field textarea {
+  min-height: 84px;
+  height: 84px;
+}
+.punishment-single-page .employee-form-field.wide {
+  grid-column: span 2;
+}
+@media (max-width: 700px) {
+  .punishment-single-page .employee-form-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .punishment-single-page .employee-form-field.wide {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 600px) {
+  .punishment-expanded,
+  .punishment-review {
+    grid-template-columns: 1fr;
+  }
+}
+
+.punishment-workspace .global-table-scroll table {
+  table-layout: fixed;
+}
+.punishment-workspace .global-table th {
+  white-space: normal;
+}
+.punishment-workspace .global-table td {
+  overflow-wrap: anywhere;
+}
+.punishment-workspace .global-table th {
+  padding: 10px;
+}
+.punishment-workspace .global-table-record td {
+  padding: 8px 10px;
+}
+.punishment-workspace .global-table th:last-child,
+.punishment-workspace .global-table-record td:last-child {
+  text-align: center;
+}
+.punishment-workspace .global-table-record td:last-child > div {
+  display: flex;
+  justify-content: center;
+}
+.punishment-workspace .global-table-status[data-status="approved"] {
+  --status-bg: #10b98112;
+  --status-text: #047857;
+  --status-border: #10b98130;
+}
+.punishment-workspace .global-table-status[data-status="active"] {
+  --status-bg: #10b98112;
+  --status-text: #047857;
+  --status-border: #10b98130;
+}
+.punishment-workspace .global-table-status[data-status="inactive"] {
+  --status-bg: #64748b12;
+  --status-text: #475569;
+  --status-border: #64748b30;
+}
+.punishment-workspace .global-table-status[data-status="declined"] {
+  --status-bg: #f43f5e0d;
+  --status-text: #be123c;
+  --status-border: #f43f5e26;
+}
+.punishment-workspace .global-table-status[data-status="pending"] {
+  --status-bg: #f59e0b12;
+  --status-text: #a16207;
+  --status-border: #f59e0b30;
+}
+.dark .punishment-workspace .global-table-status[data-status="approved"] {
+  --status-bg: #10b98114;
+  --status-text: #86d9bb;
+  --status-border: #34d39938;
+}
+.dark .punishment-workspace .global-table-status[data-status="active"] {
+  --status-bg: #10b98114;
+  --status-text: #86d9bb;
+  --status-border: #34d39938;
+}
+.dark .punishment-workspace .global-table-status[data-status="inactive"] {
+  --status-bg: #94a3b814;
+  --status-text: #cbd5e1;
+  --status-border: #94a3b838;
+}
+.dark .punishment-workspace .global-table-status[data-status="declined"] {
+  --status-bg: #f43f5e12;
+  --status-text: #f0a6b3;
+  --status-border: #fb718538;
+}
+.dark .punishment-workspace .global-table-status[data-status="pending"] {
+  --status-bg: #f59e0b14;
+  --status-text: #e8c67d;
+  --status-border: #fbbf2438;
+}
+.punishment-workspace .global-table-status[data-status] > .btn,
+.dark .punishment-workspace .global-table-status[data-status] > .btn {
+  background: var(--status-bg);
+  color: var(--status-text);
+  border-color: var(--status-border);
+}
+@media (max-width: 640px) {
+  .punishment-workspace .global-table-scroll table {
+    table-layout: auto;
+    min-width: 850px;
+  }
+}

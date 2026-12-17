@@ -1,0 +1,406 @@
+.contractual-page .employee-form-fields {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px 14px;
+}
+.contract-worker-form .employee-form-content {
+  padding: 20px;
+}
+.contract-worker-form .employee-form-content > header {
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(100, 116, 139, 0.25);
+}
+.contract-worker-field-address,
+.contract-worker-field-note {
+  grid-column: span 2;
+}
+.contract-worker-form .employee-form-footer {
+  justify-content: flex-end;
+  margin-top: 22px;
+  padding-top: 16px;
+}
+.contractual-page .employee-form-field .react-select input,
+.contractual-page .employee-form-field .react-select input:focus {
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.contractual-page .select__control {
+  min-height: 44px;
+}
+.contract-expanded {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  padding: 14px 8px;
+}
+.contract-expanded strong {
+  font-size: 12px;
+  opacity: 0.75;
+}
+.contract-expanded p {
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+.contractual-page .global-table-summary {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.contract-print {
+  padding-top: 16px;
+}
+.contractual-page .global-table-scroll table {
+  min-width: 0;
+}
+.contractual-workers-page .global-table-scroll table {
+  min-width: 1400px;
+}
+.contractual-attendance-page .global-table-scroll table {
+  min-width: 1200px;
+}
+.contractual-payments-page .global-table-scroll table {
+  min-width: 1400px;
+}
+.contractual-workers-page .global-filters-fields {
+  gap: 14px;
+}
+.contractual-attendance-page .global-filters-fields {
+  gap: 14px;
+}
+.contractual-payments-page .global-filters-fields {
+  gap: 14px;
+}
+.contractual-payments-page .global-filters-field label {
+  margin-bottom: 7px;
+  font-size: 13px;
+}
+.contractual-payments-page .global-filters-control input {
+  height: 44px;
+  font-size: 14px;
+}
+.contractual-payments-page
+  .global-filter-select
+  .global-filter-select__control {
+  min-height: 44px;
+  height: 44px;
+  align-items: center;
+  font-size: 14px;
+}
+.contractual-payments-page
+  .global-filter-select
+  .global-filter-select__value-container {
+  display: flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 12px;
+}
+.contractual-payments-page
+  .global-filter-select
+  .global-filter-select__single-value,
+.contractual-payments-page
+  .global-filter-select
+  .global-filter-select__placeholder {
+  line-height: 20px;
+}
+.contractual-payments-page
+  .global-filter-select
+  .global-filter-select__indicators {
+  height: 42px;
+  align-items: center;
+}
+.contractual-payments-page .global-filters-actions button,
+.contractual-payments-page .global-filters-actions .global-filters-link {
+  min-height: 40px;
+  font-size: 14px;
+}
+.contractual-attendance-page .global-filters-field label {
+  margin-bottom: 7px;
+  font-size: 13px;
+}
+.contractual-attendance-page .global-filters-control input,
+.contractual-attendance-page
+  .global-filter-select
+  .global-filter-select__control {
+  min-height: 44px;
+  height: 44px;
+  font-size: 14px;
+  align-items: center;
+}
+.contractual-attendance-page
+  .global-filter-select
+  .global-filter-select__value-container {
+  display: flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 12px;
+}
+.contractual-attendance-page
+  .global-filter-select
+  .global-filter-select__single-value,
+.contractual-attendance-page
+  .global-filter-select
+  .global-filter-select__placeholder {
+  line-height: 20px;
+}
+.contractual-attendance-page
+  .global-filter-select
+  .global-filter-select__indicators {
+  height: 42px;
+  align-items: center;
+}
+.contractual-attendance-page .global-filters-actions button,
+.contractual-attendance-page .global-filters-actions .global-filters-link {
+  min-height: 40px;
+  font-size: 14px;
+}
+.contractual-attendance-page .circular-page-heading .global-filters-add {
+  min-height: 44px;
+  padding-block: 11px;
+}
+.contractual-workers-page .global-filters-field label {
+  margin-bottom: 7px;
+  font-size: 13px;
+}
+.contractual-workers-page .global-filters-control input,
+.contractual-workers-page .global-filter-select .global-filter-select__control {
+  min-height: 44px;
+  height: 44px;
+  font-size: 14px;
+}
+.contractual-workers-page .global-filter-select .global-filter-select__control {
+  align-items: center;
+}
+.contractual-workers-page
+  .global-filter-select
+  .global-filter-select__value-container {
+  display: flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 12px;
+}
+.contractual-workers-page
+  .global-filter-select
+  .global-filter-select__single-value,
+.contractual-workers-page
+  .global-filter-select
+  .global-filter-select__placeholder {
+  line-height: 20px;
+}
+.contractual-workers-page
+  .global-filter-select
+  .global-filter-select__indicators {
+  height: 42px;
+  align-items: center;
+}
+.contractual-workers-page .global-filters-actions button,
+.contractual-workers-page .global-filters-actions .global-filters-link {
+  min-height: 40px;
+  font-size: 14px;
+}
+.contractual-page .global-table td {
+  padding: 14px 12px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.contractual-page .global-table input,
+.contractual-page .global-table select {
+  width: 100%;
+  min-width: 64px;
+  border: 1px solid #64748b;
+  border-radius: 7px;
+  padding: 8px;
+  background: rgba(15, 23, 42, 0.04);
+  color: inherit;
+}
+.dark .contractual-page .global-table input,
+.dark .contractual-page .global-table select {
+  background: #172235;
+  color: #e2e8f0;
+}
+.contractual-page .global-status-trigger[data-status] {
+  background: rgba(100, 116, 139, 0.08) !important;
+  color: #475569 !important;
+  border: 1px solid rgba(100, 116, 139, 0.25) !important;
+}
+.contractual-page .global-status-trigger[data-status="active"],
+.contractual-page .global-status-trigger[data-status="approved"] {
+  color: #0f766e !important;
+  background: rgba(13, 148, 136, 0.08) !important;
+  border-color: rgba(13, 148, 136, 0.25) !important;
+}
+.contractual-page .global-status-trigger[data-status="active"]::before {
+  background: #0f766e !important;
+  animation: contract-active-dot-pulse 1.8s ease-in-out infinite;
+}
+@keyframes contract-active-dot-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.22); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contractual-page .global-status-trigger[data-status="active"]::before {
+    animation: none;
+  }
+}
+.contractual-page .global-status-trigger[data-status="declined"] {
+  color: #be123c !important;
+  background: rgba(225, 29, 72, 0.06) !important;
+}
+.contractual-page .global-status-trigger[data-status="pending"] {
+  color: #a16207 !important;
+  background: rgba(202, 138, 4, 0.07) !important;
+}
+.dark .contractual-page .global-status-trigger[data-status] {
+  color: #cbd5e1 !important;
+  background: rgba(148, 163, 184, 0.08) !important;
+}
+.dark .contractual-page .global-status-trigger[data-status="approved"],
+.dark .contractual-page .global-status-trigger[data-status="active"] {
+  color: #99ddd0 !important;
+  background: rgba(45, 212, 191, 0.07) !important;
+}
+.dark .contractual-page .global-status-trigger[data-status="active"]::before {
+  background: #5eead4 !important;
+}
+.dark .contractual-page .global-status-trigger[data-status="pending"] {
+  color: #e7cf98 !important;
+}
+.dark .contractual-page .global-status-trigger[data-status="declined"] {
+  color: #e9aebc !important;
+  background: rgba(251, 113, 133, 0.07) !important;
+}
+@media (min-width: 1400px) {
+  .contractual-page .contract-review {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1000px) {
+  .contractual-page .employee-form-fields,
+  .contract-expanded {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .contract-worker-field-address,
+  .contract-worker-field-note {
+    grid-column: span 2;
+  }
+}
+@media (max-width: 600px) {
+  .contractual-page .employee-form-fields,
+  .contract-expanded {
+    grid-template-columns: 1fr;
+  }
+  .contract-worker-form .employee-form-content {
+    padding: 16px;
+  }
+  .contract-worker-field-address,
+  .contract-worker-field-note {
+    grid-column: span 1;
+  }
+}
+
+.contractual-page .global-table input[type="checkbox"] {
+  width: 16px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0;
+  accent-color: #0f766e;
+}
+.contractual-page .contract-status {
+  display: inline-flex;
+  cursor: default;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.contractual-workers-page button.contract-status {
+  cursor: pointer;
+}
+.contractual-page .global-table-summary > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.contract-worker-details-page .employee-profile {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.contract-worker-details-page .employee-detail-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.contract-worker-details-page .employee-profile > div:first-child {
+  min-width: 220px;
+}
+.contract-worker-details-page .contract-worker-profile-meta {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.contract-worker-details-page .contract-worker-profile-meta > span:first-child {
+  display: grid;
+  gap: 4px;
+}
+.contract-worker-details-page .contract-worker-profile-meta small {
+  color: #64748b;
+  font-size: 12px;
+}
+.dark .contract-worker-details-page .contract-worker-profile-meta small {
+  color: #cbd5e1;
+}
+.contract-worker-details-page .employee-detail-section {
+  background: rgba(255, 255, 255, 0.32);
+}
+.dark .contract-worker-details-page .employee-detail-section {
+  background: rgba(15, 23, 42, 0.24);
+}
+.contract-worker-history {
+  margin-top: 22px;
+}
+.contract-worker-print-actions {
+  justify-content: flex-end;
+  margin-bottom: 18px;
+}
+@media print {
+  .contract-worker-details-page [data-print-hidden],
+  .contract-worker-print-page [data-print-hidden] {
+    display: none !important;
+  }
+  .contract-worker-details-page .employee-profile,
+  .contract-worker-details-page .employee-detail-section,
+  .dark .contract-worker-details-page .employee-profile,
+  .dark .contract-worker-details-page .employee-detail-section {
+    color: #111827 !important;
+    background: #fff !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+  .contract-worker-details-page .employee-detail-section dt,
+  .dark .contract-worker-details-page .employee-detail-section dt,
+  .contract-worker-details-page .employee-profile p,
+  .dark .contract-worker-details-page .employee-profile p,
+  .contract-worker-details-page h1,
+  .contract-worker-details-page h2,
+  .dark .contract-worker-details-page h1,
+  .dark .contract-worker-details-page h2 {
+    color: #111827 !important;
+  }
+  .contract-worker-details-page .employee-detail-grid {
+    gap: 10px;
+  }
+}
+@media (max-width: 640px) {
+  .contract-worker-details-page .employee-detail-grid {
+    grid-template-columns: 1fr;
+  }
+  .contractual-page .global-table-scroll table {
+    min-width: 700px;
+  }
+}
+@media (min-width: 641px) and (max-width: 1000px) {
+  .contract-worker-details-page .employee-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

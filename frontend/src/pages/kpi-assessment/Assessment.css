@@ -1,0 +1,97 @@
+.assessment-page .global-table-scroll table {
+  table-layout: fixed;
+  width: 100%;
+}
+.assessment-page .global-table-record td {
+  padding: 10px 12px;
+  overflow-wrap: anywhere;
+}
+.assessment-page th:last-child,
+.assessment-page td:last-child {
+  width: 100px;
+  min-width: 100px;
+}
+.assessment-form .employee-form-fields {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.assessment-flat-content {
+  width: 100%;
+}
+.assessment-form-section + .assessment-form-section {
+  margin-top: 24px;
+}
+.assessment-form-section h3 {
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.28);
+  font-size: 16px;
+  font-weight: 600;
+}
+.assessment-flat-content .react-select .select__control {
+  box-sizing: border-box;
+  height: 46px;
+  min-height: 46px;
+}
+.assessment-flat-content .react-select .select__value-container,
+.assessment-flat-content .react-select .select__indicators {
+  height: 44px;
+}
+.assessment-flat-content .react-select .select__value-container {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.question-audiences {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 18px 0;
+}
+.question-audiences label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+@media (max-width: 640px) {
+  .assessment-form .employee-form-fields {
+    grid-template-columns: 1fr;
+  }
+  .assessment-page .global-table-scroll table {
+    min-width: 800px;
+  }
+}
+@media (min-width: 641px) and (max-width: 1050px) {
+  .assessment-form .employee-form-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.assessment-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  margin: 8px 0 16px;
+  background: white;
+  color: #1e293b;
+}
+.dark .assessment-form textarea {
+  background: #111c2c;
+  color: #e2e8f0;
+  border-color: #64748b;
+}
+.assessment-form textarea:focus {
+  outline: 2px solid #5eead4;
+}
+
+.assessment-questions {
+  margin: 24px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.28);
+}
+.assessment-questions h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.assessment-questions p {
+  margin: 8px 0;
+}

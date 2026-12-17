@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="1000" viewBox="0 0 300 1000" fill="none">
+  <defs>
+    <linearGradient id="contour" x1="22" y1="80" x2="278" y2="920" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0f766e" stop-opacity=".24"/>
+      <stop offset=".5" stop-color="#647fc0" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#7c3aed" stop-opacity=".22"/>
+    </linearGradient>
+    <radialGradient id="glowTop" cx="0" cy="0" r="1" gradientTransform="matrix(205 225 -180 164 38 82)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#14b8a6" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#14b8a6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowBottom" cx="0" cy="0" r="1" gradientTransform="matrix(195 235 -175 145 268 916)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8b5cf6" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#glowTop)" d="M0 0h300v1000H0z"/>
+  <path fill="url(#glowBottom)" d="M0 0h300v1000H0z"/>
+  <g stroke="url(#contour)" stroke-width="1.2">
+    <path d="M-120 220C-12 142 44 154 116 226s138 82 304-4"/>
+    <path d="M-130 242C-22 164 34 176 106 248s138 82 304-4"/>
+    <path d="M-140 264C-32 186 24 198 96 270s138 82 304-4"/>
+    <path d="M-130 780C-22 702 34 714 106 786s138 82 304-4"/>
+    <path d="M-140 802C-32 724 24 736 96 808s138 82 304-4"/>
+    <path d="M-150 824C-42 746 14 758 86 830s138 82 304-4"/>
+  </g>
+  <circle cx="238" cy="330" r="2" fill="#0f766e" fill-opacity=".22"/>
+  <circle cx="54" cy="660" r="2" fill="#7c3aed" fill-opacity=".2"/>
+</svg>

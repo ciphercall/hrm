@@ -1,0 +1,247 @@
+.sms-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sms-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+.sms-summary span {
+  white-space: nowrap;
+}
+.sms-summary strong {
+  margin-right: 5px;
+}
+.sms-cell-stack {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.sms-cell-stack strong {
+  color: #e2e8f0;
+  font-weight: 650;
+}
+.sms-cell-stack small {
+  color: #94a3b8;
+  font-size: 11px;
+}
+.sms-cell-clamp {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.sms-kind {
+  display: inline-flex;
+  width: max-content;
+  max-width: 100%;
+  padding: 4px 8px;
+  border: 1px solid rgba(45, 212, 191, 0.24);
+  border-radius: 999px;
+  background: rgba(15, 118, 110, 0.12);
+  color: #99f6e4;
+  font-size: 11px;
+  font-weight: 650;
+}
+.sms-expanded {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  padding: 18px 24px;
+}
+.sms-expanded strong {
+  color: #94a3b8;
+  font-size: 12px;
+}
+.sms-expanded p {
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.sms-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.sms-detail-grid > div {
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.25);
+}
+.sms-detail-grid > div.sms-detail-wide {
+  grid-column: 1/-1;
+}
+.sms-detail-grid dt {
+  margin-bottom: 5px;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.sms-detail-grid dd {
+  margin: 0;
+  color: #e2e8f0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.sms-create-form {
+  display: grid;
+  gap: 14px;
+}
+.sms-modal-intro {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 13px;
+  border: 1px solid rgba(20, 184, 166, 0.2);
+  border-radius: 11px;
+  background: rgba(20, 184, 166, 0.06);
+}
+.sms-modal-intro > span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(13, 148, 136, 0.2);
+  color: #5eead4;
+}
+.sms-modal-intro svg {
+  width: 18px;
+  height: 18px;
+}
+.sms-modal-intro p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 13px;
+}
+.sms-config-section {
+  padding: 14px 15px 3px;
+  border: 1px solid #47556980;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #122d35, #1e293b 72%, #25233d);
+}
+.sms-config-section > header {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin-bottom: 12px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+.sms-config-section > header strong {
+  color: #5eead4;
+  font-size: 13px;
+  font-weight: 700;
+}
+.sms-config-section > header span {
+  color: #94a3b8;
+  font-size: 11px;
+}
+.sms-create-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 18px;
+}
+.sms-create-grid > div {
+  min-width: 0;
+}
+.sms-create-grid .fromGroup {
+  margin-bottom: 10px;
+}
+.sms-create-grid textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+.sms-config-modal {
+  max-height: min(88vh, 900px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #334155;
+  border-radius: 18px !important;
+  background: linear-gradient(145deg, #102a30, #172337 60%, #211d37) !important;
+  color: #e2e8f0;
+}
+.sms-config-modal-heading {
+  flex: none;
+  align-items: center;
+  padding: 16px 21px !important;
+  background: linear-gradient(110deg, #0f766e, #1e293b 68%, #312e81) !important;
+}
+.sms-config-modal-heading h2 {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+}
+.sms-config-modal-heading button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #ffffff30;
+  border-radius: 10px;
+  background: #ffffff12;
+}
+.sms-config-modal > div:nth-child(2) {
+  max-height: min(70vh, 700px) !important;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 19px 22px !important;
+}
+.sms-config-modal .form-control {
+  min-height: 40px;
+  border-color: #475569;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+.sms-config-modal textarea.form-control {
+  min-height: 76px;
+}
+.sms-config-modal .form-label {
+  margin-bottom: 6px;
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 650;
+}
+.sms-config-modal .sms-detail-grid > div {
+  background: rgba(15, 23, 42, 0.38);
+}
+.sms-config-modal .sms-modal-intro {
+  margin-bottom: 1px;
+}
+.sms-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+}
+@media (max-width: 640px) {
+  .sms-create-grid,
+  .sms-detail-grid,
+  .sms-expanded {
+    grid-template-columns: 1fr;
+  }
+  .sms-config-section > header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .sms-config-modal > div:nth-child(2) {
+    padding: 15px !important;
+  }
+  .sms-detail-grid > div.sms-detail-wide {
+    grid-column: auto;
+  }
+  .sms-page {
+    gap: 12px;
+  }
+}

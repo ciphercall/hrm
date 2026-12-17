@@ -1,0 +1,191 @@
+.worker-attendance-form-page {
+  width: 100%;
+}
+
+.worker-attendance-form-layout {
+  align-items: stretch;
+  gap: 24px;
+}
+
+.worker-attendance-form-layout > aside {
+  padding: 20px 0;
+}
+
+.worker-attendance-form-layout > aside > .employee-eyebrow {
+  display: block;
+  padding: 0 14px 10px;
+}
+
+.worker-attendance-form-layout
+  .employee-step.complete
+  > .worker-attendance-step-number {
+  color: #0f766e;
+  border-color: #0f766e;
+}
+
+.worker-attendance-step-number {
+  flex: 0 0 32px;
+}
+
+.worker-attendance-form-page .employee-form-content {
+  min-height: 400px;
+  padding: 22px 24px;
+  border: 1px solid rgba(100, 116, 139, 0.24);
+  border-radius: 14px;
+  background: linear-gradient(
+    135deg,
+    rgba(240, 253, 250, 0.45),
+    rgba(248, 250, 252, 0.32) 55%,
+    rgba(238, 242, 255, 0.35)
+  );
+}
+
+.dark .worker-attendance-form-page .employee-form-content {
+  background: linear-gradient(
+    135deg,
+    rgba(19, 78, 74, 0.24),
+    rgba(30, 41, 59, 0.48) 55%,
+    rgba(40, 35, 60, 0.32)
+  );
+}
+
+.worker-attendance-form-page .employee-form-content > header {
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(100, 116, 139, 0.24);
+}
+
+.worker-attendance-form-page .employee-form-content h2 {
+  color: inherit;
+}
+
+.worker-attendance-form-page .conten-box {
+  padding: 0;
+}
+
+.worker-attendance-form-page .form-label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.worker-attendance-form-page .form-control,
+.worker-attendance-form-page .select__control {
+  min-height: 46px;
+  height: 46px;
+  border-radius: 9px;
+}
+
+.worker-attendance-form-page .react-select-container,
+.worker-attendance-form-page .react-select {
+  width: 100%;
+}
+
+.worker-attendance-form-page .worker-attendance-search-panel,
+.worker-attendance-form-page .worker-attendance-picker,
+.worker-attendance-form-page .worker-attendance-selected {
+  min-width: 0;
+  border: 1px solid rgba(100, 116, 139, 0.28);
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.035);
+}
+
+.worker-attendance-form-page .worker-attendance-selected {
+  overflow-x: auto;
+}
+
+.worker-attendance-form-page .worker-attendance-selected > div {
+  min-width: 760px;
+  align-items: center;
+  gap: 10px;
+}
+
+.worker-attendance-form-page .worker-attendance-selected > div > * {
+  min-width: 0;
+}
+
+.worker-attendance-form-page .worker-attendance-table-header {
+  grid-template-columns: minmax(150px, 1.5fr) repeat(6, minmax(85px, 1fr));
+  gap: 10px;
+  align-items: center;
+  background: rgba(13, 148, 136, 0.12);
+  color: inherit;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.worker-attendance-form-page
+  .worker-attendance-selected
+  > div:not(:first-child) {
+  display: grid;
+  grid-template-columns: minmax(150px, 1.5fr) repeat(6, minmax(85px, 1fr));
+  padding: 10px 16px;
+  border-top: 1px solid rgba(100, 116, 139, 0.2);
+}
+
+.worker-attendance-form-page .worker-attendance-selected .form-control {
+  min-width: 0;
+  width: 100%;
+}
+
+.worker-attendance-form-page .worker-attendance-submit-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(100, 116, 139, 0.24);
+}
+
+.worker-attendance-form-page .worker-attendance-submit-row > button:last-child {
+  margin-left: auto;
+}
+
+.worker-attendance-form-page .worker-attendance-submit-row .btn {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
+  border-radius: 9px;
+}
+
+@media (max-width: 900px) {
+  .worker-attendance-form-layout {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .worker-attendance-form-layout > aside {
+    display: flex;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+  }
+
+  .worker-attendance-form-layout > aside > .employee-eyebrow,
+  .worker-attendance-form-layout .employee-form-note {
+    display: none;
+  }
+
+  .worker-attendance-form-layout > aside .employee-step {
+    flex: 1;
+    margin: 0;
+    padding: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .worker-attendance-form-page .employee-form-content {
+    padding: 16px 12px;
+  }
+
+  .worker-attendance-form-page .employee-form-content .grid.md\\:grid-cols-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .worker-attendance-form-page .worker-attendance-search-panel {
+    grid-template-columns: 1fr;
+  }
+}

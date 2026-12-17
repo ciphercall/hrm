@@ -1,0 +1,136 @@
+.bazar-item-modal-panel {
+  border: 1px solid rgba(148, 163, 184, 0.28) !important;
+  border-radius: 18px !important;
+  background: linear-gradient(135deg, #f0fdfa, #f8fafc 60%, #eef2ff) !important;
+}
+.dark .bazar-item-modal-panel {
+  border-color: rgba(100, 116, 139, 0.35) !important;
+  background: linear-gradient(135deg, #183034, #1e293b 60%, #28233c) !important;
+}
+.bazar-item-modal-header {
+  background: linear-gradient(110deg, #115e59, #0f766e 55%, #164e63) !important;
+  border-radius: 17px 17px 0 0;
+}
+
+.bazar-item-form-page .employee-form-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+.bazar-item-modal-form .employee-form-content {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.bazar-item-modal-form .employee-form-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.bazar-item-modal-form .employee-form-field:nth-child(1),
+.bazar-item-modal-form .employee-form-field:nth-child(2),
+.bazar-item-modal-form .employee-form-field:last-child {
+  grid-column: 1 / -1;
+}
+.bazar-item-modal-form .employee-form-footer {
+  margin-top: 18px;
+  padding-top: 14px;
+}
+.bazar-item-form-page .employee-form-content {
+  padding: 20px;
+}
+.bazar-item-form-page .employee-form-fields {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.bazar-item-form-page .employee-form-field textarea {
+  min-height: 90px;
+}
+.bazar-item-form-page .react-select input,
+.bazar-item-form-page .react-select input:focus {
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+.bazar-item-form-page .react-select .select__control {
+  height: 46px;
+  min-height: 46px;
+  box-sizing: border-box;
+}
+.bazar-item-form-page .employee-form-footer {
+  justify-content: flex-end;
+  margin-top: 16px;
+  padding-top: 12px;
+}
+
+.bazar-items-page .global-table-scroll table {
+  table-layout: fixed;
+  min-width: 0;
+  width: 100%;
+}
+.bazar-items-page .global-table-record td {
+  padding: 5px 10px;
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+  line-height: 1.35;
+}
+.bazar-items-page .global-table-spacer {
+  display: none;
+}
+.bazar-items-page .global-table th {
+  white-space: normal;
+}
+.bazar-items-page .global-table-record td:last-child {
+  vertical-align: middle;
+}
+@media (max-width: 640px) {
+  .bazar-items-page .global-table-scroll table {
+    min-width: 480px;
+  }
+  .bazar-item-form-page .employee-form-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bazar-item-form-page .employee-form-content {
+    padding: 14px;
+  }
+  .bazar-item-modal-form .employee-form-content {
+    padding: 0;
+  }
+  .bazar-item-modal-form .employee-form-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1000px) {
+  .bazar-item-form-page .employee-form-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.bazar-items-page .global-table-record td:last-child button {
+  height: 28px;
+  width: 30px;
+  font-size: 18px;
+}
+.bazar-items-page .global-table th {
+  padding: 9px 10px;
+}
+
+.bazar-items-page .global-table th:last-child,
+.bazar-items-page .global-table-record td:last-child {
+  width: 100px;
+  min-width: 100px;
+  text-align: center;
+  white-space: nowrap;
+  padding-left: 12px;
+  padding-right: 18px;
+}
+.bazar-items-page .global-table-record td:last-child > div {
+  display: flex;
+  justify-content: center;
+}

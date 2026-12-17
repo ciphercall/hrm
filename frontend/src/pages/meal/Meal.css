@@ -1,0 +1,176 @@
+.meal-page .global-table-scroll table {
+  table-layout: fixed;
+  min-width: 1300px;
+}
+.meal-page .global-table-record td {
+  padding: 8px 9px;
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+  line-height: 1.35;
+}
+.meal-page .global-table th {
+  padding: 9px;
+  white-space: normal;
+  font-size: 14px;
+}
+.meal-page .global-table th button {
+  font-size: inherit;
+}
+.meal-page .global-filters-heading h5 {
+  font-size: 16px;
+}
+.meal-page .global-filters-caption {
+  font-size: 13px;
+}
+.meal-page .global-filters-field label {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.meal-page .global-filters-control input,
+.meal-page .global-filters-control select {
+  height: 44px;
+  font-size: 15px;
+}
+.meal-page .global-filters-actions button,
+.meal-page .global-filters-link {
+  font-size: 14px;
+  line-height: 20px;
+}
+.meal-note-cell {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.meal-single-page .employee-form-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+.meal-single-page .employee-form-content {
+  padding: 20px;
+}
+.meal-single-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.meal-bypass-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 4px 0 14px;
+}
+.meal-date-validation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 8px 0 14px;
+  color: var(--text-muted, #64748b);
+  font-size: 13px;
+}
+.meal-date-validation-warning {
+  color: #b45309;
+}
+.meal-date-validation .meal-bypass-date {
+  margin: 0;
+}
+.meal-form-context {
+  margin: 8px 0;
+  font-size: 14px;
+}
+.meal-single-page .employee-form-footer {
+  justify-content: flex-end;
+  margin-top: 14px;
+  padding-top: 12px;
+}
+.meal-page .global-table th:last-child,
+.meal-page .global-table-record td:last-child {
+  width: 100px;
+  min-width: 100px;
+  text-align: center;
+  white-space: nowrap;
+}
+.meal-page .global-table-record td:last-child > div {
+  display: flex;
+  justify-content: center;
+}
+.meal-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.meal-tabs button {
+  padding: 8px 12px;
+  border: 1px solid #64748b60;
+  border-radius: 8px;
+}
+.meal-tabs button[aria-selected="true"] {
+  background: #0f766e;
+  color: white;
+}
+.meal-input {
+  width: 100%;
+  min-width: 0;
+  padding: 7px;
+  border: 1px solid #64748b;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+}
+.meal-form .global-table-scroll table {
+  table-layout: fixed;
+  min-width: 650px;
+}
+.meal-form .global-table td {
+  padding: 8px;
+}
+.meal-form .meal-bulk {
+  display: flex;
+  gap: 12px;
+  margin: 12px 0;
+  flex-wrap: wrap;
+}
+.meal-bulk label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.meal-bulk input {
+  width: 70px;
+}
+.meal-outsider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+}
+.meal-outsider .react-select {
+  flex: 1;
+  min-width: 0;
+}
+.meal-native-print {
+  display: none;
+}
+@media (max-width: 640px) {
+  .meal-page .global-table-scroll table {
+    min-width: 1300px;
+  }
+  .meal-outsider {
+    flex-wrap: wrap;
+  }
+  .meal-single-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .meal-single-page .employee-form-content {
+    padding: 14px;
+  }
+}
+.meal-form .global-table-summary {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.meal-form .global-table-summary > span {
+  display: inline-flex;
+  gap: 5px;
+}

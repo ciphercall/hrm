@@ -1,0 +1,206 @@
+.worker-attendance-details-page .worker-attendance-summary-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.worker-attendance-details-page .worker-attendance-summary dl {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.worker-attendance-details-page .worker-attendance-rows {
+  margin-top: 18px;
+}
+
+.worker-attendance-rows h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.worker-attendance-rows h2 span {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.worker-attendance-detail-scroll {
+  overflow-x: auto;
+}
+
+.worker-attendance-detail-scroll table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.worker-attendance-detail-scroll .attendance-worker-col {
+  width: 26%;
+}
+.worker-attendance-detail-scroll .attendance-type-col {
+  width: 14%;
+}
+.worker-attendance-detail-scroll .attendance-meal-col {
+  width: 8%;
+}
+.worker-attendance-detail-scroll .attendance-meal-total-col {
+  width: 12%;
+}
+.worker-attendance-detail-scroll .attendance-status-col {
+  width: 26%;
+}
+
+.worker-attendance-detail-scroll th,
+.worker-attendance-detail-scroll td {
+  padding: 10px 12px;
+  border: 1px solid rgba(100, 116, 139, 0.28);
+  text-align: left;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.worker-attendance-detail-scroll th {
+  color: #ccfbf1;
+  background: #115e59;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.worker-attendance-detail-scroll td {
+  color: #1e293b;
+  font-size: 13px;
+}
+
+.dark .worker-attendance-detail-scroll td {
+  color: #e2e8f0;
+}
+
+.worker-attendance-detail-scroll td:first-child strong,
+.worker-attendance-detail-scroll td:first-child small {
+  display: block;
+}
+
+.worker-attendance-detail-scroll td:first-child small {
+  margin-top: 3px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.dark .worker-attendance-detail-scroll td:first-child small {
+  color: #94a3b8;
+}
+
+.worker-attendance-detail-scroll tbody tr:nth-child(even) {
+  background: rgba(148, 163, 184, 0.06);
+}
+
+.worker-attendance-empty {
+  text-align: center !important;
+  padding: 24px !important;
+}
+
+.worker-attendance-print-title {
+  margin: 12px 0;
+  color: #111827;
+}
+
+.worker-attendance-print-title span {
+  color: #475569;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.worker-attendance-print-title h1 {
+  margin-top: 3px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.worker-attendance-print-actions {
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 900px) {
+  .worker-attendance-details-page .worker-attendance-summary dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .worker-attendance-details-page .worker-attendance-summary dl {
+    grid-template-columns: 1fr;
+  }
+
+  .worker-attendance-details-page .worker-attendance-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  @page worker-attendance-report {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+  .worker-attendance-print-page {
+    page: worker-attendance-report;
+  }
+  .worker-attendance-print-page,
+  .worker-attendance-details-page {
+    color: #111827 !important;
+    background: #fff !important;
+  }
+  .worker-attendance-print-page [data-print-hidden] {
+    display: none !important;
+  }
+  .worker-attendance-print-page .employee-detail-section,
+  .worker-attendance-details-page .employee-detail-section {
+    margin: 0 0 8px;
+    padding: 10px 12px;
+    color: #111827 !important;
+    background: #fff !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 0;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  .worker-attendance-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px;
+  }
+  .worker-attendance-summary dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px 12px;
+  }
+  .worker-attendance-summary dt,
+  .worker-attendance-summary dd,
+  .worker-attendance-rows h2,
+  .worker-attendance-print-title h1 {
+    color: #111827 !important;
+  }
+  .worker-attendance-details-page .worker-attendance-detail-scroll table {
+    min-width: 0;
+    width: 100%;
+    table-layout: fixed;
+  }
+  .worker-attendance-detail-scroll th,
+  .worker-attendance-detail-scroll td {
+    padding: 5px 6px;
+    color: #111827 !important;
+    background: #fff !important;
+    font-size: 9px;
+  }
+  .worker-attendance-detail-scroll th {
+    color: #111827 !important;
+    font-weight: 700;
+  }
+  .worker-attendance-detail-scroll td:first-child small {
+    color: #334155 !important;
+  }
+  .worker-attendance-print-title {
+    margin: 6px 0;
+  }
+  .worker-attendance-print-title h1 {
+    font-size: 14px;
+  }
+}

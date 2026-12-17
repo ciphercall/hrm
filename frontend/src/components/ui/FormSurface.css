@@ -1,0 +1,306 @@
+@media screen {
+  .employee-form-page .employee-form-content,
+  .employee-form-page .employee-form-layout aside,
+  .circular-create .circular-create-panel,
+  .circular-create .circular-create-sidebar {
+    background: linear-gradient(
+      135deg,
+      rgba(240, 253, 250, 0.55),
+      rgba(248, 250, 252, 0.5) 60%,
+      rgba(238, 242, 255, 0.45)
+    );
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 16px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+  }
+  .employee-form-page .employee-form-content {
+    padding: 24px;
+  }
+  .employee-form-page .employee-form-layout aside {
+    padding: 22px 14px;
+  }
+  .circular-create .circular-create-sidebar {
+    padding: 14px;
+  }
+  .dark .employee-form-page .employee-form-content,
+  .dark .employee-form-page .employee-form-layout aside,
+  .dark .circular-create .circular-create-panel,
+  .dark .circular-create .circular-create-sidebar {
+    background: linear-gradient(
+      135deg,
+      rgba(24, 48, 52, 0.5),
+      rgba(30, 41, 59, 0.55) 60%,
+      rgba(40, 35, 60, 0.4)
+    );
+    border-color: rgba(100, 116, 139, 0.25);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  }
+}
+@media screen and (max-width: 600px) {
+  .employee-form-page .employee-form-content {
+    padding: 16px;
+  }
+  .employee-form-page .employee-form-layout aside {
+    padding: 10px;
+  }
+  .circular-create .circular-create-sidebar {
+    padding: 10px;
+  }
+}
+
+/* Shared input surfaces for native fields and searchable selects. */
+.employee-form-page,
+.circular-create {
+  --form-control-bg: rgba(255, 255, 255, 0.55);
+  --form-control-border: #94a3b8;
+  --form-control-text: #1e293b;
+  --form-control-muted: #64748b;
+  --form-menu-bg: #f8fafc;
+  --form-option-hover: #e6f5f2;
+}
+.dark .employee-form-page,
+.dark .circular-create {
+  --form-control-bg: rgba(15, 23, 42, 0.45);
+  --form-control-border: #64748b;
+  --form-control-text: #f1f5f9;
+  --form-control-muted: #94a3b8;
+  --form-menu-bg: #1e293b;
+  --form-option-hover: #234044;
+}
+.employee-form-page .employee-form-field input,
+.employee-form-page .employee-form-field textarea,
+.employee-form-page .employee-form-field select,
+.circular-create .circular-create-panel .form-control,
+:is(.employee-form-page, .circular-create) .react-select .select__control {
+  min-height: 46px;
+  border: 1.5px solid var(--form-control-border);
+  border-radius: 9px;
+  background: var(--form-control-bg);
+  color: var(--form-control-text);
+  font-size: 14px;
+  box-shadow: none;
+}
+.employee-form-page [class*="__control"] {
+  min-height: 46px;
+  height: 46px;
+  align-items: center;
+}
+.employee-form-page [class*="__value-container"] {
+  min-height: 44px;
+  height: 44px;
+  align-items: center;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+:is(.employee-form-page, .circular-create)
+  .react-select
+  .select__value-container {
+  padding: 4px 12px;
+}
+:is(.employee-form-page, .circular-create) .react-select .select__single-value,
+:is(.employee-form-page, .circular-create)
+  .react-select
+  .select__input-container {
+  color: var(--form-control-text);
+  font-size: 14px;
+}
+:is(.employee-form-page, .circular-create) .react-select .select__placeholder {
+  color: var(--form-control-muted);
+  font-size: 14px;
+}
+:is(.employee-form-page, .circular-create) .react-select .select__indicator {
+  color: var(--form-control-muted);
+}
+:is(.employee-form-page, .circular-create)
+  .react-select
+  .select__indicator-separator {
+  display: none;
+}
+.employee-form-page .employee-form-field input:focus,
+.employee-form-page .employee-form-field textarea:focus,
+.employee-form-page .employee-form-field select:focus,
+.circular-create .circular-create-panel .form-control:focus,
+:is(.employee-form-page, .circular-create)
+  .react-select
+  .select__control--is-focused {
+  border-color: #0d9488;
+  outline: 2px solid #14b8a633;
+  outline-offset: 1px;
+  box-shadow: none;
+}
+:is(.employee-form-page, .circular-create) .react-select .select__menu {
+  background: var(--form-menu-bg);
+  color: var(--form-control-text);
+  border: 1px solid var(--form-control-border);
+  border-radius: 9px;
+  box-shadow: 0 8px 24px #0f172a20;
+  overflow: hidden;
+  z-index: 30;
+}
+:is(.employee-form-page, .circular-create) .react-select .select__option {
+  color: var(--form-control-text);
+  background: transparent;
+  font-size: 14px;
+}
+:is(.employee-form-page, .circular-create)
+  .react-select
+  .select__option--is-focused {
+  background: var(--form-option-hover);
+}
+:is(.employee-form-page, .circular-create)
+  .react-select
+  .select__option--is-selected {
+  background: #0f766e;
+  color: white;
+}
+:is(.employee-form-page, .circular-create)
+  .react-select
+  .select__control--is-disabled {
+  opacity: 0.55;
+}
+
+.employee-form-page .employee-form-layout,
+.circular-create .circular-create-layout {
+  position: relative;
+}
+.form-step-connector {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+@media screen and (min-width: 901px) {
+  .employee-form-page .employee-form-layout {
+    gap: 110px;
+  }
+}
+@media screen and (min-width: 801px) {
+  .circular-create .circular-create-layout {
+    gap: 110px;
+  }
+}
+@media screen and (min-width: 801px) and (max-width: 1100px) {
+  .circular-create .circular-create-layout {
+    gap: 80px;
+  }
+}
+@media print {
+  .form-step-connector {
+    display: none;
+  }
+}
+@media screen and (max-width: 900px) {
+  .employee-form-page .employee-form-layout {
+    row-gap: 36px;
+  }
+  .employee-form-page .employee-form-layout aside {
+    margin-right: 22px;
+  }
+}
+@media screen and (max-width: 800px) {
+  .circular-create .circular-create-layout {
+    row-gap: 36px;
+  }
+  .circular-create .circular-create-steps {
+    margin-right: 22px;
+  }
+}
+
+/* Finishing details shared by both create and edit forms. */
+@media screen {
+  .employee-form-page .employee-form-content,
+  .circular-create .circular-create-panel {
+    box-shadow:
+      0 8px 28px #0f172a08,
+      inset 0 1px 0 #ffffff55;
+    transition: border-color 180ms ease;
+  }
+  .employee-form-page .employee-form-content:focus-within,
+  .circular-create .circular-create-panel:focus-within {
+    border-color: #0d948860;
+  }
+  .dark .employee-form-page .employee-form-content,
+  .dark .circular-create .circular-create-panel {
+    box-shadow:
+      0 8px 28px #00000012,
+      inset 0 1px 0 #ffffff08;
+  }
+  .employee-form-page .employee-step {
+    border: 1px solid transparent;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease;
+  }
+  .employee-form-page .employee-step.active,
+  .circular-create .circular-create-steps li.is-current {
+    background: linear-gradient(120deg, #14b8a619, #6366f10a);
+    border-color: #0d948855;
+    box-shadow: inset 0 1px 0 #ffffff15;
+  }
+  .employee-form-page .employee-step.active strong,
+  .circular-create .circular-create-steps li.is-current strong {
+    color: #0f766e;
+  }
+  .dark .employee-form-page .employee-step.active strong,
+  .dark .circular-create .circular-create-steps li.is-current strong {
+    color: #99f6e4;
+  }
+  .employee-form-page .employee-form-content > header {
+    padding-bottom: 18px;
+    border-bottom: 1px solid #64748b30;
+  }
+  .circular-create .circular-create-panel-heading {
+    background: linear-gradient(110deg, #14b8a60a, transparent);
+    border-radius: 16px 16px 0 0;
+  }
+  .employee-form-page .employee-form-content h2,
+  .circular-create .circular-create-panel-heading h2 {
+    letter-spacing: -0.02em;
+  }
+  .employee-form-page .employee-form-field input,
+  .employee-form-page .employee-form-field textarea,
+  .employee-form-page .employee-form-field select,
+  .circular-create .circular-create-panel .form-control,
+  :is(.employee-form-page, .circular-create) .react-select .select__control {
+    transition:
+      border-color 180ms ease,
+      background-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+  .employee-form-page .employee-form-field:hover label,
+  .circular-create .fromGroup:focus-within .form-label {
+    color: #0f766e;
+  }
+  .dark .employee-form-page .employee-form-field:hover label,
+  .dark .circular-create .fromGroup:focus-within .form-label {
+    color: #99f6e4;
+  }
+  .employee-form-page .employee-form-footer .primary,
+  .circular-create .circular-create-submit {
+    box-shadow: 0 3px 10px #0f766e20;
+    transition:
+      background-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+  .employee-form-page .employee-form-footer .primary:hover:not(:disabled),
+  .circular-create .circular-create-submit:hover:not(:disabled) {
+    box-shadow: 0 4px 14px #0f766e35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .employee-form-page .employee-step,
+  .employee-form-page .employee-form-content,
+  .circular-create .circular-create-panel,
+  .employee-form-page .employee-form-field input,
+  .employee-form-page .employee-form-field textarea,
+  .employee-form-page .employee-form-field select,
+  .circular-create .circular-create-panel .form-control,
+  :is(.employee-form-page, .circular-create) .react-select .select__control,
+  .employee-form-page .employee-form-footer .primary,
+  .circular-create .circular-create-submit {
+    transition: none;
+  }
+}

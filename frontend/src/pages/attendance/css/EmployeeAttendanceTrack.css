@@ -1,0 +1,72 @@
+.track-update-cell {
+  display: grid;
+  gap: 6px;
+}
+.track-update-cell select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid #94a3b8;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.7);
+  color: #0f172a;
+}
+.dark .track-update-cell select {
+  background: rgba(15, 23, 42, 0.7);
+  color: #f1f5f9;
+  border-color: #64748b;
+}
+.attendance-track-disabled-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 12px;
+}
+.attendance-track-disabled-option > span {
+  color: #dc2626;
+  font-weight: 800;
+}
+.track-update-cell small {
+  font-size: 12px;
+  color: #a16207;
+}
+.dark .track-update-cell small {
+  color: #fde68a;
+}
+.track-employee-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px 20px;
+  margin: 18px 0;
+  border: 1px solid #64748b40;
+  border-radius: 14px;
+  background: linear-gradient(125deg, #14b8a60d, #6366f10d);
+}
+.track-employee-summary strong {
+  font-size: 16px;
+}
+.track-employee-summary span {
+  font-size: 13px;
+  color: #64748b;
+}
+.dark .track-employee-summary span {
+  color: #cbd5e1;
+}
+.track-save-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 20px;
+}
+.track-save-footer p {
+  font-size: 13px;
+  color: #64748b;
+}
+.dark .track-save-footer p {
+  color: #cbd5e1;
+}

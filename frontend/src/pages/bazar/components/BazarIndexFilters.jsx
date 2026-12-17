@@ -1,0 +1,71 @@
+import React from "react";
+import GlobalFilters from "@/components/ui/GlobalFilters";
+import ExportCSV from "@/components/ui/data-table-component/ExportCSV";
+import Renderer from "@/components/ui/authorization/Renderer";
+import permissions from "@/constant/permissions";
+import { pdfColumns, statuses } from "../bazarFields";
+
+// Bazar filter fields এবং print/CSV action-গুলো reusable bar-এ সাজায়।
+export default function BazarIndexFilters({ model }) {
+  const defs = [
+    { key: "bId", label: "Bazar ID" },
+    {
+      key: "sectorId",
+      label: "Sector",
+      type: "select",
+      options: model.sectors,
+    },
+    { key: "totalAmount", label: "Total amount", type: "number" },
+    { key: "status", label: "Status", type: "select", options: statuses },
+    { key: "startDate", label: "From date", type: "date" },
+    { key: "endDate", label: "To date", type: "date" },
+  ];
+  const fields = defs.map((field) => ({
+    ...field,
+    value: model.draft[field.key],
+    onChange: (value) =>
+      model.setDraft((current) => ({ ...current, [field.key]: value })),
+  }));
+  const csv = model.report.data.map((row) =>
+    Object.fromEntries(
+      pdfColumns.map((column) => [column.label, column.lines(row).join(" · ")])
+    )
+  );
+  return (
+    <GlobalFilters
+      title="Find bazars"
+      fields={fields}
+      columns={3}
+      loading={model.loading}
+      onSearch={() => model.search(model.draft)}
+      onReset={() => {
+        const next = {
+          bId: "",
+          sectorId: "",
+          totalAmount: "",
+          status: "",
+          startDate: "",
+          endDate: "",
+        };
+        model.setDraft(next);
+        model.search(next);
+      }}
+      onRefresh={model.retry}
+      actions={
+        <>
+          <ExportCSV data={csv} />
+          <Renderer permissions={[permissions.bazar.print]}>
+            <button
+              type="button"
+              className="global-filters-link global-filters-print"
+              disabled={model.loading}
+              onClick={() => model.setPrint((value) => !value)}
+            >
+              {model.print ? "Close Print" : "Print Viewer"}
+            </button>
+          </Renderer>
+        </>
+      }
+    />
+  );
+}

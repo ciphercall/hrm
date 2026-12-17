@@ -1,0 +1,145 @@
+.hrm-dashboard {
+  --dashboard-surface: #ffffff;
+  --dashboard-border: #dce7e4;
+  --dashboard-muted-surface: #f4f8f7;
+  --dashboard-shadow: 0 4px 20px rgba(27, 64, 52, 0.045);
+}
+
+.dark .hrm-dashboard {
+  --dashboard-surface: #1c2b32;
+  --dashboard-border: #30434a;
+  --dashboard-muted-surface: #19262d;
+  --dashboard-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+}
+
+.hrm-dashboard .card,
+.hrm-dashboard .sector-card {
+  background: var(--dashboard-surface);
+  border: 1px solid var(--dashboard-border);
+  border-radius: 18px;
+  box-shadow: var(--dashboard-shadow);
+}
+
+.hrm-dashboard .card-header {
+  background: linear-gradient(
+    110deg,
+    rgba(16, 185, 129, 0.065),
+    transparent 80%
+  );
+  border-bottom: 1px solid var(--dashboard-border);
+  border-radius: 18px 18px 0 0;
+}
+
+.hrm-dashboard .dashboard-analytics {
+  background: var(--dashboard-muted-surface);
+  border: 1px solid var(--dashboard-border);
+  box-shadow: none;
+}
+
+.hrm-dashboard .dashboard-analytics > header {
+  border-color: var(--dashboard-border);
+}
+
+.hrm-dashboard .dashboard-chart-surface {
+  background: var(--dashboard-surface);
+  border: 0;
+}
+
+.hrm-dashboard .dashboard-stat {
+  --stat-tint: 16, 185, 129;
+  background:
+    linear-gradient(
+      130deg,
+      rgba(var(--stat-tint), 0.13),
+      rgba(var(--stat-tint), 0.035)
+    ),
+    var(--dashboard-surface);
+  border: 1px solid rgba(var(--stat-tint), 0.22);
+  border-radius: 16px;
+  box-shadow: var(--dashboard-shadow);
+}
+
+.hrm-dashboard .dashboard-stat--1 {
+  --stat-tint: 14, 165, 233;
+}
+.hrm-dashboard .dashboard-stat--2 {
+  --stat-tint: 244, 114, 133;
+}
+.hrm-dashboard .dashboard-stat--3 {
+  --stat-tint: 139, 92, 246;
+}
+.hrm-dashboard .dashboard-stat--4 {
+  --stat-tint: 217, 159, 36;
+}
+.hrm-dashboard .dashboard-stat--5 {
+  --stat-tint: 20, 184, 166;
+}
+
+.hrm-dashboard .sector-card {
+  --sector-tint: 99, 102, 241;
+}
+.hrm-dashboard .sector-card--deposits {
+  --sector-tint: 16, 185, 129;
+}
+.hrm-dashboard .sector-card--employees {
+  --sector-tint: 14, 165, 233;
+}
+
+.hrm-dashboard .sector-card-summary {
+  background: linear-gradient(
+    120deg,
+    rgba(var(--sector-tint), 0.12),
+    rgba(var(--sector-tint), 0.035)
+  );
+  border-bottom-color: var(--dashboard-border);
+}
+
+.hrm-dashboard .sector-card-columns {
+  background: var(--dashboard-muted-surface);
+}
+
+.hrm-dashboard .sector-card li {
+  border-color: var(--dashboard-border);
+}
+
+.hrm-dashboard .sector-card li:nth-child(even) {
+  background: rgba(var(--sector-tint), 0.025);
+}
+
+.hrm-dashboard .sector-card li:hover {
+  background: rgba(var(--sector-tint), 0.08);
+}
+
+.hrm-dashboard .sector-card > div:last-child {
+  background: var(--dashboard-muted-surface);
+  border-color: var(--dashboard-border);
+}
+
+.dark .hrm-dashboard .dashboard-stat {
+  background:
+    linear-gradient(
+      130deg,
+      rgba(var(--stat-tint), 0.16),
+      rgba(var(--stat-tint), 0.025)
+    ),
+    var(--dashboard-surface);
+}
+
+.dark .hrm-dashboard .sector-card-summary {
+  background: linear-gradient(
+    120deg,
+    rgba(var(--sector-tint), 0.18),
+    rgba(var(--sector-tint), 0.04)
+  );
+}
+
+.hrm-dashboard .rdt_Table,
+.hrm-dashboard .rdt_TableRow,
+.hrm-dashboard .rdt_TableHeadRow,
+.hrm-dashboard .rdt_Pagination {
+  background-color: var(--dashboard-surface);
+}
+
+.hrm-dashboard .rdt_TableHeadRow {
+  background-color: var(--dashboard-muted-surface);
+}

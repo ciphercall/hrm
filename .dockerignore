@@ -1,0 +1,46 @@
+# Build context excludes for the fleet image builds (context = repository root).
+.git
+.gitignore
+.github
+.idea
+.vscode
+
+# Installed dependencies (rebuilt inside the image)
+**/node_modules
+**/vendor
+
+# Build output
+**/dist
+**/build
+**/coverage
+frontend/reports
+
+# Runtime and test junk
+**/*.log
+**/.phpunit.result.cache
+backend/storage/logs/*
+backend/storage/framework/cache/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+backend/bootstrap/cache/*
+
+# Environment files: never bake secrets into an image layer.
+# (.env.example is the documented template and is kept.)
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.development
+!/deploy/.env.example
+
+# Database dumps / archives / local backups
+**/*.sql
+**/*.dump
+**/*.bak
+**/*.zip
+**/*.tar
+**/*.tar.gz
+
+# Docs are small enough to keep out of the images on purpose; the runtime
+# never reads them. Uncomment if the build context grows.
+# backend/docs
+# frontend/docs

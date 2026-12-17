@@ -1,0 +1,188 @@
+@import "../employees/css/Employees.css";
+.designation-page .global-table-record td {
+  padding: 8px 12px;
+  overflow-wrap: anywhere;
+}
+.designation-name-cell p {
+  margin-top: 3px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+.designation-description-cell {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.designation-expanded {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  padding: 14px;
+}
+.designation-expanded strong {
+  font-size: 12px;
+  color: #94a3b8;
+}
+.designation-expanded p {
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.designation-option-notice {
+  margin: 8px 0;
+  color: #b45309;
+  font-size: 13px;
+}
+.designation-form .employee-form-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.designation-form .employee-form-footer {
+  justify-content: flex-end;
+}
+.designation-form .employee-form-fields input,
+.designation-form .employee-form-fields select,
+.designation-form .employee-form-fields textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  margin: 8px 0 16px;
+  background: white;
+  color: #1e293b;
+}
+.dark .designation-form .employee-form-fields input,
+.dark .designation-form .employee-form-fields select,
+.dark .designation-form .employee-form-fields textarea {
+  background: rgba(15, 23, 42, 0.65);
+  color: #f1f5f9;
+  border-color: #64748b;
+  color-scheme: dark;
+}
+.designation-form .designation-select {
+  margin: 8px 0 16px;
+}
+.designation-form .designation-select__control,
+.designation-form .searchable-native-select .searchable-native__control {
+  box-sizing: border-box;
+  height: 46px;
+  min-height: 46px !important;
+  align-items: center;
+  border-radius: 8px;
+}
+.designation-form .designation-select__value-container,
+.designation-form .searchable-native-select .searchable-native__value-container {
+  height: 44px;
+  align-items: center;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.designation-form .searchable-native-select {
+  width: 100%;
+  margin: 8px 0 16px;
+}
+.designation-select__control {
+  min-height: 42px !important;
+  border-color: #94a3b8 !important;
+  background: #fff !important;
+}
+.dark .designation-select__control,
+.dark .designation-select__menu {
+  background: #111827 !important;
+  border-color: #64748b !important;
+}
+.dark .designation-select__single-value,
+.dark .designation-select__input-container,
+.dark .designation-select__placeholder {
+  color: #e2e8f0 !important;
+}
+.designation-review {
+  margin-top: 8px;
+  padding: 14px;
+  border: 1px solid #64748b55;
+  border-radius: 10px;
+}
+.designation-review > div {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) 2fr;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #64748b33;
+}
+.designation-review > div:last-child {
+  border: 0;
+}
+.designation-review strong {
+  color: #64748b;
+}
+.designation-profile {
+  align-items: center;
+}
+.designation-profile-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 80px;
+  height: 80px;
+  border: 1px solid #99f6e455;
+  border-radius: 16px;
+  background: #0d948812;
+  color: #0f766e;
+  font-size: 36px;
+}
+.dark .designation-profile-mark {
+  color: #5eead4;
+  background: #0d948822;
+}
+.designation-profile h2 {
+  overflow-wrap: anywhere;
+}
+.designation-status-badge {
+  text-transform: capitalize;
+}
+.designation-profile .designation-status-badge.is-approved {
+  color: #047857;
+  background: #d1fae5;
+}
+.designation-profile .designation-status-badge.is-declined {
+  color: #be123c;
+  background: #ffe4e6;
+}
+.dark .designation-profile .designation-status-badge.is-approved {
+  color: #6ee7b7;
+  background: #064e3b;
+}
+.dark .designation-profile .designation-status-badge.is-declined {
+  color: #fda4af;
+  background: #4c0519;
+}
+.designation-info-section dl {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.designation-info-section dd {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.designation-detail-grid .employee-detail-section {
+  margin-top: 14px;
+}
+@media (max-width: 760px) {
+  .designation-expanded {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .designation-page .global-table-scroll table {
+    min-width: 980px;
+  }
+  .designation-form .employee-form-fields,
+  .designation-info-section dl {
+    grid-template-columns: 1fr;
+  }
+  .designation-review > div {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  .designation-profile .designation-status-badge {
+    margin-left: 0;
+  }
+}

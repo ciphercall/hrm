@@ -1,0 +1,56 @@
+# Dependencies (never committed; installed at image build time)
+/backend/vendor/
+/backend/node_modules/
+/frontend/node_modules/
+/node_modules/
+/vendor/
+
+# Build output
+/frontend/dist/
+/frontend/build/
+/backend/public/hot/
+/backend/public/mix-manifest.json.bak
+
+# Environment files (templates only)
+.env
+.env.*
+!.env.example
+/backend/.env
+/deploy/.env
+
+# Runtime logs
+*.log
+npm-debug.log*
+yarn-error.log*
+/backend/storage/logs/*
+!/backend/storage/logs/.gitignore
+
+# Laravel runtime caches (regenerated at container start)
+/backend/bootstrap/cache/*
+!/backend/bootstrap/cache/.gitignore
+/backend/storage/framework/cache/*
+!/backend/storage/framework/cache/.gitignore
+/backend/storage/framework/sessions/*
+!/backend/storage/framework/sessions/.gitignore
+/backend/storage/framework/views/*
+!/backend/storage/framework/views/.gitignore
+/backend/storage/app/*
+!/backend/storage/app/.gitignore
+
+# Test / tooling artifacts
+.phpunit.result.cache
+/backend/.phpunit.result.cache
+/frontend/coverage/
+/reports/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Database dumps and archives (never committed)
+*.sql
+*.dump
+*.bak
+*.tar
+*.tar.gz
+*.zip

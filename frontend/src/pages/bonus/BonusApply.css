@@ -1,0 +1,178 @@
+.bonus-apply-page .bonus-fields {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.bonus-flat-content {
+  width: 100%;
+}
+.bonus-eligible-table .global-table-scroll {
+  max-height: 780px;
+}
+.bonus-form-section + .bonus-form-section {
+  margin-top: 24px;
+}
+.bonus-calculation-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.bonus-calculation-heading h3 {
+  flex: 1;
+  margin-bottom: 0;
+}
+.bonus-apply-page .bonus-calculation-heading .employee-button {
+  border-color: #0f766e;
+  background: #0f766e;
+  color: #fff;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+.bonus-apply-page .bonus-calculation-heading .employee-button:hover:not(:disabled) {
+  border-color: #0d9488;
+  background: #0d9488;
+  box-shadow: 0 5px 14px rgba(13, 148, 136, 0.25);
+  transform: translateY(-1px);
+}
+.bonus-apply-page .employee-form-footer .employee-button {
+  border-color: #14b8a6;
+  background: rgba(20, 184, 166, 0.12);
+  color: #0f766e;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    color 150ms ease,
+    transform 150ms ease;
+}
+.bonus-apply-page .employee-form-footer .employee-button:hover:not(:disabled) {
+  border-color: #0f766e;
+  background: #0f766e;
+  color: #fff;
+  box-shadow: 0 5px 14px rgba(15, 118, 110, 0.22);
+  transform: translateY(-1px);
+}
+.dark .bonus-apply-page .bonus-calculation-heading .employee-button {
+  border-color: #14b8a6;
+  background: #0f766e;
+  color: #ecfeff;
+}
+.dark .bonus-apply-page .bonus-calculation-heading .employee-button:hover:not(:disabled) {
+  border-color: #2dd4bf;
+  background: #0d9488;
+}
+.dark .bonus-apply-page .employee-form-footer .employee-button {
+  border-color: #2dd4bf;
+  background: rgba(20, 184, 166, 0.14);
+  color: #99f6e4;
+}
+.dark .bonus-apply-page .employee-form-footer .employee-button:hover:not(:disabled) {
+  border-color: #14b8a6;
+  background: #0f766e;
+  color: #fff;
+}
+.bonus-apply-fixed-actions {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 18px;
+  border: 1px solid rgba(100, 116, 139, 0.35);
+  border-radius: 14px 14px 0 0;
+  background: rgba(241, 245, 249, 0.94);
+  box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.12);
+  backdrop-filter: blur(14px);
+}
+.bonus-apply-page.has-bonus-action-bar {
+  padding-bottom: 84px;
+}
+.bonus-apply-fixed-actions > span {
+  color: #475569;
+  font-size: 13px;
+}
+.dark .bonus-apply-fixed-actions {
+  border-color: rgba(100, 116, 139, 0.42);
+  background: rgba(15, 23, 42, 0.94);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
+}
+.dark .bonus-apply-fixed-actions > span {
+  color: #cbd5e1;
+}
+.bonus-form-section h3 {
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.28);
+  font-size: 16px;
+  font-weight: 600;
+}
+.bonus-flat-content .employee-form-footer > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.bonus-apply-page .employee-form-field .react-select input {
+  min-height: 0;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+  box-shadow: none;
+}
+.bonus-apply-page .employee-form-field .react-select input:focus {
+  border: 0;
+  outline: none;
+  box-shadow: none;
+}
+.bonus-report-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 0;
+}
+.bonus-row-amount {
+  width: 110px;
+  border: 1px solid #64748b;
+  border-radius: 8px;
+  padding: 8px;
+  background: transparent;
+  color: inherit;
+}
+.bonus-apply-page .global-table td {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.bonus-apply-page .global-table-summary {
+  gap: 18px;
+}
+@media (max-width: 1100px) {
+  .bonus-apply-page .bonus-fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .bonus-apply-page .bonus-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bonus-apply-page .global-table table {
+    min-width: 650px;
+  }
+  .bonus-calculation-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .bonus-apply-fixed-actions {
+    padding: 10px 12px;
+  }
+  .bonus-apply-page.has-bonus-action-bar {
+    padding-bottom: 76px;
+  }
+}

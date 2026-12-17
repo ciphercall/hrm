@@ -1,0 +1,141 @@
+.deposit-page .global-table-scroll table {
+  table-layout: fixed;
+  width: 100%;
+}
+.deposit-page .global-filters-fields {
+  gap: 14px;
+  padding: 14px 16px;
+}
+.deposit-page .global-filters-field label {
+  font-size: 13px;
+}
+.deposit-page .global-filters-control input,
+.deposit-page .global-filters-control select {
+  height: 44px;
+  padding: 9px 12px;
+  font-size: 14px;
+}
+.deposit-page .global-filter-select .global-filter-select__control {
+  min-height: 44px;
+  font-size: 14px;
+}
+.deposit-page .global-filter-select .global-filter-select__value-container {
+  padding: 8px 12px;
+}
+.deposit-page .global-filter-select .global-filter-select__single-value,
+.deposit-page .global-filter-select .global-filter-select__placeholder,
+.deposit-page .global-filter-select .global-filter-select__input-container {
+  font-size: 14px;
+}
+.deposit-page .global-filters-actions {
+  gap: 12px;
+  padding: 12px 16px;
+}
+.deposit-page .global-filters-actions button,
+.deposit-page .global-filters-link {
+  min-height: 40px;
+  padding: 9px 18px;
+  font-size: 14px;
+}
+.deposit-page .global-table-record td {
+  padding: 8px 9px;
+  font-size: 13px;
+}
+.deposit-page .global-table-record:has(input[type="checkbox"]:checked) > td {
+  background: #ccfbf1 !important;
+  border-top-color: #14b8a6;
+  border-bottom-color: #14b8a6;
+}
+.dark .deposit-page .global-table-record:has(input[type="checkbox"]:checked) > td {
+  background: #134e4a !important;
+  border-top-color: #0d9488;
+  border-bottom-color: #0d9488;
+}
+.deposit-page .global-table th {
+  padding: 9px;
+  font-size: 13px;
+  white-space: normal;
+}
+.deposit-page .global-table-record p {
+  margin: 3px 0;
+  line-height: 1.35;
+}
+.deposit-page .deposit-note-cell {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+.deposit-page .global-table th:last-child,
+.deposit-page .global-table-record td:last-child {
+  width: 100px;
+  min-width: 100px;
+  text-align: center;
+  white-space: nowrap;
+}
+.deposit-page .global-table-record td:last-child > div {
+  display: flex;
+  justify-content: center;
+}
+.deposit-credit {
+  color: #0f766e;
+}
+.deposit-withdraw {
+  color: #be123c;
+}
+.dark .deposit-credit {
+  color: #a1ddd2;
+}
+.dark .deposit-withdraw {
+  color: #e5b0bf;
+}
+.deposit-form .employee-form-fields {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.deposit-form .employee-form-layout {
+  display: block;
+}
+.employee-form-page.deposit-form .employee-form-content {
+  padding: 24px;
+  background: linear-gradient(
+    135deg,
+    rgba(240, 253, 250, 0.48),
+    rgba(248, 250, 252, 0.42) 60%,
+    rgba(238, 242, 255, 0.38)
+  );
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 16px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+}
+.dark .employee-form-page.deposit-form .employee-form-content {
+  background: linear-gradient(
+    135deg,
+    rgba(24, 48, 52, 0.52),
+    rgba(30, 41, 59, 0.5) 60%,
+    rgba(40, 35, 60, 0.42)
+  );
+  border-color: rgba(100, 116, 139, 0.3);
+}
+.deposit-form .deposit-field-note {
+  grid-column: 1 / -1;
+}
+.deposit-form .deposit-balance {
+  margin: 16px 0;
+}
+@media (max-width: 1000px) {
+  .deposit-form .employee-form-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .employee-form-page.deposit-form .employee-form-content {
+    padding: 16px;
+  }
+  .deposit-form .employee-form-fields {
+    grid-template-columns: 1fr;
+  }
+  .deposit-page .global-table-scroll table {
+    min-width: 1050px;
+  }
+}

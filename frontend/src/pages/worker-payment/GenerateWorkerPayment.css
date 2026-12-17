@@ -1,0 +1,489 @@
+.worker-payment-generation-page {
+  width: 100%;
+}
+
+.worker-payment-generation-page .employee-page-heading {
+  margin-bottom: 22px;
+}
+
+.worker-payment-filter-surface {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: flex-end;
+  gap: 14px 18px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(100, 116, 139, 0.28);
+  border-radius: 14px;
+  background: linear-gradient(
+    135deg,
+    rgba(240, 253, 250, 0.48),
+    rgba(248, 250, 252, 0.35) 55%,
+    rgba(238, 242, 255, 0.4)
+  );
+}
+
+.dark .worker-payment-filter-surface {
+  background: linear-gradient(
+    135deg,
+    rgba(19, 78, 74, 0.36),
+    rgba(30, 41, 59, 0.55) 55%,
+    rgba(40, 35, 60, 0.44)
+  );
+}
+
+.worker-payment-filter-heading {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid rgba(100, 116, 139, 0.22);
+}
+
+.worker-payment-filter-heading h2 {
+  margin: 0 0 3px;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.worker-payment-filter-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.dark .worker-payment-filter-heading p {
+  color: #94a3b8;
+}
+
+.worker-payment-filter-surface > div {
+  min-width: 0;
+}
+
+.worker-payment-filter-surface .fromGroup {
+  margin-bottom: 0;
+}
+
+.worker-payment-generation-page .form-label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.worker-payment-generation-page .form-control,
+.worker-payment-generation-page .select__control {
+  min-height: 44px;
+  height: 44px;
+  border-radius: 9px;
+}
+
+.worker-payment-generation-page .worker-payment-sector-field .select__control {
+  height: auto;
+}
+
+.worker-payment-generation-page
+  .worker-payment-sector-field
+  .select__value-container {
+  min-height: 42px;
+}
+
+.worker-payment-generation-page .worker-payment-generate-action {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+.worker-payment-generation-page .employee-button {
+  min-height: 42px;
+}
+
+.worker-payment-generation-page .worker-payment-print-action {
+  display: flex;
+  justify-content: flex-end;
+  margin: 12px 0;
+}
+
+.worker-payment-generation-page .worker-payment-results {
+  padding: 0;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    rgba(240, 253, 250, 0.5),
+    rgba(248, 250, 252, 0.35) 55%,
+    rgba(238, 242, 255, 0.4)
+  );
+}
+
+.dark .worker-payment-generation-page .worker-payment-results {
+  background: linear-gradient(
+    135deg,
+    rgba(19, 78, 74, 0.35),
+    rgba(30, 41, 59, 0.6) 55%,
+    rgba(40, 35, 60, 0.48)
+  );
+}
+
+.worker-payment-results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(100, 116, 139, 0.26);
+}
+
+.worker-payment-results-heading h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.worker-payment-results-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.dark .worker-payment-results-heading p {
+  color: #94a3b8;
+}
+
+.worker-payment-results-heading .employee-status {
+  flex: 0 0 auto;
+}
+
+.worker-payment-table-scroll {
+  overflow-x: auto;
+}
+
+.worker-payment-table {
+  width: 100%;
+  min-width: 1180px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.worker-payment-empty {
+  padding: 28px 16px !important;
+  color: #64748b;
+  text-align: center !important;
+}
+
+.dark .worker-payment-empty {
+  color: #cbd5e1;
+}
+
+.worker-payment-table th:nth-child(1),
+.worker-payment-table td:nth-child(1) {
+  width: 18%;
+}
+
+.worker-payment-table th:nth-child(2),
+.worker-payment-table td:nth-child(2),
+.worker-payment-table th:nth-child(3),
+.worker-payment-table td:nth-child(3),
+.worker-payment-table th:nth-child(5),
+.worker-payment-table td:nth-child(5) {
+  width: 8%;
+}
+
+.worker-payment-table th:nth-child(4),
+.worker-payment-table td:nth-child(4),
+.worker-payment-table th:nth-child(6),
+.worker-payment-table td:nth-child(6),
+.worker-payment-table th:nth-child(7),
+.worker-payment-table td:nth-child(7),
+.worker-payment-table th:nth-child(8),
+.worker-payment-table td:nth-child(8),
+.worker-payment-table th:nth-child(9),
+.worker-payment-table td:nth-child(9),
+.worker-payment-table th:nth-child(10),
+.worker-payment-table td:nth-child(10) {
+  width: 9%;
+}
+
+.worker-payment-table th,
+.worker-payment-table td {
+  padding: 10px 9px;
+  border-bottom: 1px solid rgba(100, 116, 139, 0.22);
+  text-align: center;
+  vertical-align: middle;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.worker-payment-table th {
+  background: rgba(13, 148, 136, 0.14);
+  color: #0f766e;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+.dark .worker-payment-table th {
+  color: #ccfbf1;
+  background: rgba(13, 148, 136, 0.35);
+}
+
+.worker-payment-table td:first-child {
+  text-align: left;
+}
+
+.worker-payment-table tbody tr:nth-child(even) {
+  background: rgba(148, 163, 184, 0.06);
+}
+
+.worker-payment-table tfoot td {
+  font-weight: 700;
+  background: rgba(148, 163, 184, 0.12);
+}
+
+.worker-payment-table .form-control {
+  width: 100%;
+  min-width: 80px;
+  height: 38px;
+  min-height: 38px;
+  padding: 5px 8px;
+  text-align: center;
+}
+
+.worker-payment-generation-page .worker-payment-create-action {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+@media (max-width: 900px) {
+  .worker-payment-filter-surface {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .worker-payment-generation-page .employee-page-heading {
+    align-items: flex-start;
+  }
+
+  .worker-payment-filter-surface {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  .worker-payment-filter-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .worker-payment-generation-page .worker-payment-generate-action {
+    justify-content: stretch;
+  }
+
+  .worker-payment-generation-page .worker-payment-generate-action button {
+    width: 100%;
+  }
+
+  .worker-payment-results-heading {
+    padding: 13px;
+  }
+}
+
+.worker-activity-modal {
+  max-height: min(88vh, 900px);
+}
+
+.worker-activity-trigger {
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  color: #0f766e;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.dark .worker-activity-trigger {
+  color: #5eead4;
+}
+
+.worker-activity-trigger:hover {
+  color: #115e59;
+}
+
+.worker-activity-details {
+  color: #1e293b;
+}
+
+.worker-activity-details > .grid {
+  grid-template-columns: 150px minmax(0, 1fr);
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.worker-activity-detail-list {
+  margin-top: 20px;
+}
+
+.worker-activity-detail-list h3 {
+  margin: 16px 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.worker-activity-detail-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 13px;
+}
+
+.worker-activity-detail-row.is-heading {
+  color: #0f766e;
+  background: #ccfbf1;
+  font-weight: 700;
+}
+
+/*  */
+
+/* =========================================
+   Worker Activity Modal - Dark Mode Fix
+   Light Mode remains unchanged
+========================================= */
+
+.dark .worker-activity-details {
+  color: #e2e8f0;
+}
+
+/* Worker information */
+.dark .worker-activity-details > .grid {
+  border-bottom-color: #475569;
+}
+
+/* Worker detail rows */
+.dark .worker-activity-detail-row {
+  color: #e2e8f0;
+  border-bottom-color: #475569;
+}
+
+/* Attendance heading */
+.dark .worker-activity-detail-list h3 {
+  color: #f8fafc;
+}
+
+/* Attendance table header */
+.dark .worker-activity-detail-row.is-heading {
+  color: #ccfbf1;
+  background: #134e4a;
+}
+
+/* Attendance values */
+.dark .worker-activity-detail-row:not(.is-heading) {
+  color: #e2e8f0;
+}
+
+/* Worker activity modal text */
+.dark .worker-activity-modal {
+  color: #e2e8f0;
+}
+
+/*  */
+
+.worker-payment-print-page {
+  padding: 16px;
+  color: #111827;
+  background: white;
+}
+
+.worker-payment-print-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.worker-payment-print-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 14px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #64748b;
+}
+
+.worker-payment-print-heading h1 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.worker-payment-print-heading p,
+.worker-payment-print-heading > span {
+  margin: 0;
+  font-size: 11px;
+}
+
+.worker-payment-print-message {
+  padding: 18px;
+  text-align: center;
+}
+
+.worker-payment-print-signatures {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin: 44px 12px 0;
+  text-align: center;
+}
+
+.worker-payment-print-signatures span {
+  padding-top: 8px;
+  border-top: 1px solid #111;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+
+  .worker-payment-print-page {
+    padding: 0;
+    background: white !important;
+  }
+
+  .worker-payment-print-heading {
+    break-after: avoid;
+  }
+
+  .worker-payment-print-page .worker-payment-table {
+    min-width: 0;
+  }
+
+  .worker-payment-print-page .worker-payment-table th,
+  .worker-payment-print-page .worker-payment-table td {
+    padding: 4px 5px;
+    font-size: 8px;
+    color: #111;
+  }
+
+  .worker-payment-print-page .worker-payment-table th {
+    background: #e2e8f0 !important;
+    color: #111 !important;
+  }
+
+  .worker-payment-print-signatures {
+    margin-top: 24px;
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,1246 @@
+/* Attendance history page — additive only.
+   Palette, radii and type scale come from the shared theme (CircularIndex.css /
+   Employees.css / Attendance.css, with tokens in tailwind.config.cjs).
+   No new colors or font sizes are introduced here. */
+
+.attendance-history-workspace .attendance-history-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 1rem 1.15rem;
+  border: 1px dashed rgba(100, 116, 139, 0.35);
+  border-radius: 0.85rem;
+  color: #64748b;
+  background: rgba(148, 163, 184, 0.08);
+}
+.dark .attendance-history-workspace .attendance-history-hint {
+  border-color: rgba(148, 163, 184, 0.4);
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.attendance-history-workspace .attendance-history-hint p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* Compact filter bar on this page only (the shared GlobalFilters base stays
+   unchanged for every other page). */
+.attendance-history-workspace .global-filters {
+  margin: 6px 0;
+}
+.attendance-history-workspace .global-filters-heading {
+  padding: 4px 10px;
+}
+.attendance-history-workspace .global-filters-fields {
+  gap: 6px;
+  padding: 6px 10px;
+}
+.attendance-history-workspace .global-filters-field label {
+  margin-bottom: 2px;
+  font-size: 10px;
+}
+.attendance-history-workspace .global-filters-control input,
+.attendance-history-workspace .global-filters-control select {
+  height: 26px;
+  padding: 2px 7px;
+  font-size: 11px;
+}
+/* Leading field icons are positioned for 40px controls in the shared CSS;
+   re-centre them inside this page's 26px controls. */
+.attendance-history-workspace .global-filters-field-icon {
+  top: 5px;
+  font-size: 14px;
+}
+.attendance-history-workspace .global-filters-actions {
+  gap: 6px;
+  padding: 5px 10px;
+}
+.attendance-history-workspace .attendance-history-date-range {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.attendance-history-workspace .attendance-history-date-range > span {
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1;
+}
+/* No leading field icon on the merged range (the native pickers carry their
+   own calendar glyphs); keep both date inputs clear of the edges. */
+.attendance-history-workspace .attendance-history-date-range input[type="date"] {
+  padding-left: 8px;
+  padding-right: 6px;
+}
+.attendance-history-workspace .attendance-history-section-picker {
+  min-height: 26px;
+  padding: 0.25rem 0.5rem;
+}
+/* Data sections spans the full filter width as its own single row below the
+   inputs; its checkboxes lay out horizontally on that row. */
+.attendance-history-workspace .global-filters-field:has(> .global-filters-control .attendance-history-section-picker) {
+  grid-column: 1 / -1;
+}
+.attendance-history-workspace .attendance-history-section-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  min-height: 26px;
+  padding: 0.3rem 0.6rem;
+}
+.attendance-history-workspace .attendance-history-section-picker .attendance-history-check-text {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+@media (max-width: 640px) {
+  .attendance-history-workspace .attendance-history-section-picker {
+    gap: 0.2rem 0.9rem;
+  }
+}
+.dark .attendance-history-workspace .attendance-history-date-range > span {
+  color: #94a3b8;
+}
+
+/* Employees multi-select portal menu: the portal mounts on <body>, outside
+   this page's workspace scope, and react-select's inline styles beat the
+   shared class rules — theme every part explicitly in both modes here.
+   Dark values mirror the shared .dark menu so the open menu can never fall
+   back to the light #fff surface. */
+body .global-filter-select__menu {
+  background: #ffffff;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+}
+body .global-filter-select__option {
+  color: #334155;
+}
+body .global-filter-select__option--is-focused {
+  background: #f0fdfa;
+  color: #134e4a;
+}
+body .global-filter-select__option--is-selected,
+body .global-filter-select__option--is-selected:hover {
+  background: #0f766e;
+  color: #ffffff;
+}
+body .global-filter-select__no-options,
+body .global-filter-select__loading-message {
+  color: #64748b;
+}
+body .global-filter-select__multi-value {
+  background: #ccfbf1;
+  border-radius: 8px;
+}
+body .global-filter-select__multi-value__label {
+  color: #115e59;
+}
+body .global-filter-select__multi-value__remove {
+  color: #0f766e;
+}
+body .global-filter-select__multi-value__remove:hover {
+  background: #0f766e;
+  color: #ffffff;
+}
+body .global-filter-select__placeholder {
+  color: #94a3b8;
+}
+body.dark .global-filter-select__menu {
+  background: #1e293b;
+  color: #e2e8f0;
+  border-color: #475569;
+  box-shadow: 0 10px 28px rgba(2, 6, 23, 0.55);
+}
+body.dark .global-filter-select__option {
+  color: #e2e8f0;
+}
+body.dark .global-filter-select__option--is-focused {
+  background: #134e4a;
+  color: #ccfbf1;
+}
+body.dark .global-filter-select__option--is-selected,
+body.dark .global-filter-select__option--is-selected:hover {
+  background: #0f766e;
+  color: #ffffff;
+}
+body.dark .global-filter-select__no-options,
+body.dark .global-filter-select__loading-message {
+  color: #94a3b8;
+}
+body.dark .global-filter-select__multi-value {
+  background: #134e4a;
+}
+body.dark .global-filter-select__multi-value__label {
+  color: #99f6e4;
+}
+body.dark .global-filter-select__multi-value__remove {
+  color: #5eead4;
+}
+body.dark .global-filter-select__multi-value__remove:hover {
+  background: #0f766e;
+  color: #ffffff;
+}
+body.dark .global-filter-select__placeholder {
+  color: #94a3b8;
+}
+
+.attendance-history-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.85rem;
+}
+
+.attendance-history-tile {
+  --tile-accent: #0f766e;
+  --tile-accent-soft: rgba(15, 118, 110, 0.12);
+  --tile-border: rgba(15, 118, 110, 0.32);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--tile-border);
+  border-radius: 0.85rem;
+  background: linear-gradient(
+    135deg,
+    var(--tile-accent-soft),
+    rgba(255, 255, 255, 0.92) 62%
+  );
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.attendance-history-tile--present {
+  --tile-accent: #15803d;
+  --tile-accent-soft: rgba(21, 128, 61, 0.12);
+  --tile-border: rgba(21, 128, 61, 0.32);
+}
+.attendance-history-tile--absent {
+  --tile-accent: #be123c;
+  --tile-accent-soft: rgba(190, 18, 60, 0.1);
+  --tile-border: rgba(190, 18, 60, 0.3);
+}
+.attendance-history-tile--leave {
+  --tile-accent: #a16207;
+  --tile-accent-soft: rgba(245, 158, 11, 0.14);
+  --tile-border: rgba(217, 154, 22, 0.42);
+}
+.attendance-history-tile--late {
+  --tile-accent: #9a3412;
+  --tile-accent-soft: rgba(234, 88, 12, 0.12);
+  --tile-border: rgba(234, 88, 12, 0.38);
+}
+.attendance-history-tile--edits {
+  --tile-accent: #6d28d9;
+  --tile-accent-soft: rgba(139, 92, 246, 0.12);
+  --tile-border: rgba(139, 92, 246, 0.34);
+}
+
+.attendance-history-tile-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 0.7rem;
+  background: var(--tile-accent-soft);
+  box-shadow: inset 0 0 0 1px var(--tile-border);
+  color: var(--tile-accent);
+  font-size: 1.15rem;
+}
+
+.attendance-history-tile-label {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.attendance-history-tile-value {
+  display: block;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--tile-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.dark .attendance-history-tile {
+  background: linear-gradient(
+    135deg,
+    var(--tile-accent-soft),
+    rgba(30, 41, 59, 0.96) 62%
+  );
+  box-shadow: 0 1px 2px rgba(2, 6, 23, 0.35);
+}
+.dark .attendance-history-tile--employees {
+  --tile-accent: #2dd4bf;
+  --tile-accent-soft: rgba(45, 212, 191, 0.16);
+  --tile-border: rgba(45, 212, 191, 0.45);
+}
+.dark .attendance-history-tile--present {
+  --tile-accent: #4ade80;
+  --tile-accent-soft: rgba(74, 222, 128, 0.14);
+  --tile-border: rgba(74, 222, 128, 0.42);
+}
+.dark .attendance-history-tile--absent {
+  --tile-accent: #fb7185;
+  --tile-accent-soft: rgba(251, 113, 133, 0.14);
+  --tile-border: rgba(251, 113, 133, 0.42);
+}
+.dark .attendance-history-tile--leave {
+  --tile-accent: #fbbf24;
+  --tile-accent-soft: rgba(251, 191, 36, 0.14);
+  --tile-border: rgba(251, 191, 36, 0.45);
+}
+.dark .attendance-history-tile--late {
+  --tile-accent: #fb923c;
+  --tile-accent-soft: rgba(251, 146, 60, 0.15);
+  --tile-border: rgba(251, 146, 60, 0.45);
+}
+.dark .attendance-history-tile--edits {
+  --tile-accent: #a78bfa;
+  --tile-accent-soft: rgba(167, 139, 250, 0.15);
+  --tile-border: rgba(167, 139, 250, 0.45);
+}
+.dark .attendance-history-tile-label {
+  color: #94a3b8;
+}
+
+.attendance-history-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.35rem;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 0.85rem;
+  background: var(--surface-2, rgba(148, 163, 184, 0.06));
+}
+
+.attendance-history-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 0.7rem;
+  background: transparent;
+  color: var(--muted, #64748b);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.attendance-history-tab:hover {
+  color: inherit;
+  background: rgba(148, 163, 184, 0.16);
+}
+
+.attendance-history-tab.is-active {
+  background: #ffffff;
+  border-color: rgba(15, 118, 110, 0.4);
+  color: #0f766e;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+.dark .attendance-history-tabs {
+  border-color: #334155;
+  background: rgba(15, 23, 42, 0.55);
+}
+.dark .attendance-history-tab {
+  color: #94a3b8;
+}
+.dark .attendance-history-tab:hover {
+  color: #e2e8f0;
+  background: rgba(148, 163, 184, 0.16);
+}
+.dark .attendance-history-tab.is-active {
+  background: #1e293b;
+  border-color: rgba(45, 212, 191, 0.5);
+  color: #5eead4;
+}
+
+.attendance-history-tab-count {
+  display: inline-flex;
+  min-width: 1.35rem;
+  justify-content: center;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.14);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.attendance-history-tab.is-active .attendance-history-tab-count {
+  background: rgba(59, 130, 246, 0.2);
+}
+
+/* Check-ins grid (screen): day-card cells under the sector-summary-style
+   letter chips from AttendanceMarks.css. */
+
+.checkin-grid .global-table-scroll {
+  max-height: 650px;
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
+.checkin-grid .global-table-scroll > table {
+  width: max-content;
+  min-width: 100%;
+}
+
+.checkin-grid .global-table-scroll td,
+.checkin-grid .global-table-scroll th {
+  padding-top: 5px;
+  padding-bottom: 5px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.checkin-grid .global-table-banner {
+  padding: 10px 14px;
+}
+/* Bounded tracks: the title keeps a definite width, the legend wraps inside
+   the flexible middle column, and the count pill stays in its own track.
+   (The shared 1fr/auto/1fr let a wide legend starve the title column.)
+   The no-heading variant (`hideBannerHeading` on GlobalTable) drops the
+   title/description block, so the legend gets the flexible track instead. */
+.checkin-grid .global-table-banner.has-banner-center {
+  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr) auto;
+  align-items: center;
+}
+.checkin-grid .global-table-banner.has-banner-center.no-banner-heading {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.checkin-grid .global-table-banner h5 {
+  font-size: 17px;
+}
+.checkin-grid .global-table-banner p {
+  font-size: 11px;
+}
+.checkin-grid .global-table-count {
+  padding: 5px 10px;
+}
+.checkin-grid .global-table-count strong {
+  font-size: 18px;
+}
+
+.checkin-grid .global-table-banner-center {
+  justify-self: stretch;
+  width: 100%;
+}
+.checkin-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 4px 14px;
+  width: 100%;
+  max-width: none;
+  padding: 2px 6px;
+  color: #cbd5e1;
+  font-size: 10px;
+  line-height: 1.35;
+}
+.global-table-banner .attendance-legend.checkin-legend {
+  color: #e2e8f0;
+}
+.global-table-banner .checkin-legend .attendance-mark {
+  min-width: 20px;
+  min-height: 20px;
+  border-radius: 6px;
+  font-size: 11px;
+}
+.checkin-legend .checkin-pin {
+  position: static;
+}
+.checkin-legend-side {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+}
+.checkin-legend-side--in {
+  color: #5eead4;
+}
+.checkin-legend-side--out {
+  color: #cbd5e1;
+}
+
+.checkin-day {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 68px;
+  padding: 1px 0;
+  text-align: left;
+}
+
+.checkin-day .attendance-mark,
+.checkin-grid .attendance-mark {
+  min-width: 20px;
+  min-height: 20px;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+.checkin-day .attendance-mark {
+  position: relative;
+}
+
+/* Other-sector marks pulse in both day cells and the banner legend. */
+.attendance-other-sector {
+  color: #9a3412 !important;
+  background: rgba(249, 115, 22, 0.3) !important;
+  box-shadow: inset 0 0 0 1px rgba(249, 115, 22, 0.65) !important;
+  animation: checkin-pulse 1.6s ease-in-out infinite;
+}
+.dark .attendance-other-sector {
+  color: #ffedd5 !important;
+  background: rgba(234, 88, 12, 0.42) !important;
+  box-shadow: inset 0 0 0 1px rgba(251, 146, 60, 0.85) !important;
+}
+
+@keyframes checkin-pulse {
+  0%,
+  100% {
+    box-shadow: inset 0 0 0 1px rgba(249, 115, 22, 0.65),
+      0 0 0 0 rgba(249, 115, 22, 0.35);
+  }
+  50% {
+    box-shadow: inset 0 0 0 1px rgba(249, 115, 22, 0.65),
+      0 0 0 5px rgba(249, 115, 22, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .attendance-other-sector {
+    animation: none;
+  }
+}
+
+.checkin-late-badge {
+  position: absolute;
+  top: -5px;
+  right: -7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background: #f59e0b;
+  color: #451a03;
+  font-size: 9px;
+  box-shadow: 0 0 0 1.5px var(--surface, #ffffff);
+}
+
+.checkin-late-badge--legend {
+  position: static;
+  box-shadow: none;
+}
+
+.checkin-punch {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: #334155;
+  font-size: 10px;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.checkin-punch-side {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10px;
+  line-height: 1;
+}
+.checkin-punch-side--in {
+  color: #0f766e;
+}
+.checkin-punch-side--out {
+  color: #475569;
+}
+
+.checkin-punch-time {
+  font-weight: 600;
+}
+.checkin-punch-time.is-early {
+  color: #15803d;
+}
+.checkin-punch-time.is-late-time {
+  color: #be123c;
+}
+
+.checkin-punch.is-missing {
+  color: #94a3b8;
+}
+.checkin-punch.is-other-sector .checkin-punch-time {
+  color: #9a3412;
+}
+
+.checkin-device-icon {
+  display: inline-flex;
+  align-items: center;
+  color: #0f766e;
+  font-size: 10px;
+  line-height: 1;
+}
+
+.checkin-device-icon.is-other {
+  color: #ea580c;
+}
+
+.checkin-pin {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 1px;
+  font-size: 10px;
+  line-height: 1;
+}
+
+.checkin-pin--on {
+  color: #0f766e;
+  cursor: pointer;
+}
+
+.checkin-pin--on:hover,
+.checkin-pin--on:focus-visible {
+  color: #14b8a6;
+  outline: none;
+}
+
+.checkin-work {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(13, 148, 136, 0.4);
+  color: #115e59;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Narrow first column: name + emp-id, two compact pill rows. */
+.checkin-employee {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  max-width: 150px;
+  color: #1e293b;
+  text-align: left;
+}
+
+.checkin-employee strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.checkin-employee-id {
+  font-size: 10px;
+  color: #64748b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.checkin-totals {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 1px;
+}
+.checkin-total-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.checkin-total-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+.checkin-total-chip--late {
+  color: #92400e;
+  background: rgba(245, 158, 11, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.45);
+}
+.checkin-total-chip--worked {
+  color: #115e59;
+  background: rgba(20, 184, 166, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(13, 148, 136, 0.4);
+}
+
+.dark .checkin-grid .checkin-punch {
+  color: #cbd5e1;
+}
+.dark .checkin-grid .checkin-punch-side--in,
+.dark .checkin-grid .checkin-device-icon,
+.dark .checkin-grid .checkin-pin--on {
+  color: #2dd4bf;
+}
+.dark .checkin-grid .checkin-punch-side--out {
+  color: #cbd5e1;
+}
+.dark .checkin-grid .checkin-punch-time.is-early {
+  color: #4ade80;
+}
+.dark .checkin-grid .checkin-punch-time.is-late-time {
+  color: #fb7185;
+}
+.dark .checkin-grid .checkin-punch.is-missing {
+  color: #94a3b8;
+}
+.dark .checkin-grid .checkin-punch.is-other-sector .checkin-punch-time {
+  color: #fdba74;
+}
+.dark .checkin-grid .checkin-device-icon.is-other {
+  color: #fb923c;
+}
+.dark .checkin-grid .checkin-work,
+.dark .checkin-grid .checkin-total-chip--worked {
+  color: #99f6e4;
+  background: rgba(20, 184, 166, 0.24);
+  box-shadow: inset 0 0 0 1px rgba(45, 212, 191, 0.5);
+}
+.dark .checkin-grid .checkin-employee {
+  color: #f1f5f9;
+}
+.dark .checkin-grid .checkin-employee-id {
+  color: #94a3b8;
+}
+.dark .checkin-grid .checkin-total-chip--late {
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.24);
+  box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.5);
+}
+.dark .checkin-grid .checkin-print-button {
+  color: #5eead4;
+  border-color: rgba(45, 212, 191, 0.55);
+  background: rgba(20, 184, 166, 0.16);
+}
+.dark .checkin-grid .checkin-pager,
+.dark .attendance-history-workspace .checkin-pager {
+  color: #94a3b8;
+}
+
+.checkin-print-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid rgba(15, 118, 110, 0.4);
+  border-radius: 0.7rem;
+  background: rgba(20, 184, 166, 0.12);
+  color: #0f766e;
+  font-size: 0.825rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.checkin-print-button:hover:not(:disabled) {
+  background: rgba(20, 184, 166, 0.22);
+}
+
+.checkin-print-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.checkin-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  font-size: 0.825rem;
+  color: var(--muted, #64748b);
+}
+
+/* Print root is hidden on screen; usePrintView clones it into the print
+   iframe where these rules (plus the page's injected @page / printStyles)
+   take over. Keep this block in sync with printStyles in
+   AttendanceHistoryReport.jsx. */
+.checkin-print-root {
+  display: none;
+}
+
+.checkin-print-sheet {
+  break-after: page;
+  page-break-after: always;
+}
+.checkin-print-sheet:last-child {
+  break-after: auto;
+  page-break-after: auto;
+}
+
+.checkin-print-sheet table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  border: 1px solid #94a3b8;
+}
+
+.checkin-print-sheet th,
+.checkin-print-sheet td {
+  border: 0.5px solid #dbe3ea;
+  padding: 2px 1.5px;
+  text-align: center;
+  vertical-align: middle;
+}
+.checkin-print-sheet td.print-day {
+  padding: 1px 1.5px;
+  overflow: hidden;
+  font-size: 0;
+  line-height: 0;
+}
+
+.checkin-print-sheet thead {
+  display: table-header-group;
+}
+.checkin-print-sheet thead th {
+  background: #e6f7f4;
+  color: #0f3f3a;
+  font-size: 6.5px;
+  padding: 3px 2px;
+  border-bottom: 1px solid #5eaaa0;
+  line-height: 1.15;
+}
+.checkin-print-sheet tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.checkin-print-sheet .print-emp-head {
+  text-align: left;
+  padding-left: 5px;
+  font-size: 7px;
+}
+.checkin-print-sheet .print-day-num {
+  display: block;
+  font-size: 8px;
+  font-weight: 800;
+}
+.checkin-print-sheet .print-day-sub {
+  display: block;
+  font-size: 5.8px;
+  font-weight: 600;
+  color: #3f6f68;
+}
+.checkin-print-sheet th.is-weekend {
+  background: #eef5f3;
+  color: #335e58;
+}
+.checkin-print-sheet td.is-weekend {
+  background: #f8fbfa;
+}
+.checkin-print-sheet tbody tr:nth-child(even) td {
+  background: #f6f9fc;
+}
+.checkin-print-sheet tbody tr:nth-child(even) td.is-weekend {
+  background: #eef4f7;
+}
+
+.checkin-print-sheet .print-emp {
+  text-align: left;
+  padding: 3px 5px;
+  font-size: 8px;
+  line-height: 1.25;
+}
+.checkin-print-sheet .print-emp-name {
+  display: block;
+  font-weight: 700;
+  font-size: 8px;
+  color: #0f172a;
+}
+.checkin-print-sheet .print-emp-meta {
+  display: block;
+  font-size: 6.2px;
+  color: #64748b;
+  margin-top: 1px;
+  line-height: 1.25;
+}
+
+/* Day cell: status badge pill, late star and the two punch lines. */
+.checkin-print-sheet .print-letter {
+  display: inline-block;
+  vertical-align: top;
+  min-width: 13px;
+  padding: 0 2px;
+  border-radius: 3px;
+  font-weight: 800;
+  font-size: 8.5px;
+  line-height: 1.2;
+}
+.checkin-print-sheet td.is-p .print-letter {
+  background: #d1fae5;
+}
+.checkin-print-sheet td.is-a .print-letter {
+  background: #fee2e2;
+}
+.checkin-print-sheet td.is-l .print-letter {
+  background: #fef3c7;
+}
+.checkin-print-sheet td.is-h .print-letter {
+  background: #ede9fe;
+}
+.checkin-print-sheet td.is-none .print-letter {
+  color: #94a3b8;
+  font-weight: 600;
+}
+.checkin-print-sheet .print-late-mark {
+  font-size: 6.5px;
+  color: #b91c1c;
+  vertical-align: super;
+  margin-left: 1px;
+}
+
+.checkin-print-sheet .print-punch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  font-size: 6.4px;
+  line-height: 1.1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+  padding: 0 1px;
+  max-width: 100%;
+  min-width: 0;
+}
+.checkin-print-sheet .print-side {
+  display: inline-flex;
+  font-size: 5.4px;
+  flex: none;
+}
+.checkin-print-sheet .print-side--in {
+  color: #0f766e;
+}
+.checkin-print-sheet .print-side--out {
+  color: #64748b;
+}
+.checkin-print-sheet .print-time {
+  font-weight: 600;
+}
+.checkin-print-sheet .print-glyphs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5px;
+}
+.checkin-print-sheet .print-glyph-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 4.4px;
+  line-height: 1;
+  max-width: 100%;
+  min-width: 0;
+  white-space: nowrap;
+}
+.checkin-print-sheet .print-work {
+  display: inline-block;
+  vertical-align: top;
+  margin-top: 0;
+  padding: 0 2px;
+  border-radius: 3px;
+  background: #ccfbf1;
+  color: #115e59;
+  font-size: 5.8px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Other-sector highlight comes after the zebra/weekend rules so it wins. */
+.checkin-print-sheet .is-other-sector {
+  outline: 1.5px dashed #ea580c;
+  outline-offset: -2px;
+  background: rgba(249, 115, 22, 0.22);
+}
+.checkin-print-sheet tbody td.is-other-sector,
+.checkin-print-sheet tbody td.is-weekend.is-other-sector {
+  background: rgba(249, 115, 22, 0.22);
+}
+.checkin-print-sheet tbody tr:nth-child(even) td.is-other-sector {
+  background: rgba(249, 115, 22, 0.22);
+}
+
+.checkin-print-sheet .print-sheet-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 3px;
+}
+.checkin-print-sheet .print-sheet-title {
+  font-size: 9px;
+  font-weight: 700;
+  color: #0f3f3a;
+}
+.checkin-print-sheet .print-sheet-meta {
+  font-size: 7.5px;
+  color: #64748b;
+}
+.checkin-print-sheet .print-context-page {
+  font-size: 8px;
+  font-weight: 700;
+  color: #0f3f3a;
+  white-space: nowrap;
+}
+.checkin-print-sheet .print-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  font-size: 6.5px;
+  color: #475569;
+  margin: 0 0 4px;
+  padding: 2px 5px;
+  border: 0.5px solid #dbe3ea;
+  border-radius: 3px;
+  background: #f8fafc;
+}
+.checkin-print-sheet .print-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+.checkin-print-sheet .print-legend-key {
+  font-weight: 800;
+  color: #0f766e;
+}
+.shared-print-signatures {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.attendance-history-expanded {
+  padding: 0.35rem 0.15rem 0.75rem;
+}
+
+.attendance-history-expanded-head,
+.attendance-history-expanded-row {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(14rem, 1.6fr) 7rem 6rem 8rem minmax(10rem, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.5rem 0.35rem;
+}
+
+.attendance-history-expanded-head {
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.28);
+}
+.dark .attendance-history-expanded-head {
+  color: #94a3b8;
+  border-bottom-color: rgba(148, 163, 184, 0.32);
+}
+.dark .attendance-history-expanded-row + .attendance-history-expanded-row {
+  border-top-color: rgba(148, 163, 184, 0.2);
+}
+
+.attendance-history-expanded-row + .attendance-history-expanded-row {
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.attendance-history-daily-work {
+  font-variant-numeric: tabular-nums;
+}
+
+.attendance-history-daily-address {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  color: #64748b;
+  font-size: 0.8rem;
+}
+.dark .attendance-history-daily-address {
+  color: #94a3b8;
+}
+
+/* Nested controls inside a GlobalFilters cell inherit `.global-filters-control input`
+   (width:100%; height:40px; padding; border; radius) and `.global-filters-field label`
+   (display:block; margin-bottom:6px; font-size:12px; font-weight:600). Those selectors are
+   element-only, so every rule below is scoped one level deeper to win on specificity and
+   explicitly resets what the shared rule injects. Do not loosen them back. */
+
+/* Unequal columns: "Check-ins & check-outs" is much longer than the other three, so the first
+   column gets the extra room and every label stays on a single line. */
+.attendance-history-section-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-content: center;
+  gap: 0.1rem 0.75rem;
+  min-height: 40px;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.attendance-history-section-picker .attendance-history-check {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.1rem 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #334155;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.attendance-history-section-picker .attendance-history-check input[type="checkbox"] {
+  appearance: auto;
+  -webkit-appearance: auto;
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  min-width: 14px;
+  min-height: 14px;
+  margin: 0;
+  padding: 0;
+  border-radius: 3px;
+  accent-color: #0f766e;
+  background: transparent;
+}
+
+/* One compact line per toggle. The hint ("With captured locations" etc.) is kept on the label's
+   title attribute rather than inline — inline hints wrapped to three lines and pushed this cell
+   taller than the input beside it. */
+.attendance-history-section-picker .attendance-history-check-text {
+  display: block;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dark .attendance-history-section-picker {
+  border-color: #334155;
+  background: #0f172a;
+}
+
+.dark .attendance-history-section-picker .attendance-history-check {
+  color: #e2e8f0;
+}
+
+.attendance-history-muted {
+  color: #64748b;
+}
+.dark .attendance-history-muted {
+  color: #94a3b8;
+}
+
+.attendance-history-holiday {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+  font-size: 0.75rem;
+}
+.dark .attendance-history-holiday {
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+}
+
+.attendance-history-clamp {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+  max-width: 22rem;
+}
+
+.attendance-history-empty {
+  margin: 0;
+  padding: 0.85rem 0.35rem;
+  color: #64748b;
+}
+.dark .attendance-history-empty {
+  color: #94a3b8;
+}
+.dark .attendance-history-workspace .employee-error {
+  border-color: rgba(248, 113, 113, 0.45);
+  background: rgba(127, 29, 29, 0.22);
+  color: #fecaca;
+}
+
+@media (max-width: 1100px) {
+  .attendance-history-expanded-head,
+  .attendance-history-expanded-row {
+    grid-template-columns: 8rem 1.4fr 6rem 5rem 7rem;
+  }
+
+  .attendance-history-expanded-head span:last-child,
+  .attendance-history-daily-address {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .attendance-history-expanded-head {
+    display: none;
+  }
+
+  .attendance-history-expanded-row {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+}
+
+@media (max-width: 1100px) {
+  .checkin-grid .global-table-banner.has-banner-center,
+  .checkin-grid .global-table-banner.has-banner-center.no-banner-heading {
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+  }
+  .checkin-grid .global-table-banner-center {
+    grid-column: 1 / -1;
+    order: 3;
+    justify-self: stretch;
+  }
+  .checkin-legend {
+    justify-content: flex-start;
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .attendance-history-workspace .global-filters-fields {
+    padding: 8px;
+  }
+  .attendance-history-workspace .attendance-history-date-range {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+}

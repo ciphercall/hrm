@@ -1,0 +1,165 @@
+# =============================================================================
+#  HRM ERP — fleet base stack
+#
+#      web (nginx :80 -> 127.0.0.1:${WEB_PORT:-8108})  ── fastcgi ──►  api (:9000, php-fpm)
+#                    │  /        -> React SPA (history fallback)          │
+#                    │  /api/    -> api                                  └─ scheduler (same image, schedule:work)
+#                    │  /iclock/ -> api (ZKTeco ADMS)
+#                    └─ /images/ -> shared uploads volume
+#
+#  There is NO database container in this stack. The fleet provides a shared
+#  MySQL (`fleet-mysql`) on the external Docker network `fleet-net`; the
+#  provisioner creates the database/role and injects DB_* into deploy/.env.
+#
+#  Run it exactly like the fleet does (paths relative to this directory):
+#    docker compose -f docker-compose.yml -f docker-compose.fleet.yml \
+#      --env-file .env -p hrm up -d
+#
+#  Do not add `name:` here: the fleet passes `-p <projectName>`.
+# =============================================================================
+
+services:
+  api:
+    build:
+      # This file lives in hrm/deploy, so the repository root (hrm/) is one
+      # level up. The image stages read backend/ and frontend/ from there and
+      # the deploy/ config from the same context.
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: app
+      args:
+        GIT_SHA: ${GIT_SHA:-unknown}
+    image: hrm/app:${FLEET_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment: &laravel_env
+      # --- identity -----------------------------------------------------------
+      APP_NAME: ${APP_NAME:-HRM ERP}
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_URL: ${APP_URL:-https://hrm.ciphercall.dev}
+      # Required at runtime; the image entrypoint refuses to start without a
+      # usable value (the fleet injects deploy/.env APP_KEY as base64:).
+      APP_KEY: ${APP_KEY:-}
+      # Required by tymon/jwt-auth (HS256) for /api/v1 login. The entrypoint
+      # derives a stable secret from APP_KEY when it is empty.
+      JWT_SECRET: ${JWT_SECRET:-}
+      JWT_ALGO: ${JWT_ALGO:-HS256}
+      # --- logging: stdout/stderr only, capped by the json-file driver --------
+      LOG_CHANNEL: stderr
+      LOG_LEVEL: ${LOG_LEVEL:-warning}
+      # --- shared MySQL on fleet-net -----------------------------------------
+      DB_CONNECTION: mysql
+      DB_HOST: ${DB_HOST:-fleet-mysql}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_DATABASE: ${DB_DATABASE:-hrm}
+      DB_USERNAME: ${DB_USERNAME:-hrm}
+      DB_PASSWORD: ${DB_PASSWORD:-}
+      # --- sessions / cache / queue ------------------------------------------
+      # The restored HRM schema has no `sessions`, `cache` or `jobs` table (only
+      # `failed_jobs`), so database drivers would 500 at login. File drivers use
+      # the shared `hrm-storage` volume; the queue stays sync (no worker
+      # service, jobs such as MirrorMobilePunchToZkteco run inline).
+      CACHE_DRIVER: ${CACHE_DRIVER:-file}
+      SESSION_DRIVER: ${SESSION_DRIVER:-file}
+      SESSION_LIFETIME: ${SESSION_LIFETIME:-120}
+      SESSION_DOMAIN: ${SESSION_DOMAIN:-null}
+      QUEUE_CONNECTION: ${QUEUE_CONNECTION:-sync}
+      FILESYSTEM_DRIVER: local
+      # --- demo safety: no mail, no outbound integrations ---------------------
+      MAIL_MAILER: log
+      MAIL_LOG_CHANNEL: stderr
+      SMS_DRY_RUN: ${SMS_DRY_RUN:-true}
+      CROSS_PROJECT_SYNC_ENABLED: ${CROSS_PROJECT_SYNC_ENABLED:-false}
+      INTEGRATION_DEVICE_SYNC_ENABLED: ${INTEGRATION_DEVICE_SYNC_ENABLED:-false}
+      # --- fleet-owned lifecycle ---------------------------------------------
+      RUN_MIGRATIONS: "false"
+    volumes:
+      # Framework cache/sessions/views and storage/app survive container recreation.
+      - hrm-storage:/var/www/html/storage
+      # Uploads (employee/company/notice photos) survive container recreation
+      # and are served read-only by nginx.
+      - hrm-public-images:/var/www/html/public/images
+    expose:
+      - "9000"
+    networks:
+      - fleet-net
+    healthcheck:
+      test: ["CMD-SHELL", "php -r '$$s=@fsockopen(\"127.0.0.1\",9000); exit($$s?0:1);'"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    logging: &log_caps
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  scheduler:
+    # Started by default (no profile): the schedule only runs `zkteco:prune-data`
+    # daily and, when CROSS_PROJECT_SYNC_ENABLED=true, the sales/scm mirror
+    # commands; none of them needs binaries beyond PHP + pdo_mysql.
+    image: hrm/app:${FLEET_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_started
+    env_file:
+      - .env
+    environment:
+      <<: *laravel_env
+    command: ["php", "artisan", "schedule:work"]
+    volumes:
+      - hrm-storage:/var/www/html/storage
+      - hrm-public-images:/var/www/html/public/images
+    networks:
+      - fleet-net
+    logging: *log_caps
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: web
+      args:
+        GIT_SHA: ${GIT_SHA:-unknown}
+        # Vite inlines the API origin at build time; it must be the public
+        # hostname the browser reaches, so the SPA's /api/... calls stay on the
+        # same origin as the page it is served from.
+        VITE_BACKEND_URL: ${APP_URL:-https://hrm.ciphercall.dev}
+        VITE_ATTENDANCE_API_URL: ${INTEGRATION_ZKTECO_BASE_URL:-https://attendance.ciphercall.dev}
+        VITE_GOOGLE_MAPS_API_KEY: ${VITE_GOOGLE_MAPS_API_KEY:-}
+        VITE_GOOGLE_MAPS_MAP_ID: ${VITE_GOOGLE_MAPS_MAP_ID:-}
+    image: hrm/web:${FLEET_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_started
+    ports:
+      # Loopback only: the fleet gatekeeper is the single public listener.
+      - "127.0.0.1:${WEB_PORT:-8108}:80"
+    volumes:
+      - hrm-public-images:/var/www/html/public/images:ro
+    networks:
+      - fleet-net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/healthz || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    logging: *log_caps
+
+networks:
+  fleet-net:
+    name: fleet-net
+    external: true
+
+volumes:
+  # Stable names so sessions/uploads survive `compose down` and project-name changes.
+  hrm-storage:
+    name: hrm-storage
+  hrm-public-images:
+    name: hrm-public-images

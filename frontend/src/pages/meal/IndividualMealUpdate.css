@@ -1,0 +1,105 @@
+.individual-meal-update .global-filters-field label {
+  font-size: 13px;
+}
+.individual-meal-update .global-filters-control input,
+.individual-meal-update .global-filter-select .global-filter-select__control {
+  min-height: 44px;
+  height: 44px;
+  font-size: 14px;
+}
+.individual-meal-update
+  .global-filter-select
+  .global-filter-select__value-container {
+  align-items: center;
+  height: 100%;
+  padding: 0 10px;
+}
+.individual-meal-update .global-filters-actions button,
+.individual-meal-update .global-filters-actions .global-filters-link {
+  min-height: 40px;
+  font-size: 14px;
+}
+.individual-meal-update .global-filters-fields {
+  grid-template-columns:
+    minmax(180px, 1fr)
+    minmax(280px, 1.4fr)
+    repeat(2, minmax(180px, 1fr));
+}
+
+.individual-meal-update .global-table-scroll table {
+  table-layout: fixed;
+  min-width: 0;
+  width: 100%;
+}
+.individual-meal-update .global-table-record td {
+  padding: 10px 12px;
+}
+.individual-meal-quantity {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.individual-meal-quantity span {
+  font-size: 11px;
+  color: #64748b;
+}
+.dark .individual-meal-quantity span {
+  color: #b1c0d3;
+}
+.individual-meal-quantity input {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 6px 8px;
+  border: 1px solid #94a3b8;
+  border-radius: 7px;
+  background: #fff;
+  color: #1e293b;
+}
+.dark .individual-meal-quantity input {
+  background: #111c2c;
+  color: #e2e8f0;
+  border-color: #64748b;
+}
+.individual-meal-quantity input:focus {
+  outline: 2px solid #5eead4;
+  outline-offset: 1px;
+}
+.individual-meal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+.individual-meal-footer p {
+  font-size: 12px;
+  color: #64748b;
+}
+.dark .individual-meal-footer p {
+  color: #b1c0d3;
+}
+@media (max-width: 640px) {
+  .individual-meal-update .global-filters-fields {
+    grid-template-columns: 1fr;
+  }
+  .individual-meal-update .global-table-record td {
+    padding: 8px 5px;
+  }
+  .individual-meal-update .global-table th {
+    padding: 8px 5px;
+    font-size: 10px;
+  }
+  .individual-meal-quantity input {
+    padding: 5px;
+  }
+  .individual-meal-footer {
+    flex-wrap: wrap;
+  }
+}
+@media (min-width: 641px) and (max-width: 1200px) {
+  .individual-meal-update .global-filters-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

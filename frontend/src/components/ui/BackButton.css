@@ -1,0 +1,34 @@
+.back-arrow-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  animation: back-arrow-drift 1.6s ease-in-out infinite;
+}
+@keyframes back-arrow-drift {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-4px);
+  }
+}
+@media screen and (min-width: 1024px) {
+  .employee-heading-actions .employee-button,
+  .circular-detail-actions a,
+  .circular-detail-actions .circular-detail-print {
+    font-size: 14px;
+    padding: 10px 14px;
+    gap: 7px;
+  }
+  .employee-heading-actions .employee-button svg,
+  .circular-detail-actions svg {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .back-arrow-icon {
+    animation: none;
+  }
+}

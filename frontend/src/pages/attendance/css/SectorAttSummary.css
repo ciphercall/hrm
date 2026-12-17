@@ -1,0 +1,64 @@
+.sector-summary-page .global-filters-fields {
+  grid-template-columns: minmax(220px, 2fr) repeat(2, minmax(150px, 1fr));
+}
+.sector-summary-page .global-table-scroll {
+  max-height: 650px;
+  overflow-x: auto;
+  overflow-y: auto;
+}
+.sector-summary-page .global-table-scroll > table {
+  width: max-content;
+  min-width: 100%;
+}
+.sector-summary-page .global-table-scroll td:not(:first-child),
+.sector-summary-page .global-table-scroll th:not(:first-child) {
+  text-align: center;
+}
+/* Day marks (.attendance-mark/.attendance-P|…|.attendance-legend/.attendance-date)
+   live in AttendanceMarks.css, shared with the attendance-history check-ins grid. */
+
+.sector-summary-error {
+  margin-top: 12px;
+  border: 1px solid rgba(251, 191, 36, 0.25);
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.06);
+}
+.sector-summary-error button {
+  margin-left: 12px;
+  text-decoration: underline;
+}
+@media (max-width: 640px) {
+  .sector-summary-page .global-filters-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sector-summary-page .sector-summary-error {
+  color: #92400e;
+}
+.dark .sector-summary-page .sector-summary-error {
+  color: #fde68a;
+}
+.dark .sector-summary-page .attendance-date {
+  color: #f1f5f9;
+}
+.dark .sector-summary-page .attendance-date small {
+  color: #cbd5e1;
+  opacity: 1;
+}
+
+.attendance-employee {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+}
+.attendance-employee small {
+  font-size: 12px;
+  color: #64748b;
+}
+.dark .attendance-employee small {
+  color: #cbd5e1;
+}

@@ -1,0 +1,108 @@
+.searchable-native-select {
+  position: relative;
+  min-width: 0;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  height: auto;
+}
+
+.searchable-native-select .searchable-native-select-bridge {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  pointer-events: none;
+}
+
+.searchable-native-select .searchable-native__control {
+  height: 46px;
+  min-height: 46px;
+  background: #fff;
+  border-color: #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+  box-shadow: none;
+}
+
+.searchable-native-select .searchable-native__value-container,
+.searchable-native-select .searchable-native__indicators {
+  height: 44px;
+  align-items: center;
+}
+
+.searchable-native-select .searchable-native__control--is-focused {
+  border-color: #10b981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.12);
+}
+
+.searchable-native-select .searchable-native__single-value,
+.searchable-native-select .searchable-native__input-container {
+  color: #334155;
+}
+.searchable-native-select .searchable-native__placeholder {
+  color: #64748b;
+}
+.searchable-native-select input.searchable-native__input {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  min-height: 0 !important;
+  height: auto !important;
+}
+.searchable-native__menu-portal .searchable-native__menu {
+  font-size: 14px;
+  border-radius: 8px;
+}
+.searchable-native__menu-portal .searchable-native__option--is-focused {
+  background: #ecfdf5;
+  color: #065f46;
+}
+.searchable-native__menu-portal .searchable-native__option--is-selected {
+  background: #059669;
+  color: #fff;
+}
+.searchable-native-select .searchable-native__control--is-disabled {
+  opacity: 0.6;
+  background: #f1f5f9;
+}
+.searchable-native-select.has-error .searchable-native__control,
+.has-error .searchable-native-select .searchable-native__control {
+  border-color: #f43f5e;
+}
+
+.dark .searchable-native-select .searchable-native__control {
+  background: #0f172a;
+  border-color: #475569;
+}
+.dark .searchable-native-select .searchable-native__single-value,
+.dark .searchable-native-select .searchable-native__input-container {
+  color: #e2e8f0;
+}
+.dark .searchable-native-select .searchable-native__placeholder {
+  color: #94a3b8;
+}
+.dark .searchable-native__menu-portal .searchable-native__menu {
+  background: #1e293b;
+  color: #e2e8f0;
+}
+.dark .searchable-native__menu-portal .searchable-native__option--is-focused {
+  background: #334155;
+  color: #e2e8f0;
+}
+.dark .searchable-native__menu-portal .searchable-native__option--is-selected {
+  background: #047857;
+  color: #fff;
+}
+.dark .searchable-native-select .searchable-native__multi-value {
+  background: #334155;
+}
+.dark .searchable-native-select .searchable-native__multi-value__label {
+  color: #e2e8f0;
+}

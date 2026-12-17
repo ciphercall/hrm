@@ -1,0 +1,231 @@
+.termination-expanded {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 20px;
+  padding: 18px 24px;
+}
+.termination-expanded strong {
+  color: #64748b;
+  font-size: 12px;
+}
+.dark .termination-expanded strong {
+  color: #cbd5e1;
+}
+.termination-expanded p {
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.termination-review {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.termination-review > div {
+  padding: 14px;
+  border: 1px solid #64748b40;
+  border-radius: 10px;
+}
+.termination-review dt {
+  font-size: 12px;
+  color: #64748b;
+}
+.dark .termination-review dt {
+  color: #cbd5e1;
+}
+.termination-review dd {
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+@media (max-width: 600px) {
+  .termination-expanded,
+  .termination-review {
+    grid-template-columns: 1fr;
+  }
+}
+
+.termination-workspace .global-table-scroll table {
+  table-layout: fixed;
+}
+.termination-workspace .global-table th {
+  white-space: normal;
+}
+.termination-workspace .global-table td {
+  overflow-wrap: anywhere;
+}
+.termination-workspace .global-table th {
+  padding: 10px;
+}
+.termination-workspace .global-table-record td {
+  padding: 8px 10px;
+}
+.termination-detail-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+}
+.termination-detail-pair > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+.termination-detail-pair small {
+  display: inline;
+  color: #94a3b8;
+  font-size: 14px;
+  margin-right: 4px;
+}
+.termination-detail-pair small::after {
+  content: ":";
+}
+.termination-note {
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+.termination-form-step-1 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 16px;
+}
+.termination-form-step-1 .employee-form-field.wide {
+  grid-column: auto;
+}
+.termination-form-fields > .employee-form-field.termination-others-field,
+.termination-form-fields > .employee-form-field.termination-note-field {
+  grid-column: span 2;
+}
+.termination-attachment-preview {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  min-height: 0;
+}
+.termination-attachment-preview img {
+  display: block;
+  width: 96px;
+  height: 72px;
+  object-fit: cover;
+  border: 1px solid #64748b70;
+  border-radius: 8px;
+}
+.termination-attachment-preview button {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #fb7185;
+  border-radius: 999px;
+  background: #881337;
+  color: #fff;
+}
+.termination-attachment-preview button:hover {
+  background: #be123c;
+}
+.termination-attachment-file {
+  display: block;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #94a3b8;
+  font-size: 13px;
+}
+.termination-workspace .global-table th:last-child,
+.termination-workspace .global-table-record td:last-child {
+  text-align: center;
+}
+.termination-workspace .global-table-record td:last-child > div {
+  display: flex;
+  justify-content: center;
+}
+.termination-workspace .global-table-status[data-status="approved"] {
+  --status-bg: #10b98112;
+  --status-text: #047857;
+  --status-border: #10b98130;
+}
+.termination-workspace .global-table-status[data-status="active"] {
+  --status-bg: #10b98112;
+  --status-text: #047857;
+  --status-border: #10b98130;
+}
+.termination-workspace .global-table-status[data-status="inactive"] {
+  --status-bg: #64748b12;
+  --status-text: #475569;
+  --status-border: #64748b30;
+}
+.termination-workspace .global-table-status[data-status="declined"] {
+  --status-bg: #f43f5e0d;
+  --status-text: #be123c;
+  --status-border: #f43f5e26;
+}
+.termination-workspace .global-table-status[data-status="pending"] {
+  --status-bg: #f59e0b12;
+  --status-text: #a16207;
+  --status-border: #f59e0b30;
+}
+.dark .termination-workspace .global-table-status[data-status="approved"] {
+  --status-bg: #10b98114;
+  --status-text: #86d9bb;
+  --status-border: #34d39938;
+}
+.dark .termination-workspace .global-table-status[data-status="active"] {
+  --status-bg: #10b98114;
+  --status-text: #86d9bb;
+  --status-border: #34d39938;
+}
+.dark .termination-workspace .global-table-status[data-status="inactive"] {
+  --status-bg: #94a3b814;
+  --status-text: #cbd5e1;
+  --status-border: #94a3b838;
+}
+.dark .termination-workspace .global-table-status[data-status="declined"] {
+  --status-bg: #f43f5e12;
+  --status-text: #f0a6b3;
+  --status-border: #fb718538;
+}
+.dark .termination-workspace .global-table-status[data-status="pending"] {
+  --status-bg: #f59e0b14;
+  --status-text: #e8c67d;
+  --status-border: #fbbf2438;
+}
+.termination-workspace .global-table-status[data-status] > .btn,
+.dark .termination-workspace .global-table-status[data-status] > .btn {
+  background: var(--status-bg);
+  color: var(--status-text);
+  border-color: var(--status-border);
+}
+@media (max-width: 640px) {
+  .termination-form-fields > .employee-form-field.termination-others-field,
+  .termination-form-fields > .employee-form-field.termination-note-field {
+    grid-column: span 2;
+  }
+  .termination-form-step-1 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .termination-workspace .global-table-scroll table {
+    table-layout: auto;
+    min-width: 850px;
+  }
+}
+@media (max-width: 480px) {
+  .termination-form-fields > .employee-form-field.termination-others-field,
+  .termination-form-fields > .employee-form-field.termination-note-field {
+    grid-column: 1;
+  }
+  .termination-form-step-1 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.termination-attachment-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: #0f766e;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+.dark .termination-attachment-link {
+  color: #99f6e4;
+}

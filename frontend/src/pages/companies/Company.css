@@ -1,0 +1,285 @@
+@import "../employees/css/Employees.css";
+.company-page .company-detail-logo {
+  margin: 18px 0;
+}
+.company-page .company-detail-logo img {
+  width: 96px;
+  height: 96px;
+  border-radius: 14px;
+  object-fit: contain;
+  background: #fff;
+  padding: 6px;
+}
+.company-form .employee-form-fields {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.company-flat-content {
+  width: 100%;
+}
+.company-form-section + .company-form-section {
+  margin-top: 24px;
+}
+.company-form-section h3 {
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.28);
+  font-size: 16px;
+  font-weight: 600;
+}
+.company-form-wide-field {
+  grid-column: span 2;
+}
+.company-review {
+  margin-top: 20px;
+  padding: 14px;
+  border: 1px solid #64748b55;
+  border-radius: 10px;
+}
+.company-review h3 {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.company-review > div {
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) 2fr;
+  padding: 6px 0;
+  border-bottom: 1px solid #64748b33;
+}
+.company-review > div:last-child {
+  border: 0;
+}
+.company-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  margin: 8px 0 16px;
+  background: white;
+  color: #1e293b;
+}
+.dark .company-form textarea,
+.dark .company-form input,
+.dark .company-form select {
+  background: #111c2c;
+  color: #e2e8f0;
+  border-color: #64748b;
+}
+.company-form input:not([type="file"]),
+.company-form select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  margin: 8px 0 16px;
+  background: white;
+  color: #1e293b;
+}
+.company-form input:focus,
+.company-form select:focus,
+.company-form textarea:focus {
+  outline: 2px solid #5eead4;
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  .company-form .employee-form-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .company-form .employee-form-fields {
+    grid-template-columns: 1fr;
+  }
+  .company-form-wide-field {
+    grid-column: span 1;
+  }
+}
+
+.company-page .global-table-record td {
+  padding: 8px 10px;
+  overflow-wrap: anywhere;
+}
+.company-page .global-table-scroll table {
+  width: 100%;
+  min-width: 1120px;
+  table-layout: fixed;
+}
+.company-table-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.company-table-name img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  border-radius: 9px;
+  background: #fff;
+  padding: 3px;
+  flex: none;
+}
+.company-table-name p,
+.company-page .global-table-record p {
+  margin-top: 3px;
+}
+.company-contact-values {
+  font-size: 13px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.company-contact-values p {
+  margin: 0 0 3px;
+}
+.company-contact-values p:last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 760px) {
+  .company-page .global-table-scroll table {
+    min-width: 900px;
+  }
+}
+
+.company-table-image {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  border-radius: 9px;
+  background: #fff;
+  padding: 3px;
+}
+.company-details-image {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  border-radius: 14px;
+  background: #fff;
+  padding: 6px;
+}
+.company-page .company-detail-logo img.company-details-image {
+  width: 96px;
+  height: 96px;
+}
+
+.company-form .employee-form-field input:not([type="file"]),
+.company-form .employee-form-field textarea,
+.company-form .employee-form-field select {
+  background: rgba(255, 255, 255, 0.55);
+  color: #1e293b;
+  border-color: #94a3b8;
+}
+.dark .company-form .employee-form-field input:not([type="file"]),
+.dark .company-form .employee-form-field textarea,
+.dark .company-form .employee-form-field select {
+  background: rgba(15, 23, 42, 0.65);
+  color: #f1f5f9;
+  border-color: #64748b;
+  color-scheme: dark;
+}
+.company-form .employee-form-field input[type="file"] {
+  min-height: 46px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 1.5px solid #94a3b8;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.55);
+  color: #1e293b;
+}
+.dark .company-form .employee-form-field input[type="file"] {
+  background: rgba(15, 23, 42, 0.65);
+  color: #f1f5f9;
+  border-color: #64748b;
+  color-scheme: dark;
+}
+.company-form-image-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0 16px;
+  color: #64748b;
+  font-size: 13px;
+}
+.company-form-image-preview .image-preview-trigger,
+.company-form-image-preview img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #fff;
+  padding: 4px;
+}
+.company-form-image-preview > span {
+  max-width: min(100%, 180px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .company-form .employee-form-fields {
+    grid-template-columns: 1fr;
+  }
+  .company-review > div {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+}
+.dark .company-form .employee-form-field input::file-selector-button {
+  margin-right: 10px;
+  padding: 6px 10px;
+  border: 1px solid #64748b;
+  border-radius: 6px;
+  background: #243247;
+  color: #e2e8f0;
+}
+.company-profile {
+  align-items: center;
+}
+.company-profile .image-preview-trigger {
+  flex: none;
+}
+.company-profile .image-preview-trigger .company-details-image {
+  display: block;
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  border-radius: 14px;
+  background: #fff;
+  padding: 5px;
+}
+.company-profile h2 {
+  overflow-wrap: anywhere;
+}
+.company-profile .company-status-badge {
+  text-transform: capitalize;
+}
+.company-profile .company-status-badge.is-approved {
+  color: #047857;
+  background: #d1fae5;
+}
+.company-profile .company-status-badge.is-declined {
+  color: #be123c;
+  background: #ffe4e6;
+}
+.dark .company-profile .company-status-badge.is-approved {
+  color: #6ee7b7;
+  background: #064e3b;
+}
+.dark .company-profile .company-status-badge.is-declined {
+  color: #fda4af;
+  background: #4c0519;
+}
+.company-info-section dl {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.company-info-section dd {
+  white-space: pre-wrap;
+}
+.company-detail-status {
+  text-transform: capitalize;
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  .company-info-section dl {
+    grid-template-columns: 1fr;
+  }
+  .company-profile .company-status-badge {
+    margin-left: 0;
+  }
+}

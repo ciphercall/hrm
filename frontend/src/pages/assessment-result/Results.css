@@ -1,0 +1,162 @@
+@import "../kpi-assessment/Assessment.css";
+.result-flat-content {
+  width: 100%;
+}
+.result-flat-content .react-select .select__control {
+  box-sizing: border-box;
+  height: 46px;
+  min-height: 46px;
+}
+.result-flat-content .react-select .select__value-container,
+.result-flat-content .react-select .select__indicators {
+  height: 44px;
+}
+.result-flat-content .react-select .select__value-container {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.result-form-section h3 {
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.28);
+  font-size: 16px;
+  font-weight: 600;
+}
+.result-form .assessment-questions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px 12px;
+  margin-top: 16px;
+  padding: 14px 0 0;
+}
+.result-form .assessment-questions h3 {
+  grid-column: 1 / -1;
+  margin: 0 0 2px;
+}
+.result-form .assessment-questions p {
+  min-width: 0;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 8px;
+  background: linear-gradient(
+    135deg,
+    rgba(45, 212, 191, 0.1),
+    rgba(148, 163, 184, 0.12)
+  );
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.dark .result-form .assessment-questions p {
+  border-color: rgba(148, 163, 184, 0.22);
+  background: linear-gradient(
+    135deg,
+    rgba(45, 212, 191, 0.12),
+    rgba(100, 116, 139, 0.16)
+  );
+}
+.result-assessment-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: 20px 0 4px;
+  padding: 12px 14px;
+  border: 1px solid rgba(13, 148, 136, 0.22);
+  border-radius: 9px;
+  background: linear-gradient(110deg, #ecfdf8, #eef2ff);
+  color: #475569;
+  font-size: 14px;
+}
+.result-assessment-summary strong {
+  color: #134e4a;
+}
+.dark .result-assessment-summary {
+  border-color: rgba(148, 163, 184, 0.25);
+  background: linear-gradient(110deg, rgba(15, 118, 110, 0.14), rgba(49, 46, 129, 0.14));
+  color: #cbd5e1;
+}
+.dark .result-assessment-summary strong {
+  color: #f1f5f9;
+}
+.result-form .global-table-scroll {
+  max-width: 100%;
+  overflow: auto;
+}
+.result-form .global-table {
+  margin-top: 16px;
+}
+.result-form .global-table-record td {
+  padding: 8px 10px;
+}
+.result-form .global-table-record input {
+  width: 78px;
+  min-height: 36px;
+  padding: 6px 8px;
+  border: 1px solid #94a3b8;
+  border-radius: 7px;
+  background: #fff;
+  color: #1e293b;
+}
+.dark .result-form .global-table-record input {
+  background: #111c2c;
+  color: #e2e8f0;
+  border-color: #64748b;
+}
+.result-form .global-table-record input:focus {
+  outline: 2px solid #5eead4;
+}
+.result-form .result-reset-button {
+  border: 1px solid #fecaca;
+  background: #fff1f2;
+  color: #be123c;
+}
+.result-form .result-reset-button:hover:not(:disabled) {
+  border-color: #fda4af;
+  background: #ffe4e6;
+  color: #9f1239;
+}
+.dark .result-form .result-reset-button {
+  border-color: rgba(251, 113, 133, 0.32);
+  background: rgba(190, 24, 93, 0.13);
+  color: #fda4af;
+}
+.dark .result-form .result-reset-button:hover:not(:disabled) {
+  border-color: rgba(251, 113, 133, 0.5);
+  background: rgba(190, 24, 93, 0.2);
+}
+@media (max-width: 1050px) {
+  .result-form .employee-form-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .result-form .assessment-questions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .result-form .employee-form-fields {
+    grid-template-columns: 1fr;
+  }
+  .result-form .assessment-questions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .result-assessment-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 420px) {
+  .result-form .assessment-questions {
+    grid-template-columns: 1fr;
+  }
+}
+
+.result-details-page .employee-detail-section + .global-table {
+  margin-top: 20px;
+}
+
+.result-details-page .result-employee-name {
+  white-space: nowrap;
+}
+.result-details-page .global-table-record td {
+  padding: 7px 10px;
+}

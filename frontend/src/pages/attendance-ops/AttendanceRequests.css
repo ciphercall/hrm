@@ -1,0 +1,119 @@
+.attendance-request-expanded {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding: 18px 24px;
+}
+.attendance-request-expanded strong {
+  font-size: 12px;
+  color: #64748b;
+}
+.dark .attendance-request-expanded strong {
+  color: #cbd5e1;
+}
+.attendance-request-expanded p {
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.attendance-request-workspace .global-table-scroll table {
+  table-layout: fixed;
+}
+.attendance-request-workspace .global-table th {
+  white-space: normal;
+  padding: 10px;
+}
+.attendance-request-workspace .global-table td {
+  padding: 10px;
+  overflow-wrap: anywhere;
+}
+.attendance-request-workspace .global-table th:first-child {
+  width: 40px;
+}
+.attendance-request-workspace .global-table th:last-child,
+.attendance-request-workspace .global-table-record td:last-child {
+  text-align: center;
+}
+.attendance-request-workspace .global-table-record td:last-child > div {
+  display: flex;
+  justify-content: center;
+}
+.request-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  padding: 5px 11px;
+  border: 1px solid #94a3b838;
+  border-radius: 999px;
+  background: #64748b12;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.request-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  background: currentColor;
+  border-radius: 50%;
+}
+.request-status[data-status="approved"] {
+  color: #047857;
+  background: #10b98112;
+  border-color: #10b98130;
+}
+.request-status[data-status="pending"] {
+  color: #a16207;
+  background: #f59e0b12;
+  border-color: #f59e0b30;
+}
+.request-status[data-status="supervisor_approved"] {
+  color: #0369a1;
+  background: #0ea5e912;
+  border-color: #0ea5e930;
+}
+.request-status[data-status="rejected"] {
+  color: #be123c;
+  background: #f43f5e0d;
+  border-color: #f43f5e26;
+}
+.dark .request-status {
+  color: #cbd5e1;
+}
+.dark .request-status[data-status="approved"] {
+  color: #86d9bb;
+  background: #10b98114;
+  border-color: #34d39938;
+}
+.dark .request-status[data-status="pending"] {
+  color: #e8c67d;
+  background: #f59e0b14;
+  border-color: #fbbf2438;
+}
+.dark .request-status[data-status="supervisor_approved"] {
+  color: #9bcfeb;
+  background: #0ea5e914;
+  border-color: #38bdf838;
+}
+.dark .request-status[data-status="rejected"] {
+  color: #f0a6b3;
+  background: #f43f5e12;
+  border-color: #fb718538;
+}
+.attendance-request-workspace .request-blocked {
+  color: #a16207;
+}
+.dark .attendance-request-workspace .request-blocked {
+  color: #e8c67d;
+}
+@media (max-width: 640px) {
+  .attendance-request-workspace .global-table-scroll table {
+    table-layout: auto;
+    min-width: 750px;
+  }
+  .attendance-request-expanded {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+}

@@ -1,0 +1,176 @@
+.guest-expanded {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 20px;
+  padding: 18px 24px;
+}
+.guest-expanded strong {
+  color: #64748b;
+  font-size: 12px;
+}
+.dark .guest-expanded strong {
+  color: #cbd5e1;
+}
+.guest-expanded p {
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.guest-review {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.guest-review > div {
+  padding: 14px;
+  border: 1px solid #64748b40;
+  border-radius: 10px;
+}
+.guest-review dt {
+  font-size: 12px;
+  color: #64748b;
+}
+.dark .guest-review dt {
+  color: #cbd5e1;
+}
+.guest-review dd {
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+@media (max-width: 600px) {
+  .guest-expanded,
+  .guest-review {
+    grid-template-columns: 1fr;
+  }
+}
+
+.guest-sector-select .guest-sector__control {
+  min-height: 44px;
+  border: 1.5px solid #94a3b8;
+  border-radius: 8px;
+  background: #ffffffb3;
+  box-shadow: none;
+}
+.guest-sector-select .guest-sector__input-container input {
+  min-height: 0;
+  height: auto;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+}
+.guest-sector-select .guest-sector__menu {
+  z-index: 30;
+  color: #334155;
+}
+.employee-form-page .employee-form-layout.employee-form-flat .employee-form-fields
+  > .employee-form-field.guest-details-field,
+.employee-form-page .employee-form-layout.employee-form-flat .employee-form-fields
+  > .employee-form-field.guest-note-field {
+  grid-column: span 2;
+}
+@media (max-width: 600px) {
+  .employee-form-page .employee-form-layout.employee-form-flat .employee-form-fields
+    > .employee-form-field.guest-details-field,
+  .employee-form-page .employee-form-layout.employee-form-flat .employee-form-fields
+    > .employee-form-field.guest-note-field {
+    grid-column: 1;
+  }
+}
+.dark .guest-sector-select .guest-sector__control {
+  background: #0f172ab3;
+  border-color: #64748b;
+}
+.dark .guest-sector-select .guest-sector__input-container {
+  color: #e2e8f0;
+}
+.dark .guest-sector-select .guest-sector__menu {
+  background: #1e293b;
+  color: #e2e8f0;
+}
+.dark .guest-sector-select .guest-sector__option--is-focused {
+  background: #134e4a;
+}
+.guest-sector-select .guest-sector__multi-value {
+  background: #ccfbf1;
+}
+.dark .guest-sector-select .guest-sector__multi-value {
+  background: #134e4a;
+}
+.dark .guest-sector-select .guest-sector__multi-value__label {
+  color: #99f6e4;
+}
+.employee-form-field input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #0f766e;
+}
+
+.guest-workspace .global-table-scroll table {
+  table-layout: fixed;
+}
+.guest-workspace .global-table th {
+  white-space: normal;
+}
+.guest-workspace .global-table td {
+  overflow-wrap: anywhere;
+}
+.guest-workspace .global-table th:first-child {
+  width: 40px;
+}
+.guest-workspace .global-table th {
+  padding: 10px;
+}
+.guest-workspace .global-table-record td {
+  padding: 8px 10px;
+}
+.guest-workspace .global-table th:last-child,
+.guest-workspace .global-table-record td:last-child {
+  text-align: center;
+}
+.guest-workspace .global-table-record td:last-child > div {
+  display: flex;
+  justify-content: center;
+}
+.guest-workspace .global-table-status[data-status="approved"] {
+  --status-bg: #10b98112;
+  --status-text: #047857;
+  --status-border: #10b98130;
+}
+.guest-workspace .global-table-status[data-status="declined"] {
+  --status-bg: #f43f5e0d;
+  --status-text: #be123c;
+  --status-border: #f43f5e26;
+}
+.guest-workspace .global-table-status[data-status="pending"] {
+  --status-bg: #f59e0b12;
+  --status-text: #a16207;
+  --status-border: #f59e0b30;
+}
+.dark .guest-workspace .global-table-status[data-status="approved"] {
+  --status-bg: #10b98114;
+  --status-text: #86d9bb;
+  --status-border: #34d39938;
+}
+.dark .guest-workspace .global-table-status[data-status="declined"] {
+  --status-bg: #f43f5e12;
+  --status-text: #f0a6b3;
+  --status-border: #fb718538;
+}
+.dark .guest-workspace .global-table-status[data-status="pending"] {
+  --status-bg: #f59e0b14;
+  --status-text: #e8c67d;
+  --status-border: #fbbf2438;
+}
+.guest-workspace .global-table-status[data-status] > .btn,
+.dark .guest-workspace .global-table-status[data-status] > .btn {
+  background: var(--status-bg);
+  color: var(--status-text);
+  border-color: var(--status-border);
+}
+@media (max-width: 640px) {
+  .guest-workspace .global-table-scroll table {
+    table-layout: auto;
+    min-width: 850px;
+  }
+}

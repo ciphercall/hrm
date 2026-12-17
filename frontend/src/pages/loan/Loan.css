@@ -1,0 +1,93 @@
+.deposit-page .global-table-scroll table {
+  table-layout: fixed;
+}
+.deposit-page .global-table-record td {
+  padding: 10px 12px;
+}
+.deposit-page .global-table th:last-child,
+.deposit-page .global-table-record td:last-child {
+  width: 100px;
+  min-width: 100px;
+  text-align: center;
+  white-space: nowrap;
+}
+.deposit-page .global-table-record td:last-child > div {
+  display: flex;
+  justify-content: center;
+}
+.deposit-credit {
+  color: #0f766e;
+}
+.deposit-withdraw {
+  color: #be123c;
+}
+.dark .deposit-credit {
+  color: #a1ddd2;
+}
+.dark .deposit-withdraw {
+  color: #e5b0bf;
+}
+.loan-form .employee-form-fields {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.loan-form .employee-form-field input,
+.loan-form .employee-form-field textarea,
+.loan-form .react-select .select__control {
+  box-sizing: border-box;
+  min-height: 46px;
+}
+.loan-form .react-select .select__control {
+  height: 46px;
+}
+.loan-form .react-select .select__value-container,
+.loan-form .react-select .select__indicators {
+  height: 44px;
+}
+.loan-flat-content {
+  width: 100%;
+}
+.loan-field-group + .loan-field-group {
+  margin-top: 26px;
+}
+.loan-field-group h2 {
+  margin: 0 0 16px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+  font-size: 18px;
+  font-weight: 600;
+}
+.loan-form .employee-form-field.wide {
+  grid-column: span 2;
+}
+.loan-form .employee-form-field textarea {
+  min-height: 84px;
+}
+.loan-installment-hint {
+  margin-top: 20px;
+  color: #94a3b8;
+  font-size: 13px;
+}
+.loan-flat-content .employee-form-footer {
+  margin-top: 20px;
+}
+@media (max-width: 1000px) {
+  .loan-form .employee-form-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .loan-form .employee-form-fields {
+    grid-template-columns: 1fr;
+  }
+  .loan-form .employee-form-field.wide {
+    grid-column: 1 / -1;
+  }
+  .deposit-page .global-table-scroll table {
+    min-width: 800px;
+  }
+}
+
+.loan-note {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,231 @@
+.candidate-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.candidate-workspace .candidate-identity {
+  gap: 6px;
+}
+.candidate-workspace .candidate-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+.candidate-workspace .employee-cell {
+  min-width: 0;
+  padding: 4px 0;
+  overflow-wrap: anywhere;
+}
+.candidate-workspace .employee-cell small {
+  margin-top: 3px;
+}
+.candidate-workspace .global-table th {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.candidate-workspace .global-table-record td:nth-child(5),
+.candidate-workspace .global-table-record td:nth-child(6) {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.candidate-workspace .global-table-record td:nth-child(3) strong {
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .candidate-workspace .global-table table {
+    min-width: 900px;
+  }
+}
+.candidate-form-page .employee-form-field.candidate-present-address {
+  grid-column: 1 / span 2;
+}
+
+.candidate-form-page .employee-form-field.candidate-permanent-address {
+  grid-column: 3 / span 2;
+}
+
+@media (max-width: 1100px) {
+  .candidate-form-page .employee-form-field.candidate-present-address {
+    grid-column: 1;
+  }
+
+  .candidate-form-page .employee-form-field.candidate-permanent-address {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .candidate-form-page .employee-form-field.candidate-present-address,
+  .candidate-form-page .employee-form-field.candidate-permanent-address {
+    grid-column: 1;
+  }
+}
+
+.candidate-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: rgba(148, 163, 184, 0.15);
+}
+.candidate-file-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #0f766e;
+}
+.dark .candidate-file-link {
+  color: #99f6e4;
+}
+.candidate-expanded {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px 24px;
+  padding: 8px;
+}
+.candidate-expanded strong {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 500;
+}
+.candidate-expanded p {
+  margin: 5px 0 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.dark .candidate-expanded strong {
+  color: #b7c4d3;
+}
+.candidate-file-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 10px;
+}
+.candidate-file-control {
+  position: relative;
+  min-width: 0;
+}
+.candidate-file-control input {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  padding-right: 48px;
+}
+.candidate-file-remove {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #fb7185;
+  cursor: pointer;
+}
+.candidate-file-remove svg {
+  width: 19px;
+  height: 19px;
+}
+.candidate-file-remove:hover {
+  background: rgba(251, 113, 133, 0.12);
+}
+.candidate-cv-input {
+  max-width: 100%;
+  font-size: 12px;
+}
+.candidate-cv-preview {
+  max-width: 76px;
+  min-width: 0;
+  padding-top: 5px;
+  gap: 0;
+}
+.candidate-cv-thumbnail {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 12px;
+  background: rgba(20, 184, 166, 0.12);
+  color: #5eead4;
+  font-size: 30px;
+  text-decoration: none;
+}
+a.candidate-cv-thumbnail:hover {
+  border-color: rgba(94, 234, 212, 0.65);
+  background: rgba(20, 184, 166, 0.2);
+}
+.candidate-cv-thumbnail svg {
+  width: 30px;
+  height: 30px;
+}
+.candidate-cv-name {
+  display: none;
+}
+.candidate-file-preview img {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+.candidate-profile-photo {
+  width: 76px;
+  height: 76px;
+  border-radius: 16px;
+  object-fit: cover;
+}
+@media (max-width: 900px) {
+  .candidate-expanded {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .candidate-expanded {
+    grid-template-columns: 1fr;
+  }
+}
+@media print {
+  .candidate-print-view .employee-detail-grid {
+    display: block;
+  }
+  .candidate-print-view .employee-detail-section {
+    margin-bottom: 8pt;
+    padding: 8pt;
+  }
+  .candidate-print-view .employee-detail-section dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8pt;
+  }
+  .candidate-print-view .employee-detail-section h2 {
+    font-size: 12pt;
+    margin-bottom: 6pt;
+  }
+  .candidate-print-view .employee-detail-section dt {
+    font-size: 8pt;
+  }
+  .candidate-print-view .employee-detail-section dd {
+    font-size: 10pt;
+  }
+  .candidate-print-view .employee-profile {
+    padding: 8pt;
+    margin-bottom: 8pt;
+  }
+  .candidate-print-view .employee-profile h2 {
+    font-size: 16pt;
+  }
+  .candidate-profile-photo {
+    width: 45pt;
+    height: 45pt;
+  }
+}
