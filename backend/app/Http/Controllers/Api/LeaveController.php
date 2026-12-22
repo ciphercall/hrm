@@ -10,10 +10,13 @@ use App\Models\EmployeeFacility;
 use App\Models\Leave;
 use App\Models\LeaveType;
 use App\Models\UserActivity;
+use App\Pcns\Events as PcnsEvents;
+use App\Pcns\Outbox as PcnsOutbox;
 use App\Traits\EnforcesMobileEmployeeScope;
 use App\Traits\SectorFilter;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use PhpParser\Node\Stmt\TryCatch;
 
 class LeaveController extends Controller
@@ -197,7 +200,14 @@ public function store(LeaveRequest $request)
     }
     $leave->crBy = auth()->id();
     $leave->status = 'pending';
-    $leave->save();
+    // The PCNS outbox row commits or rolls back together with the leave.
+    DB::transaction(function () use ($leave) {
+      $leave->save();
+      $record = PcnsEvents::leave($leave->id);
+      if ($record) {
+        PcnsOutbox::emit(PcnsEvents::app().'.leave.submitted', $record);
+      }
+    });
     $userActivity = UserActivity::create([
       'user_id' => auth()->user()->id,
       'module_name' => 'Leave',

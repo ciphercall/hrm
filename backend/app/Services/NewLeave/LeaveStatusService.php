@@ -4,6 +4,8 @@ namespace App\Services\NewLeave;
 
 use App\Models\Leave; // your old Leave model
 use App\Models\EmployeeFacility;
+use App\Pcns\Events as PcnsEvents;
+use App\Pcns\Outbox as PcnsOutbox;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Carbon;
 use App\Models\User;
@@ -197,6 +199,9 @@ class LeaveStatusService
                 $leave->appBy  = $appBy;
                 $leave->save();
 
+                // PCNS: announce the approval from inside the status transaction.
+                $this->notifyStatus((int) $leave->id, 'approved');
+
                 return;
             }
 
@@ -222,7 +227,23 @@ class LeaveStatusService
             $leave->status = $newStatus;
             $leave->appBy  = $appBy;
             $leave->save();
+
+            // PCNS: declined and rejected both map to the rejected event.
+            if (in_array($nextStatus, ['declined', 'rejected'], true)) {
+                $this->notifyStatus((int) $leave->id, 'rejected');
+            }
         });
+    }
+
+    /**
+     * Emit a PCNS leave decision event for the row that just changed.
+     */
+    private function notifyStatus(int $leaveId, string $event): void
+    {
+        $record = PcnsEvents::leave($leaveId);
+        if ($record) {
+            PcnsOutbox::emit(PcnsEvents::app().'.leave.'.$event, $record);
+        }
     }
 
     /**
