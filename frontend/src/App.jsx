@@ -1,6 +1,7 @@
 import React, { useEffect, lazy, Suspense } from "react";
 import { Routes, Route, Navigate, useNavigate } from "react-router-dom";
 import AuthService from "./services/AuthService";
+import { NotificationProvider } from "./hooks/useFrontendNotifications";
 
 // home pages  & dashboard
 //import Dashboard from "./pages/dashboard";
@@ -100,6 +101,7 @@ const Settings = lazy(() => import("./pages/utility/settings"));
 const Profile = lazy(() => import("./pages/utility/profile"));
 const IconPage = lazy(() => import("./pages/icons"));
 const NotificationPage = lazy(() => import("./pages/utility/notifications"));
+const NotificationRulesPage = lazy(() => import("./pcns/RulesPage"));
 const ChangelogPage = lazy(() => import("./pages/changelog"));
 
 // widget pages
@@ -956,7 +958,14 @@ function App() {
             element={<NewLeaveAdjustmentPrint />}
           />
         </Route>
-        <Route path="/*" element={<Layout />}>
+        <Route
+          path="/*"
+          element={
+            <NotificationProvider>
+              <Layout />
+            </NotificationProvider>
+          }
+        >
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="ecommerce" element={<Ecommerce />} />
           <Route path="crm" element={<CrmPage />} />
@@ -1023,6 +1032,7 @@ function App() {
           <Route path="statistic" element={<StatisticWidget />} />
           <Route path="icons" element={<IconPage />} />
           <Route path="notifications" element={<NotificationPage />} />
+          <Route path="notifications/rules" element={<NotificationRulesPage />} />
           <Route path="changelog" element={<ChangelogPage />} />
 
           <Route path="products" element={<EcommercePage />} />
@@ -1037,7 +1047,7 @@ function App() {
           <Route path="customers" element={<Customers />} />
           <Route path="sellers" element={<Sellers />} />
           <Route path="invoice-ecommerce" element={<InvoiceEPage />} />
-          {/* HRM ERP pages */}
+          {/* PPHL ERP pages */}
           <Route path="companies" element={<CompanyIndex />} />
           <Route path="company-create" element={<CompanyFormPage />} />
           <Route path="company-edit/:id" element={<CompanyFormPage />} />

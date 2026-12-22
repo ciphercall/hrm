@@ -1,91 +1,84 @@
 import React from "react";
-import Dropdown from "@/components/ui/Dropdown";
-import Icon from "@/components/ui/Icon";
-import { Link } from "react-router-dom";
 import { Menu } from "@headlessui/react";
-import { notifications } from "@/constant/data";
-const notifyLabel = () => {
-  return (
-    <span className="relative lg:h-[32px] lg:w-[32px] lg:bg-slate-100 text-slate-900 lg:dark:bg-slate-900 dark:text-white cursor-pointer rounded-full text-[20px] flex flex-col items-center justify-center">
-      <Icon icon="heroicons-outline:bell" className="animate-tada" />
-      <span className="absolute lg:right-0 lg:top-0 -top-2 -right-2 h-4 w-4 bg-red-500 text-[8px] font-semibold flex flex-col items-center justify-center rounded-full text-white z-[99]">
-        2
-      </span>
-    </span>
-  );
-};
+import { Link } from "react-router-dom";
+import { Icon } from "@iconify/react";
+import Item from "@/pcns/Item";
+import useFrontendNotifications from "@/hooks/useFrontendNotifications";
+import "@/pcns/pcns.css";
 
+const countLabel = (value) =>
+  Number(value || 0) > 99 ? "99+" : Number(value || 0).toLocaleString("en-GB");
+
+/**
+ * Header bell. Reads the shared NotificationProvider context (live inbox when
+ * VITE_PCNS_ENABLED=true, static demo inbox otherwise).
+ */
 const Notification = () => {
+  const { loading, error, notifications, unreadCount, markAllAsRead, context } =
+    useFrontendNotifications();
+  const count = countLabel(unreadCount);
+
   return (
-    <Dropdown classMenuItems="md:w-[300px] top-[58px]" label={notifyLabel()}>
-      <div className="flex justify-between px-4 py-4 border-b border-slate-100 dark:border-slate-600">
-        <div className="text-sm text-slate-800 dark:text-slate-200 font-medium leading-6">
-          Notifications
-        </div>
-        <div className="text-slate-800 dark:text-slate-200 text-xs md:text-right">
-          <Link to="/notifications" className="underline">
-            View all
-          </Link>
-        </div>
-      </div>
-      <div className="divide-y divide-slate-100 dark:divide-slate-800">
-        {notifications?.map((item, i) => (
-          <Menu.Item key={i}>
-            {({ active }) => (
-              <div
-                className={`${
-                  active
-                    ? "bg-slate-100 dark:bg-slate-700 dark:bg-opacity-70 text-slate-800"
-                    : "text-slate-600 dark:text-slate-300"
-                } block w-full px-4 py-2 text-sm  cursor-pointer`}
+    <Menu as="div" className="relative inline-block">
+      <Menu.Button
+        className="relative lg:h-[32px] lg:w-[32px] lg:bg-slate-100 text-slate-900 lg:dark:bg-slate-900 dark:text-white cursor-pointer rounded-full text-[20px] flex flex-col items-center justify-center"
+        aria-label={`Notifications (${unreadCount} unread)`}
+      >
+        <Icon icon="heroicons-outline:bell" />
+        {unreadCount > 0 && <span className="pcns-badge">{count}</span>}
+      </Menu.Button>
+      <Menu.Items className="absolute right-0 z-[999] mt-2 w-[330px] max-w-[90vw] rounded-lg bg-white shadow-dropdown outline-none dark:bg-slate-800">
+        <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3 dark:border-slate-600">
+          <span className="text-sm font-medium text-slate-800 dark:text-slate-200">
+            Notifications
+          </span>
+          <span className="flex items-center gap-3">
+            {unreadCount > 0 && (
+              <button
+                type="button"
+                className="flex items-center gap-1 text-xs text-primary-500 hover:underline"
+                onClick={() => markAllAsRead()}
               >
-                <div className="flex ltr:text-left rtl:text-right">
-                  <div className="flex-none ltr:mr-3 rtl:ml-3">
-                    <div className="h-8 w-8 bg-white rounded-full">
-                      <img
-                        src={item.image}
-                        alt=""
-                        className={`${
-                          active ? " border-white" : " border-transparent"
-                        } block w-full h-full object-cover rounded-full border`}
-                      />
-                    </div>
-                  </div>
-                  <div className="flex-1">
-                    <div
-                      className={`${
-                        active
-                          ? "text-slate-600 dark:text-slate-300"
-                          : " text-slate-600 dark:text-slate-300"
-                      } text-sm`}
-                    >
-                      {item.title}
-                    </div>
-                    <div
-                      className={`${
-                        active
-                          ? "text-slate-500 dark:text-slate-200"
-                          : " text-slate-600 dark:text-slate-300"
-                      } text-xs leading-4`}
-                    >
-                      {item.desc}
-                    </div>
-                    <div className="text-slate-400 dark:text-slate-400 text-xs mt-1">
-                      3 min ago
-                    </div>
-                  </div>
-                  {item.unread && (
-                    <div className="flex-0">
-                      <span className="h-[10px] w-[10px] bg-danger-500 border border-white dark:border-slate-400 rounded-full inline-block"></span>
-                    </div>
-                  )}
-                </div>
-              </div>
+                <Icon icon="heroicons-outline:check" width={14} />
+                Mark all read
+              </button>
             )}
+            <Link
+              to="/notifications"
+              className="text-xs text-slate-700 underline dark:text-slate-200"
+            >
+              View all
+            </Link>
+          </span>
+        </div>
+        <div className="pcns-scroll">
+          {notifications.slice(0, 5).map((item) => (
+            <Menu.Item key={item.id}>
+              {({ close }) => <Item item={item} compact close={close} />}
+            </Menu.Item>
+          ))}
+          {(error || loading || !notifications.length) && (
+            <p className="px-4 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+              {error
+                ? "Inbox unavailable"
+                : loading
+                  ? "Loading…"
+                  : "No notifications yet"}
+            </p>
+          )}
+        </div>
+        {context?.manage && (
+          <Menu.Item>
+            <Link
+              to="/notifications/rules"
+              className="block border-t border-slate-100 px-4 py-3 text-xs font-medium text-primary-500 dark:border-slate-600"
+            >
+              Notification rules
+            </Link>
           </Menu.Item>
-        ))}
-      </div>
-    </Dropdown>
+        )}
+      </Menu.Items>
+    </Menu>
   );
 };
 
