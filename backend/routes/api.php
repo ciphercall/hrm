@@ -703,4 +703,7 @@ Route::post('/mdp/status/bulk-update',[MessDepositController::class, 'bulkUpdate
 // sales project zones
 Route::get('/get-zone-list', [EmployeeFacilityController::class,'getZoneList']);
 
+  // PCNS notifications: /api/v1/pcns/* (see docs/PCNS_NOTIFICATION.md)
+  require __DIR__ . '/pcns.php';
+
 });
