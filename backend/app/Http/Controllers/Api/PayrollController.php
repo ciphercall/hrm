@@ -6,7 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\PayrollRequest;
 use App\Http\Resources\PayrollResource;
 use App\Models\Payroll;
+use App\Pcns\Events as PcnsEvents;
+use App\Pcns\Outbox as PcnsOutbox;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use PhpParser\Node\Stmt\TryCatch;
 
 class PayrollController extends Controller
@@ -183,7 +186,16 @@ class PayrollController extends Controller
     $payroll->status = $request->status;
     $payroll->appBy = auth()->id();
 
-    $payroll->update();
+    // The PCNS outbox row commits or rolls back together with the payroll row.
+    DB::transaction(function () use ($payroll) {
+      $payroll->update();
+      if (strtolower((string) $payroll->status) === 'approved') {
+        $record = PcnsEvents::payroll($payroll->id);
+        if ($record) {
+          PcnsOutbox::emit(PcnsEvents::app().'.payroll.approved', $record);
+        }
+      }
+    });
     return response()->json([
       'message' => 'Payroll Status change successfully',
     ], 200);
@@ -344,6 +356,34 @@ public function sectorMonthSummaryold(Request $request) {
 
           $svc = new \App\Services\Payroll\PayrollService();
           $data = $svc->approvePayroll($month, $sectorId, $status);
+
+          // Bulk approval announces every approved payroll row (bounded so one
+          // sector-wide approval cannot flood the outbox).
+          if (strtolower((string) $status) === 'approved' && $month) {
+              $ids = Payroll::where('month', $month)
+                  ->where('sectorId', $sectorId)
+                  ->where('status', 'approved')
+                  ->orderBy('id')
+                  ->pluck('id');
+              $limit = max(1, (int) config('pcns.bulk_emit_limit', 200));
+              if ($ids->count() > $limit) {
+                  \Illuminate\Support\Facades\Log::warning('PCNS bulk payroll notify truncated', [
+                      'month' => $month,
+                      'sectorId' => $sectorId,
+                      'total' => $ids->count(),
+                      'limit' => $limit,
+                  ]);
+                  $ids = $ids->take($limit);
+              }
+              DB::transaction(function () use ($ids) {
+                  foreach ($ids as $payrollId) {
+                      $record = PcnsEvents::payroll($payrollId);
+                      if ($record) {
+                          PcnsOutbox::emit(PcnsEvents::app().'.payroll.approved', $record);
+                      }
+                  }
+              });
+          }
 
           return response()->json([
               'data' => $data,
