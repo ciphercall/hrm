@@ -132,6 +132,7 @@ services:
         VITE_ATTENDANCE_API_URL: ${INTEGRATION_ZKTECO_BASE_URL:-https://attendance.ciphercall.dev}
         VITE_GOOGLE_MAPS_API_KEY: ${VITE_GOOGLE_MAPS_API_KEY:-}
         VITE_GOOGLE_MAPS_MAP_ID: ${VITE_GOOGLE_MAPS_MAP_ID:-}
+        VITE_PCNS_ENABLED: ${VITE_PCNS_ENABLED:-true}
     image: hrm/web:${FLEET_IMAGE_TAG:-latest}
     restart: unless-stopped
     depends_on:
