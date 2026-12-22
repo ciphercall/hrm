@@ -167,6 +167,9 @@ final class Access
         $leaderEmployeeIds = $wantsSupervisor
             ? Events::supervisorEmployeeIds($record->employee_id ?? null)
             : [];
+        if (! $userIds && ! $roleIds && ! $wantsRequester && ! $leaderEmployeeIds && ! $wantsApprover) {
+            return collect();
+        }
 
         $users = DB::table('users')
             ->where('status', 1)

@@ -133,18 +133,23 @@ final class Outbox
      * after the business transaction commits. Any failure stays in the outbox
      * for pcns:dispatch and never reaches the caller.
      */
+    private static bool $afterCommitRegistered = false;
+
     private static function dispatchAfterCommit(string $uuid): void
     {
         if (
             ! config('pcns.dispatch_after_commit', true)
             || ! config('pcns.enabled')
             || config('pcns.sandbox')
+            || self::$afterCommitRegistered
         ) {
             return;
         }
-        DB::afterCommit(function () use ($uuid) {
+        self::$afterCommitRegistered = true;
+        DB::afterCommit(function () {
+            self::$afterCommitRegistered = false;
             try {
-                self::dispatchOne(false, $uuid);
+                self::dispatchOne(false);
             } catch (\Throwable $e) {
                 logger()->warning('PCNS immediate dispatch failed: '.$e->getMessage());
             }
