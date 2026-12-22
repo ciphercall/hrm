@@ -40,6 +40,26 @@ Source-of-truth docs:
 - `docs/ZKTECO_ACCESS_CONTROL.md` for ZKTeco machine protocol, polling, parsing, and durability rules
 - `docs/AUTH_AND_RATE_LIMITS.md` for JWT refresh, TrustProxies, and API rate-limit keys (429 / forced logout fixes)
 - `docs/SMS_SENDING.md` for the bulk SMS feature, dealer/vendor mirrors, sync commands, and gateway rules
+- `docs/PCNS_NOTIFICATION.md` for PCNS notifications (event catalog, hooks, permissions, commands)
+
+## PCNS notifications
+
+Each instance runs its own isolated PCNS Hub. This app's code is `PCNS_APP_CODE=hrm_demo` (the office
+copy uses `hrm`); every `event_key` / `route_key` is prefixed with it, e.g. `hrm_demo.leave.submitted`
+and `hrm_demo.leave.view`. Permissions are unprefixed (`leave.submitted.notify`, `notification.manage`).
+
+- Tables + seed: `database/migrations/2026_12_21_120000_create_pcns_tables.php` (`pcns_*`, `notification.manage`,
+  one `<module>.<action>.notify` per event, six **disabled** bn+en default rules)
+- Code: `app/Pcns/{Client,Access,Events,Outbox,Controller}.php`, routes `routes/pcns.php` (inside the
+  `jwt.verify` api/v1 group → `/api/v1/pcns/*`) and console commands in `routes/pcns-console.php`
+- Hooks (emit inside the business transaction): `Api\LeaveController@store`,
+  `Services\NewLeave\LeaveStatusService::changeStatus`, `Api\PayrollController@statusUpdate` and
+  `@updatePayrollsStatus`; detectors in `Events::scan()` for `new_employee_documents.expiryDate` and
+  `employee_facilities.jDate` + `probationPeriod`
+- Schedule: `pcns:dispatch` + `pcns:reminders` every minute (Laravel 8 has no `everyFiveSeconds`),
+  `pcns:scan` + `pcns:sync-catalog` hourly — plus a single immediate delivery attempt after commit
+- Env: `PCNS_*` (see `.env.example`); frontend switch `VITE_PCNS_ENABLED`
+- Verification: `./vendor/bin/phpunit --filter PcnsTest` (hermetic in-memory SQLite, no MySQL needed)
 
 ## SMS sending
 
