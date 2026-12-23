@@ -12,8 +12,8 @@ use Illuminate\Support\Facades\Schema;
  * Every event_key and route_key is prefixed with config('pcns.app') (`hrm` in
  * the office instance, `hrm_demo` in the generalized one). Permissions are
  * global names without a prefix. The catalog is the single source of truth for
- * the migration (permissions + disabled default rules), the Hub schema sync and
- * the rule editor metadata.
+ * the migration (permissions + disabled default rules) and the rule editor
+ * metadata.
  */
 final class Events
 {

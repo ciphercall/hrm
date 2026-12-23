@@ -7,9 +7,9 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 | PCNS routes (mounted inside routes/api.php's jwt.verify api/v1 group)
 |--------------------------------------------------------------------------
-| Final URIs: /api/v1/pcns/*. The browser never talks to the Hub directly:
-| every inbox call is proxied with a short-lived user context token minted
-| server-side for the authenticated JWT user.
+| Final URIs: /api/v1/pcns/*. Every inbox call reads the local
+| pcns_notifications table as the authenticated JWT user; there is no proxy.
+| Realtime is disabled (Laravel 8) — the frontend polls.
 */
 
 Route::prefix('pcns')->group(function () {

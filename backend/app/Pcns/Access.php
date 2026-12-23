@@ -235,33 +235,4 @@ final class Access
                 ->get(['id', 'name']),
         ];
     }
-
-    public static function catalogUsers(): array
-    {
-        return DB::table('users')
-            ->orderBy('id')
-            ->get(['id', 'name', 'status', 'isBanned', 'deleted_at'])
-            ->map(fn ($u) => [
-                'id' => (int) $u->id,
-                'name' => mb_substr((string) ($u->name ?? ('User '.$u->id)), 0, 150),
-                'active' => self::active($u),
-            ])
-            ->all();
-    }
-
-    public static function catalogCompanies(): array
-    {
-        $out = [[
-            'local_company_id' => self::DEFAULT_COMPANY,
-            'name' => 'Default',
-        ]];
-        foreach (DB::table('companies')->whereNull('deleted_at')->orderBy('id')->get(['id', 'nameEn', 'nameBn']) as $c) {
-            $out[] = [
-                'local_company_id' => (string) $c->id,
-                'name' => self::companyName($c),
-            ];
-        }
-
-        return $out;
-    }
 }
