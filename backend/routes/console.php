@@ -19,8 +19,7 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-// PCNS commands: pcns:dispatch, pcns:reminders, pcns:scan, pcns:sync-registry,
-// pcns:sync-catalog, pcns:bootstrap, pcns:demo-seed.
+// PCNS commands: pcns:reminders, pcns:scan, pcns:demo-seed.
 require __DIR__.'/pcns-console.php';
 
 // Laravel 8 has no Schedule facade; the console kernel binds the singleton

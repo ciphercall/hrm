@@ -44,20 +44,22 @@ Source-of-truth docs:
 
 ## PCNS notifications
 
-Each instance runs its own isolated PCNS Hub. This app's code is `PCNS_APP_CODE=hrm_demo` (the office
-copy uses `hrm`); every `event_key` / `route_key` is prefixed with it, e.g. `hrm_demo.leave.submitted`
-and `hrm_demo.leave.view`. Permissions are unprefixed (`leave.submitted.notify`, `notification.manage`).
+PCNS is **embedded** in this backend: notifications live in the local `pcns_notifications` /
+`pcns_events` tables. This app's code is `PCNS_APP_CODE=hrm_demo` (the office copy uses `hrm`); every
+`event_key` / `route_key` is prefixed with it, e.g. `hrm_demo.leave.submitted` and `hrm_demo.leave.view`.
+Permissions are unprefixed (`leave.submitted.notify`, `notification.manage`).
 
 - Tables + seed: `database/migrations/2026_12_21_120000_create_pcns_tables.php` (`pcns_*`, `notification.manage`,
-  one `<module>.<action>.notify` per event, six **disabled** bn+en default rules)
-- Code: `app/Pcns/{Client,Access,Events,Outbox,Controller}.php`, routes `routes/pcns.php` (inside the
+  one `<module>.<action>.notify` per event, six **disabled** bn+en default rules) and
+  `2026_12_28_000001_create_pcns_embedded_tables.php` (`pcns_notifications`, `pcns_events`)
+- Code: `app/Pcns/{Access,Events,Outbox,Controller}.php`, routes `routes/pcns.php` (inside the
   `jwt.verify` api/v1 group → `/api/v1/pcns/*`) and console commands in `routes/pcns-console.php`
 - Hooks (emit inside the business transaction): `Api\LeaveController@store`,
   `Services\NewLeave\LeaveStatusService::changeStatus`, `Api\PayrollController@statusUpdate` and
   `@updatePayrollsStatus`; detectors in `Events::scan()` for `new_employee_documents.expiryDate` and
   `employee_facilities.jDate` + `probationPeriod`
-- Schedule: `pcns:dispatch` + `pcns:reminders` every minute (Laravel 8 has no `everyFiveSeconds`),
-  `pcns:scan` + `pcns:sync-catalog` hourly — plus a single immediate delivery attempt after commit
+- Schedule: `pcns:reminders` every minute and `pcns:scan` hourly (no dispatch/sync commands; the
+  frontend polls — Laravel 8 has no `laravel/reverb`)
 - Env: `PCNS_*` (see `.env.example`); frontend switch `VITE_PCNS_ENABLED`
 - Verification: `./vendor/bin/phpunit --filter PcnsTest` (hermetic in-memory SQLite, no MySQL needed)
 
