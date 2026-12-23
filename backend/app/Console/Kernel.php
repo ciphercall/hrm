@@ -27,12 +27,10 @@ class Kernel extends ConsoleKernel
       $schedule->command('hrm:sync-vendors')->dailyAt('01:35')->withoutOverlapping();
     }
 
-    // PCNS notification outbox. Laravel 8 has no everyFiveSeconds(), so the
-    // dispatcher runs every minute and Outbox::emit also attempts one delivery
-    // right after the business transaction commits.
-    $schedule->command('pcns:dispatch')->everyMinute()->withoutOverlapping();
+    // PCNS embedded notifications: emit() materialises the inbox rows locally,
+    // so there is no dispatcher step. Reminders run every minute and the two
+    // date-driven detectors scan hourly.
     $schedule->command('pcns:reminders')->everyMinute()->withoutOverlapping();
-    $schedule->command('pcns:sync-catalog')->hourly()->withoutOverlapping();
     $schedule->command('pcns:scan')->hourly()->withoutOverlapping();
   }
 
