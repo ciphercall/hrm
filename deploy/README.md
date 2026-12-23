@@ -364,9 +364,10 @@ What is disabled by default in `.env.example`:
 
 ## PCNS notifications (fleet)
 
-This app runs against its own isolated PCNS hub, fleet entry `pcns-hrm` (`https://pcns-hrm.ciphercall.dev`, upstream 8117/8118-style port range 8115-8118). The app's fleet entry sets `PCNS_ENABLED=true`, `PCNS_SANDBOX=false`, `PCNS_APP_CODE=hrm_demo`, `PCNS_URL`, `PCNS_KEY_ID`, `PCNS_REVERB_URL`, `PCNS_REVERB_KEY`, `PCNS_FRONTEND_ORIGIN` and shares `PCNS_SECRET` with the hub entry via the gatekeeper `env.secretRefs` mechanism (`/opt/fleet/secrets/pcns_hrm_secret`).
+PCNS runs **embedded** in this app: notifications are written to `pcns_notifications` / `pcns_events` in the app's own MySQL database (migration `2026_12_28_000001_create_pcns_embedded_tables`). There is no separate hub service or subdomain. The fleet entry `hrm` sets `PCNS_ENABLED=true`, `PCNS_SANDBOX=false`, `PCNS_APP_CODE=hrm_demo`, `PCNS_FRONTEND_ORIGIN=https://hrm.ciphercall.dev`, `VITE_PCNS_ENABLED=true`.
 
+- Realtime is **not available** on HRM (Laravel 8 cannot install `laravel/reverb`): `/api/v1/pcns/context` returns `socket=false` and the SPA polls every 15 s foreground / 60 s hidden. `socket-token` stays functional (returns `socket:false` with null url/key) and `socket-authorize` answers 403.
 - `VITE_PCNS_ENABLED` is a build-time flag (defaults to `true` in `deploy/Dockerfile` and the web build args) so the SPA uses the live inbox; set `false` to keep the demo inbox.
-- After the first deploy/warm, run the one-off bootstrap inside the api container: `php artisan pcns:bootstrap` (syncs routes/event-types + user/company catalog). Add `--demo` on the demo to enable demo rules and seed a sample notification.
-- The scheduler container runs `pcns:dispatch`, `pcns:reminders`, `pcns:scan` and `pcns:sync-catalog`.
-- Hub contract and operations: https://github.com/ciphercall/pcns (`docs/INTEGRATION_GUIDE.md`, `docs/OPERATIONS.md`). Project runbook lives in the office repo's `docs/PCNS_*.md`.
+- After the first deploy/warm, run `php artisan migrate --force` (adds the embedded tables) and optionally `php artisan pcns:demo-seed` inside the api container to enable rules and seed a sample notification (`pcns:bootstrap`/`pcns:sync-registry`/`pcns:sync-catalog` are gone).
+- The scheduler container runs `pcns:reminders` (every minute) and `pcns:scan` (hourly); there is no `pcns:dispatch`.
+- Project runbook: backend `docs/PCNS_NOTIFICATION.md` and frontend `docs/PCNS_FRONTEND.md`.

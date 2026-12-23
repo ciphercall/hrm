@@ -1,3 +1,10 @@
+/**
+ * PCNS is embedded in the app backend (`/api/v1/pcns/*`): there is no external
+ * hub. `context.socket` decides realtime — when it is true the provider opens
+ * the same-origin Reverb socket and polls every 5 s until the socket is
+ * connected, then every 45 s; otherwise it never opens a socket and polls every
+ * 15 s in the foreground (60 s while the tab is hidden).
+ */
 import React, {
   createContext,
   createElement,
@@ -50,6 +57,7 @@ function RemoteProvider({ user, children }) {
   });
   const failures = useRef(0);
   const refresh = useCallback(() => setRevision((n) => n + 1), []);
+  const socketEnabled = context?.socket === true;
 
   useEffect(() => {
     if (!user) return undefined;
@@ -72,7 +80,10 @@ function RemoteProvider({ user, children }) {
     let stale = false;
     let timer;
     async function load() {
-      if (document.hidden) return;
+      if (document.hidden) {
+        if (!stale) timer = setTimeout(refresh, socketEnabled ? 45000 : 60000);
+        return;
+      }
       try {
         const [page, count] = await Promise.all([
           pcns.getInbox(),
@@ -95,11 +106,14 @@ function RemoteProvider({ user, children }) {
         failures.current = Math.min(failures.current + 1, 4);
       }
       if (!stale) {
-        // Poll every 5 s until the socket is live, then 45 s as reconciliation.
-        timer = setTimeout(
-          refresh,
-          (socketConnected ? 45000 : 5000) * 2 ** failures.current,
-        );
+        // With realtime: poll every 5 s until the socket is live, then 45 s.
+        // Without it: the socket is never opened, poll every 15 s instead.
+        const interval = socketEnabled
+          ? socketConnected
+            ? 45000
+            : 5000
+          : 15000;
+        timer = setTimeout(refresh, interval * 2 ** failures.current);
       }
     }
     load();
@@ -107,7 +121,7 @@ function RemoteProvider({ user, children }) {
       stale = true;
       clearTimeout(timer);
     };
-  }, [revision, socketConnected, user, refresh]);
+  }, [revision, socketConnected, socketEnabled, user, refresh]);
 
   useEffect(() => {
     if (!user) return undefined;
@@ -116,13 +130,18 @@ function RemoteProvider({ user, children }) {
     };
     document.addEventListener("visibilitychange", visible);
     window.addEventListener("online", visible);
-    const stop = connectNotifications(visible, setSocketConnected);
+    let stop;
+    if (socketEnabled) {
+      stop = connectNotifications(visible, setSocketConnected);
+    } else {
+      setSocketConnected(false);
+    }
     return () => {
       stop?.();
       document.removeEventListener("visibilitychange", visible);
       window.removeEventListener("online", visible);
     };
-  }, [user, refresh]);
+  }, [user, refresh, socketEnabled]);
 
   const markAsRead = useCallback(
     async (id) => {
@@ -192,7 +211,10 @@ function RemoteProvider({ user, children }) {
 
 /**
  * Live provider when VITE_PCNS_ENABLED=true and a user is signed in; the static
- * demo inbox otherwise (no inbox API calls, labelled "Demo").
+ * demo inbox otherwise (no inbox API calls, labelled "Demo"). In live mode the
+ * backend's `context.socket` flag decides whether the same-origin Reverb socket
+ * is opened (poll 5 s → 45 s) or polling runs alone (15 s foreground / 60 s
+ * hidden).
  */
 export function NotificationProvider({ children }) {
   const user = useSelector((s) => s.auth.user);

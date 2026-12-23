@@ -1,8 +1,12 @@
 # PCNS frontend (HRM)
 
 The bell, inbox page and rule editor are driven by `/api/v1/pcns/*` on the HRM backend
-(`pphl_erp`), which proxies to the isolated PCNS Hub with a short-lived user token. The browser never
-sees the Hub service secret.
+(`pphl_erp`), which serves PCNS **embedded** in the app backend — notifications live in the app's
+own database (`pcns_notifications` / `pcns_events`); there is no separate Hub service, subdomain or
+token proxy. Realtime is opt-in per backend: `/context` advertises it as `socket`, so the same
+frontend build connects to the same-origin Reverb socket where the backend enables it and is
+polling-only everywhere else. HRM runs without Reverb today (`/context` returns `socket=false`), so
+the SPA polls.
 
 `VITE_PCNS_ENABLED=true` switches the UI from the static demo provider to the live provider. When it
 is unset or `false` the bell and inbox show the static demo rows with a **Demo** badge and make no
@@ -16,7 +20,7 @@ inbox API calls.
 | `src/services/NotificationService.js` | API client for `/api/v1/pcns` (context, inbox, unread-count, `{id}/read`, read-all, resolve, socket-token, socket-authorize, rules + preview) and `inboxItem()` normalizer |
 | `src/hooks/useFrontendNotifications.js` | `NotificationProvider` (live Remote provider or Demo provider) + `useFrontendNotifications()` context |
 | `src/hooks/useDemoNotifications.js` | Static demo inbox (local read state) for the HRM events; app-code prefix `hrm` |
-| `src/pcns/socket.js` | Dependency-free Pusher-protocol Reverb client (`ws://localhost` local, `wss://` prod) with backoff + watchdog |
+| `src/pcns/socket.js` | Dependency-free Pusher-protocol Reverb client for the same-origin server (`ws://localhost` local, `wss://` prod) with backoff + watchdog; only connected when `context.socket` is true |
 | `src/pcns/Item.jsx` | Notification row (icon, title/body, priority, time, unread dot, mark-as-read) and `open()` click flow |
 | `src/pcns/RulesPage.jsx` | `/notifications/rules` rule editor driven by `context.events` (company/sector scope, recipients, bn/en templates, preview, audit + outbox sidebar) |
 | `src/pcns/pcns.css` | Icon tones, unread dot, priority pills, badge, scroll area |
@@ -31,13 +35,18 @@ inbox API calls.
 ## Behaviour
 
 - **Live mode** (`VITE_PCNS_ENABLED=true`): the provider loads `/context` (for `manage`, `companies`,
-  `events`), the inbox page and the unread count; it polls every 5 s until the WebSocket is connected
-  and every 45 s afterwards as reconciliation, and refreshes on tab visibility, `online` and
-  `inbox.changed`. Socket credentials come from `/socket-token` (`url`, `key`, `channel`, `token`,
-  `user_id`) and authorization goes through `/socket-authorize`. Polling keeps working when the socket
-  is disabled — realtime is only a hint.
+  `events`, `socket`), the inbox page and the unread count; it refreshes on tab visibility, `online`
+  and `inbox.changed`.
+  - `context.socket === true` (backend advertises the embedded Reverb socket):
+    `connectNotifications()` opens the same-origin WebSocket with `/socket-token` credentials
+    (`url`, `key`, `channel`, `token`, `user_id`) and authorization through `/socket-authorize`;
+    polling runs every 5 s until the socket is connected, then every 45 s as reconciliation (45 s
+    while the tab is hidden).
+  - `context.socket !== true` (no Reverb configured on the backend — HRM today): the socket is never
+    opened and `/socket-token` is not called; the provider polls every 15 s in the foreground and
+    60 s while the tab is hidden. Failures back off exponentially (up to 16×).
 - **Deep links**: clicking an item marks it read, then calls `GET inbox/resolve?route_key&record_id`.
-  The backend re-checks record access (`Access::canView`) and returns a relative path from the Hub
+  The backend re-checks record access (`Access::canView`) and returns a relative path from its local
   route registry; the SPA navigates only when that path passes `safePath` (starts with `/`, not `//`,
   no `..`). A 403 shows a toast ("You no longer have access to this notification.") and refreshes.
 - **Demo mode** (`VITE_PCNS_ENABLED !== "true"`): static sample rows with local read state and a
@@ -46,12 +55,12 @@ inbox API calls.
   Templates accept only the event's allowlisted placeholders. The company selector hides the synthetic
   `default` ref the context also returns, and the sector selector shows sectors regardless of whether
   they carry a `companyId` (HRM sectors are global).
-- **No i18n** in this app: labels are English and Hub `{en, bn}` payloads render `en` first with `bn`
-  as fallback (the rule editor still edits both locales).
+- **No i18n** in this app: labels are English and PCNS `{en, bn}` payloads render `en` first with
+  `bn` as fallback (the rule editor still edits both locales).
 
 ## Links
 
-Event links resolved by the backend:
+Event links resolved by the backend's local route registry:
 
 | Event | Route |
 |---|---|
